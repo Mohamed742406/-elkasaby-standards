@@ -73,12 +73,14 @@
         .topic-مواسير { background: #d1fae5; color: #065f46; }
         .topic-ركام   { background: #ede9fe; color: #5b21b6; }
         .topic-أسمنت  { background: #fce7f3; color: #9d174d; }
+        .topic-طلاءات  { background: #fce7f3; color: #9d174d; }
         body.dark .topic-خرسانة { background: rgba(30,64,175,.3); color: #93c5fd; }
         body.dark .topic-تربة   { background: rgba(146,64,14,.3); color: #fcd34d; }
         body.dark .topic-أسفلت  { background: rgba(55,65,81,.6);  color: #d1d5db; }
         body.dark .topic-مواسير { background: rgba(6,95,70,.3);   color: #6ee7b7; }
         body.dark .topic-ركام   { background: rgba(91,33,182,.3); color: #c4b5fd; }
         body.dark .topic-أسمنت  { background: rgba(157,23,77,.3); color: #f9a8d4; }
+        body.dark .topic-طلاءات  { background: rgba(157,23,77,.3); color: #f9a8d4; }
         .topic-إضافات { background: #ecfdf5; color: #065f46; }
         body.dark .topic-إضافات { background: rgba(6,95,70,.3); color: #6ee7b7; }
  
@@ -471,6 +473,7 @@ img { transition: transform .35s ease; }
         .dtp-مواسير  { background:#f5f3ff; color:#5b21b6; }
         .dtp-إضافات  { background:#ecfeff; color:#164e63; }
         .dtp-أسمنت   { background:#fff1f2; color:#9f1239; }
+        .dtp-طلاءات   { background:#fff1f2; color:#9f1239; }
         body.dark .dtp-خرسانة { background:rgba(59,130,246,.12); color:#93c5fd; }
         body.dark .dtp-تربة   { background:rgba(16,185,129,.12); color:#6ee7b7; }
         body.dark .dtp-ركام   { background:rgba(245,158,11,.12); color:#fcd34d; }
@@ -478,6 +481,7 @@ img { transition: transform .35s ease; }
         body.dark .dtp-مواسير { background:rgba(139,92,246,.12); color:#c4b5fd; }
         body.dark .dtp-إضافات { background:rgba(6,182,212,.12); color:#67e8f9; }
         body.dark .dtp-أسمنت  { background:rgba(244,63,94,.12); color:#fda4af; }
+        body.dark .dtp-طلاءات  { background:rgba(244,63,94,.12); color:#fda4af; }
 
         .db-hot-dot { width:7px; height:7px; border-radius:50%; background:#f59e0b; display:inline-block; box-shadow:0 0 5px #f59e0b88; }
 
@@ -687,6 +691,7 @@ img { transition: transform .35s ease; }
         body.gold .topic-مواسير { background: rgba(160,130,30,.12); color: #d4ba54; }
         body.gold .topic-ركام   { background: rgba(180,140,30,.12); color: #d4b044; }
         body.gold .topic-أسمنت  { background: rgba(200,150,30,.12); color: #e0c060; }
+        body.gold .topic-طلاءات  { background: rgba(200,150,30,.12); color: #e0c060; }
         body.gold .topic-إضافات { background: rgba(160,130,30,.12); color: #d4b054; }
         /* Recently viewed / chips */
         body.gold .rv-chip { background: rgba(201,162,39,.1) !important; border-color: rgba(201,162,39,.3) !important; color: #c9a227 !important; }
@@ -994,6 +999,7 @@ img { transition: transform .35s ease; }
         <button class="topic-btn"       data-topic="مواسير" onclick="filterTopic('مواسير')">🔧 مواسير</button>
         <button class="topic-btn"       data-topic="ركام"   onclick="filterTopic('ركام')">🪨 ركام</button>
         <button class="topic-btn"       data-topic="أسمنت"  onclick="filterTopic('أسمنت')">🏭 أسمنت</button>
+        <button class="topic-btn"       data-topic="طلاءات" onclick="filterTopic('طلاءات')">🎨 طلاءات</button>
         <button class="topic-btn"       data-topic="إضافات" onclick="filterTopic('إضافات')">🧪 إضافات</button>
     </div>
  
@@ -1016,7 +1022,7 @@ img { transition: transform .35s ease; }
         <button onclick="showFavorites()" style="margin-right:auto;background:#1E3A8A;color:#fff;border:none;padding:.25rem .75rem;border-radius:.5rem;font-size:.78rem;font-weight:700;cursor:pointer;">عرضها</button>
         <button onclick="showAll()" style="background:none;border:none;color:#6b7280;font-size:.78rem;cursor:pointer;">الكل</button>
     </div>
-    <!-- ══ NEW ARRIVAL BANNER: ASTM D2488-17ε1 + ASTM D4429-09a ══ -->
+    <!-- ══ NEW ARRIVAL BANNER: ASTM C109/C109M-23 + ASTM D4541-22 ══ -->
     <div class="new-arrival-banner reveal" style="margin-bottom:1.5rem;background:linear-gradient(135deg,#1c1002 0%,#7c2d12 40%,#b45309 75%,#1e3a8a 100%);border:1px solid rgba(251,191,36,.3);box-shadow:0 8px 32px rgba(180,83,9,.35);">
         <div style="position:absolute;top:-20px;right:-20px;width:120px;height:120px;background:radial-gradient(circle,rgba(251,191,36,.25) 0%,transparent 70%);border-radius:50%;pointer-events:none;"></div>
         <div style="position:absolute;bottom:-30px;left:60px;width:90px;height:90px;background:radial-gradient(circle,rgba(59,130,246,.3) 0%,transparent 70%);border-radius:50%;pointer-events:none;"></div>
@@ -1024,22 +1030,23 @@ img { transition: transform .35s ease; }
         <div style="flex:1;position:relative;z-index:1;">
             <div style="display:inline-flex;align-items:center;gap:.4rem;background:rgba(251,191,36,.15);border:1px solid rgba(251,191,36,.4);border-radius:.4rem;padding:.2rem .6rem;margin-bottom:.4rem;">
                 <span style="width:.45rem;height:.45rem;background:#fbbf24;border-radius:50%;display:inline-block;animation:pulse 1.5s infinite;"></span>
-                <span style="font-size:.68rem;font-weight:800;letter-spacing:.12em;color:#fde68a;">🔥 جديد جداً — مواصفتين للتربة: الوصف الميداني واختبار CBR</span>
+                <span style="font-size:.68rem;font-weight:800;letter-spacing:.12em;color:#fde68a;">🔥 جديد جداً — مواصفتين: مقاومة ضغط المونة والتصاق الطلاءات</span>
             </div>
             <div style="font-size:1.05rem;font-weight:800;margin-bottom:.4rem;color:#fff;text-shadow:0 0 20px rgba(251,191,36,.4);">
-                ASTM D2488-17ε1 + ASTM D4429-09a — وصف التربة بالعين والإيد واختبار CBR في الموقع
+                ASTM C109/C109M-23 + ASTM D4541-22 — مقاومة ضغط مونة الأسمنت وقوة التصاق الطلاءات بالاقتلاع
             </div>
             <div style="font-size:.81rem;color:#fef3c7;line-height:1.7;margin-bottom:.75rem;">
-                <strong style="color:#fde68a;">ASTM D2488-17ε1</strong> بيشرح وصف التربة والتعرف عليها في الموقع بالعين والإيد (Visual-Manual): تقدير النسب، اللون والرائحة والرطوبة، واختبارات اللدونة وقوة الجفاف — من غير ما يغني عن التصنيف المعملي وفق D2487، ومع تنبيه بوجود إصدار أحدث D2488-26. و<strong style="color:#fde68a;">ASTM D4429-09a</strong> بيشرح اختبار <strong style="color:#fde68a;">CBR الحقلي</strong> بمكبس 2 بوصة تحت حمل الشاحنة، من التجهيز حتى حساب النسبة وتصحيح المنحنى — مع تنبيه إن الإصدار مسحوب منذ 2018 وبند عمل لإعادته.
+                <strong style="color:#fde68a;">ASTM C109/C109M-23</strong> بيشرح اختبار مقاومة الضغط لمونة الأسمنت الهيدروليكي بمكعبات 50 مم. و<strong style="color:#fde68a;">ASTM D4541-22</strong> بيشرح قياس قوة التصاق الطلاءات بالأسطح المعدنية بالاقتلاع بجهاز محمول.
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;">
-                <span style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:.4rem;padding:.15rem .55rem;font-size:.72rem;font-weight:700;">📄 74 صفحة — D2488</span>
-                <span style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:.4rem;padding:.15rem .55rem;font-size:.72rem;font-weight:700;">📄 23 صفحة — D4429</span>
-                <span style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:.4rem;padding:.15rem .55rem;font-size:.72rem;font-weight:700;">🌍 تربة</span>
+                <span style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:.4rem;padding:.15rem .55rem;font-size:.72rem;font-weight:700;">📄 80 صفحة — C109</span>
+                <span style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:.4rem;padding:.15rem .55rem;font-size:.72rem;font-weight:700;">📄 76 صفحة — D4541</span>
+                <span style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:.4rem;padding:.15rem .55rem;font-size:.72rem;font-weight:700;">🏗️ أسمنت وطلاءات</span>
+                <span style="background:rgba(251,191,36,.18);border:1px solid rgba(251,191,36,.4);border-radius:.4rem;padding:.15rem .55rem;font-size:.72rem;font-weight:700;color:#fde68a;">🤝 أُضيفت بناءً على طلب الزملاء</span>
                 <span style="background:rgba(251,191,36,.18);border:1px solid rgba(251,191,36,.4);border-radius:.4rem;padding:.15rem .55rem;font-size:.72rem;font-weight:700;color:#fde68a;">⭐ Mo.elkasaby</span>
                 <span style="margin-right:auto;display:flex;gap:.5rem;flex-wrap:wrap;">
-                    <button onclick="filterTopic('تربة');document.getElementById('searchInput').value='D2488';searchFiles();" style="background:linear-gradient(135deg,#fbbf24,#d97706);color:#1c1002;border:none;padding:.35rem 1rem;border-radius:.5rem;font-size:.82rem;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(251,191,36,.35);transition:.2s;" onmouseover="this.style.transform='translateY(-1px)'" onmouseout="this.style.transform='none'">ASTM D2488-17ε1 ←</button>
-                    <button onclick="filterTopic('تربة');document.getElementById('searchInput').value='D4429';searchFiles();" style="background:linear-gradient(135deg,#fbbf24,#d97706);color:#1c1002;border:none;padding:.35rem 1rem;border-radius:.5rem;font-size:.82rem;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(251,191,36,.35);transition:.2s;" onmouseover="this.style.transform='translateY(-1px)'" onmouseout="this.style.transform='none'">ASTM D4429-09a ←</button>
+                    <button onclick="filterTopic('all');document.getElementById('searchInput').value='C109';searchFiles();" style="background:linear-gradient(135deg,#fbbf24,#d97706);color:#1c1002;border:none;padding:.35rem 1rem;border-radius:.5rem;font-size:.82rem;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(251,191,36,.35);transition:.2s;" onmouseover="this.style.transform='translateY(-1px)'" onmouseout="this.style.transform='none'">ASTM C109/C109M-23 ←</button>
+                    <button onclick="filterTopic('all');document.getElementById('searchInput').value='D4541';searchFiles();" style="background:linear-gradient(135deg,#fbbf24,#d97706);color:#1c1002;border:none;padding:.35rem 1rem;border-radius:.5rem;font-size:.82rem;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(251,191,36,.35);transition:.2s;" onmouseover="this.style.transform='translateY(-1px)'" onmouseout="this.style.transform='none'">ASTM D4541-22 ←</button>
                 </span>
             </div>
         </div>
@@ -1208,6 +1215,8 @@ img { transition: transform .35s ease; }
 <!-- ══ JS ══ -->
 <script>
 var files = [
+    {code:"ASTM C109/C109M-23",title:"اختبار مقاومة الضغط لمونة الأسمنت الهيدروليكي باستخدام مكعبات 50 مم (Compressive Strength of Hydraulic Cement Mortars - 2-in. or 50-mm Cube Specimens)",desc:"دليل ASTM C109/C109M-23 بيشرح إزاي تختبر مقاومة الضغط لمونة الأسمنت الهيدروليكي على مكعبات 50 مم، من تحضير العينات لحد الكسر وحساب النتيجة، بشرح خطوة خطوة تمشي عليه في المعمل.",group:"ASTM",topic:"أسمنت",fileName:"ASTM_C109-Mo.elkasaby.pdf",isNew:true,badgeText:"جديد 🆕",pages:80,dateAdded:"2026-12",strip:"🤝 أُضيفت بناءً على طلب الزملاء — 80 صفحة"},
+    {code:"ASTM D4541-22",title:"اختبار قوة الاقتلاع لالتصاق الطلاءات باستخدام أجهزة الالتصاق المحمولة (Pull-Off Strength of Coatings Using Portable Adhesion Testers)",desc:"دليل ASTM D4541-22 (يوليو 2022) بيشرح إزاي تقيس قوة التصاق نظام الطلاء بالأسطح المعدنية بطريقة الاقتلاع بجهاز محمول، خطوة بخطوة من تجهيز السطح لحد قراءة النتيجة.",group:"ASTM",topic:"طلاءات",fileName:"ASTM_D4541-Mo.elkasaby.pdf",isNew:true,badgeText:"جديد 🆕",pages:76,dateAdded:"2026-12",strip:"🤝 أُضيفت بناءً على طلب الزملاء — 76 صفحة"},
     {code:"ASTM D2488-17ε1",title:"وصف التربة والتعرف عليها بالعين والإيد في الموقع (Description and Identification of Soils - Visual-Manual)",desc:"دليل ASTM D2488-17ε1 بيشرح إزاي توصف التربة في الموقع بالعين والإيد من غير معمل: تقدير نسب الحبيبات، وصف الحجم والشكل والزوايا، اللون والرائحة والرطوبة، واختبارات اللدونة وقوة الجفاف والتتميع. الوصف الميداني لا يغني عن التصنيف المعملي وفق D2487، والدليل يشرح إصدار 17ε1 مع تنبيه بوجود إصدار أحدث D2488-26.",group:"ASTM",topic:"تربة",fileName:"ASTM D2488- Mo.elkasaby.pdf",isNew:true,badgeText:"جديد 🆕",pages:74,dateAdded:"2026-11",strip:"🆕 وصف التربة الميداني بالعين والإيد — 74 صفحة شرح كامل"},
     {code:"ASTM D4429-09a",title:"اختبار نسبة تحمل كاليفورنيا CBR للتربة في موقعها (CBR of Soils in Place)",desc:"شرح اختبار CBR الحقلي: مكبس 2 بوصة (50.8مم) بمعدل اختراق 0.05 بوصة/دقيقة تحت حمل الشاحنة وأوزان السريتشارج، قراءات الإجهاد والاختراق عند 0.1 و0.2 بوصة، وتصحيح المنحنى وحساب النسبة. تنبيه: الإصدار D4429-09a مسحوب منذ 2018 ويوجد بند عمل لإعادته، فالاستخدام التعاقدي يحتاج مراجعة مواصفات المشروع.",group:"ASTM",topic:"تربة",fileName:"ASTM D4429-Mo.elkasaby.pdf",isNew:true,badgeText:"جديد 🆕",pages:23,dateAdded:"2026-11",strip:"⚠️ CBR حقلي — مسحوبة 2018 وبند عمل لإعادتها — 23 صفحة شرح"},
     {code:"AASHTO M 145",title:"مواصفة تصنيف التربة وخلائط التربة والركام لأغراض إنشاء الطرق (Classification of Soils & Soil-Aggregate Mixtures for Highway Construction)",desc:"مواصفة AASHTO M 145 هي النظام المعتمد لتصنيف التربة وخلائط التربة والركام في أعمال الطرق، وبتقسّمها لمجموعات من A-1 لحد A-7 على أساس التدرج الحبيبي وحدود أتربرج. وبتديك دليل المجموعة (Group Index) اللي بتحكم بيه على صلاحية التربة كطبقة تحت الرصف (Subgrade) من ممتازة لضعيفة.",group:"AASHTO",topic:"تربة",fileName:"AASHTO M 145.Mo.elkasaby.pdf",pinned:true,pages:37,dateAdded:"2026-11",strip:"🔥 هام جداً لكل مهندس طرق — تصنيف التربة A-1 → A-7 ودليل المجموعة"},
@@ -1580,7 +1589,7 @@ function showToast(msg) {
 }
  
 // ── Display Files ──────────────────────
-var TOPIC_ICONS = {خرسانة:'🏗️', تربة:'🌍', أسفلت:'🛣️', مواسير:'🔧', ركام:'🪨', أسمنت:'🏭', إضافات:'🧪'};
+var TOPIC_ICONS = {خرسانة:'🏗️', تربة:'🌍', أسفلت:'🛣️', مواسير:'🔧', طلاءات:'🎨', ركام:'🪨', أسمنت:'🏭', إضافات:'🧪'};
  
 function displayFiles(list, q) {
     q = (q || '').toLowerCase().trim();
@@ -2146,8 +2155,8 @@ function initDashboard() {
     var ttBg      = isDark ? 'rgba(15,22,41,.95)' : 'rgba(15,23,42,.9)';
 
     // Topics: calculated from files
-    var topicOrder  = ['تربة','خرسانة','ركام','أسفلت','مواسير','إضافات','أسمنت'];
-    var topicColors = ['#10b981','#3b82f6','#f59e0b','#6b7280','#8b5cf6','#06b6d4','#f43f5e'];
+    var topicOrder  = ['تربة','خرسانة','ركام','أسفلت','مواسير','إضافات','أسمنت','طلاءات'];
+    var topicColors = ['#10b981','#3b82f6','#f59e0b','#6b7280','#8b5cf6','#06b6d4','#f43f5e','#ec4899'];
     var tCounts = topicOrder.map(function(t){
         return files.filter(function(f){return f.topic===t;}).length;
     });
