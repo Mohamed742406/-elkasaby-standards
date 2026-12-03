@@ -206,27 +206,10 @@ button:active, .btn-primary:active { transform: translateY(0); }
 
 img { transition: transform .35s ease; }
 
-/* Floating WhatsApp Button */
-.wa-float {
-  position: fixed; bottom: 24px; left: 24px; z-index: 9999;
-  width: 60px; height: 60px; border-radius: 50%;
-  background: #16a34a; color:#fff; display:flex; align-items:center; justify-content:center;
-  font-size: 30px; text-decoration:none; box-shadow: 0 8px 24px rgba(22,163,74,.45);
-  animation: pulseWA 2.4s ease-in-out infinite;
-}
-.wa-float:hover { background:#15803d; animation-play-state: paused; transform: scale(1.08); }
-.wa-tooltip {
-  position:absolute; left:72px; background:#111827; color:#fff;
-  padding:.5rem .75rem; border-radius:.5rem; font-size:.78rem; font-weight:700;
-  white-space:nowrap; opacity:0; pointer-events:none; transition: opacity .25s ease;
-}
-.wa-float:hover .wa-tooltip { opacity:1; }
-
 /* Mobile typography & tap targets */
 @media (max-width: 640px) {
   html { font-size: 15px; }
   .hdr { padding: .6rem .75rem !important; }
-  .wa-float { width: 56px; height: 56px; font-size: 26px; bottom: 18px; left: 18px; }
   button, .btn-primary, .btn-outline, .cat-btn, .topic-btn, a.d-action-btn {
     min-height: 44px; /* touch target */
   }
@@ -234,10 +217,37 @@ img { transition: transform .35s ease; }
 }
 @media (prefers-reduced-motion: reduce) {
   .reveal, .reveal.in-view { opacity:1; transform:none; transition:none; }
-  .wa-float { animation: none; }
   * { scroll-behavior: auto !important; }
 }
 
+
+/* Design review fixes (Dec 2026) */
+.t-ar { display:block; unicode-bidi:plaintext; }
+.t-en { display:block; direction:ltr; text-align:left; unicode-bidi:isolate; font-weight:500; font-size:.78rem; line-height:1.4; margin-top:.2rem; opacity:.85; }
+.file-card .t-ar, .file-card .t-en { display:-webkit-box; -webkit-box-orient:vertical; overflow:hidden; }
+.file-card .t-ar { -webkit-line-clamp:2; line-clamp:2; }
+.file-card .t-en { -webkit-line-clamp:2; line-clamp:2; }
+.g-files { align-items: stretch; }
+.file-card { display:flex; flex-direction:column; }
+.file-card .card-actions { margin-top:auto; }
+.card-meta { display:flex; align-items:center; justify-content:space-between; gap:.5rem; margin-bottom:.6rem; }
+.card-meta .date-badge { margin-top:0; }
+.pages-chip { background:#f0fdf4; color:#166534; border:1px solid #bbf7d0; border-radius:.4rem; font-size:.65rem; font-weight:700; padding:.1rem .4rem; white-space:nowrap; }
+body.dark .pages-chip { background:rgba(34,197,94,.12); color:#86efac; border-color:rgba(134,239,172,.25); }
+.has-ribbon .tags-row { margin-left:2.6rem; }
+.new-badge, .soon-badge, .hot-badge { top:10px; left:-38px; padding:3px 38px; font-size:.66rem; }
+.db-charts-row > *, .db-bottom-row > *, .db-grid > * { min-width:0; }
+.db-bottom-row > * { overflow-x:auto; }
+@media (max-width: 760px) {
+  .db-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .db-charts-row, .db-bottom-row { grid-template-columns: minmax(0,1fr); }
+}
+.hdr { transition: transform .25s ease; }
+@media (max-width: 640px) {
+  .hdr.hdr-hide { transform: translateY(-100%); }
+  #searchInput { font-size:.85rem !important; text-overflow:ellipsis; }
+  #scrollTopBtn { width:40px !important; height:40px !important; bottom:14px !important; left:12px !important; opacity:.8; font-size:.95rem !important; }
+}
 </style>
 
     <!-- ── PWA Manifest ── -->
@@ -952,7 +962,7 @@ img { transition: transform .35s ease; }
                 <input type="text" id="searchInput" oninput="searchFiles()" class="d-input"
                     style="width:100%;padding:.875rem 3rem .875rem 1rem;border:2px solid #e5e7eb;border-radius:.75rem;font-size:.95rem;outline:none;background:#fff;"
                     onfocus="this.style.borderColor='#1E3A8A'" onblur="this.style.borderColor='#e5e7eb'"
-                    placeholder="🔍 ابحث برقم الكود مثلاً C94 أو بالموضوع... ( / )">
+                    placeholder="🔍 ابحث بالكود (C94) أو الموضوع">
                 <span id="searchClear" onclick="clearSearch()"
                     style="display:none;position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:#9ca3af;cursor:pointer;">✕</span>
             </div>
@@ -1431,6 +1441,18 @@ function getRelated(code) {
     }).slice(0,3);
 }
 
+
+function splitTitle(t) {
+    var m = String(t).match(/^(.*?)\s*\(([^\n]*)\)\s*$/);
+    if (m && /[\u0600-\u06FF]/.test(m[1]) && /[A-Za-z]/.test(m[2])) return { ar: m[1], en: m[2] };
+    if (!/[\u0600-\u06FF]/.test(t) && /[A-Za-z]/.test(t)) return { ar: '', en: String(t) };
+    return { ar: String(t), en: '' };
+}
+function titleHtml(t, q) {
+    var p = splitTitle(t), f = q ? function(x){ return hl(x, q); } : function(x){ return x; };
+    return (p.ar ? '<span class="t-ar">' + f(p.ar) + '</span>' : '') + (p.en ? '<span class="t-en d-text2">' + f(p.en) + '</span>' : '');
+}
+
 function hl(text, q) {
     if (!q || q.length < 2) return text;
     try {
@@ -1617,7 +1639,7 @@ function displayFiles(list, q) {
         var ft = file.title.replace(/'/g,"\\'");
  
         var badge = '';
-        var pagesBadge = file.pages ? '<div style="position:absolute;bottom:.6rem;left:.75rem;background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;border-radius:.4rem;font-size:.65rem;font-weight:700;padding:.1rem .4rem;z-index:5;">📄 ' + file.pages + '</div>' : '';
+        var pagesBadge = '';
         if (isSoon)               badge = '<div class="soon-badge">قريباً ⏳</div>';
         else if (file.badgeText) badge = '<div class="new-badge">' + file.badgeText + '</div>';
         else if (file.isNew)     badge = '<div class="new-badge">جديد 🔥</div>';
@@ -1650,20 +1672,20 @@ function displayFiles(list, q) {
         }
  
         var card = document.createElement('div');
-        card.className = 'file-card d-card fade-in';
+        card.className = 'file-card d-card fade-in' + (badge ? ' has-ribbon' : '');
         card.style.animationDelay = (i * 0.035) + 's';
         card.innerHTML = favHtml + badge
             + '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.75rem;">'
             + '<span style="background:#eff6ff;color:#1E3A8A;padding:.2rem .6rem;border-radius:.5rem;font-weight:700;font-family:monospace;font-size:.78rem;border:1px solid #bfdbfe;">' + file.code + '</span>'
-            + '<div style="display:flex;gap:.35rem;align-items:center;">'
+            + '<div class="tags-row" style="display:flex;gap:.35rem;align-items:center;">'
             + '<span class="topic-' + file.topic + '" style="padding:.15rem .5rem;border-radius:9999px;font-size:.7rem;font-weight:700;">' + icon + ' ' + file.topic + '</span>'
             + '<span style="background:#f3f4f6;color:#6b7280;padding:.15rem .5rem;border-radius:9999px;font-size:.7rem;font-weight:700;">' + file.group + '</span>'
             + '</div></div>'
             + (file.code === 'ASTM C618' ? '<div class="c618-important-strip">🔥 جديد وهام جداً — دستور الفلاي أش والبوزولانا N · F · C</div>' : (file.strip ? '<div class="c618-important-strip">' + file.strip + '</div>' : ''))
-            + '<h3 class="d-text" style="font-size:.9rem;font-weight:700;margin-bottom:.4rem;line-height:1.45;">' + hl(file.title, q) + '</h3>'
+            + '<h3 class="d-text" style="font-size:.9rem;font-weight:700;margin-bottom:.4rem;line-height:1.45;">' + titleHtml(file.title, q) + '</h3>'
             + '<p class="d-text2 line-clamp-2" style="color:#6b7280;font-size:.82rem;margin-bottom:.5rem;line-height:1.55;">' + hl(file.desc, q) + '</p>'
-            + (file.dateAdded ? '<div class="date-badge">📅 ' + file.dateAdded.replace('-','/')  + '</div>' : '')
-            + '<div style="padding-top:.875rem;border-top:1px solid #f3f4f6;display:flex;gap:.4rem;">' + actions + '</div>';
+            + ((file.dateAdded || file.pages) ? '<div class="card-meta">' + (file.dateAdded ? '<div class="date-badge">📅 ' + file.dateAdded.replace('-','/')  + '</div>' : '<span></span>') + (file.pages ? '<span class="pages-chip">📄 ' + file.pages + ' صفحة</span>' : '') + '</div>' : '')
+            + '<div class="card-actions" style="padding-top:.875rem;border-top:1px solid #f3f4f6;display:flex;gap:.4rem;">' + actions + '</div>';
  
         if (!isSoon) {
             card.addEventListener('click', (function(f){ return function(e){
@@ -1816,7 +1838,7 @@ function openDetail(file) {
         '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem;">'
         + '<span style="background:#eff6ff;color:#1E3A8A;padding:.25rem .75rem;border-radius:.5rem;font-weight:700;font-family:monospace;font-size:.85rem;">' + file.code + '</span>'
         + '<span class="topic-' + file.topic + '" style="padding:.2rem .75rem;border-radius:9999px;font-size:.78rem;font-weight:700;">' + icon + ' ' + file.topic + '</span></div>'
-        + '<h3 class="d-text" style="font-size:1.15rem;font-weight:700;margin-bottom:.875rem;">' + file.title + '</h3>'
+        + '<h3 class="d-text" style="font-size:1.15rem;font-weight:700;margin-bottom:.875rem;">' + titleHtml(file.title) + '</h3>'
         + '<p class="d-text2" style="color:#6b7280;line-height:1.7;margin-bottom:1.25rem;">' + file.desc + '</p>'
         + (INFOGRAPHICS[file.code] ? '<div style="margin-bottom:1.25rem;border-radius:.875rem;overflow:hidden;border:1px solid #e5e7eb;box-shadow:0 2px 8px rgba(0,0,0,.07)"><img src="'+INFOGRAPHICS[file.code]+'" alt="إنفوجرافيك '+file.code+'" style="width:100%;display:block;cursor:zoom-in;" onclick="this.style.transform=this.style.transform?\'\':\' scale(1.5)\';this.style.transition=\'transform .3s\';this.style.zIndex=\'10\';this.style.position=\'relative\'"/><div style="text-align:center;font-size:.7rem;color:#9ca3af;padding:.4rem;">📊 ملخص بصري للمواصفة — اضغط للتكبير</div></div>' : '')
         + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:.625rem;margin-bottom:1.25rem;">'
@@ -2249,7 +2271,7 @@ function initDashboard() {
         hotFiles.forEach(function(f){
             tb.innerHTML+='<tr>'
                 +'<td><span class="db-code-badge">'+f.code+'</span></td>'
-                +'<td style="font-weight:600">'+f.title+'</td>'
+                +'<td style="font-weight:600">'+titleHtml(f.title)+'</td>'
                 +'<td><span class="db-topic-pill dtp-'+f.topic+'">'+f.topic+'</span></td>'
                 +'<td style="font-family:monospace;font-size:.78rem;color:'+(isDark?'#475569':'#9ca3af')+'">'+( f.pages||'—')+'</td>'
                 +'<td><span class="db-hot-dot" title="الأكثر طلباً"></span></td>'
@@ -2505,12 +2527,23 @@ self.addEventListener('notificationclick', function(e) {
 */
 </script>
 
-<!-- Floating WhatsApp CTA -->
-<a href="https://wa.me/966581295794?text=السلام%20عليكم،%20عايز%20استفسر%20عن%20المواصفات" target="_blank" rel="noopener"
-   class="wa-float" aria-label="تواصل واتساب">
-  <span aria-hidden="true">💬</span>
-  <span class="wa-tooltip">اطلب الآن عبر واتساب</span>
-</a>
+
+<script>
+(function(){
+  var last = 0, hdr = document.querySelector('.hdr');
+  if (!hdr) return;
+  window.addEventListener('scroll', function(){
+    var y = window.scrollY || 0;
+    if (window.innerWidth <= 640) {
+      var dd = document.getElementById('themeDropdown');
+      var open = dd && dd.style.display === 'block';
+      if (y > last + 6 && y > 120 && !open) hdr.classList.add('hdr-hide');
+      else if (y < last - 6 || y < 80) hdr.classList.remove('hdr-hide');
+    } else hdr.classList.remove('hdr-hide');
+    last = y;
+  }, { passive: true });
+})();
+</script>
 
 <!-- Scroll Reveal -->
 <script>
