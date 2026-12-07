@@ -33,7 +33,7 @@
 ]}</script>
     <meta name="theme-color" content="#1E3A8A">
     <link rel="canonical" href="https://mohamed742406.github.io/-elkasaby-standards/">
-    <link rel="preload" as="image" href="images/elkasaby_drone_view_city_zoomed.png" fetchpriority="high">
+    <link rel="preload" as="image" href="images/elkasaby_hero.webp" fetchpriority="high">
     <meta name="format-detection" content="telephone=no">
 
  
@@ -257,7 +257,7 @@ body.dark .pages-chip { background:rgba(34,197,94,.12); color:#86efac; border-co
     <link rel="canonical" href="https://mohamed742406.github.io/-elkasaby-standards/">
     <meta name="theme-color" content="#1E3A8A">
     <link rel="canonical" href="https://mohamed742406.github.io/-elkasaby-standards/">
-    <link rel="preload" as="image" href="images/elkasaby_drone_view_city_zoomed.png" fetchpriority="high">
+    <link rel="preload" as="image" href="images/elkasaby_hero.webp" fetchpriority="high">
     <meta name="format-detection" content="telephone=no">
 
     <meta name="mobile-web-app-capable" content="yes">
@@ -749,6 +749,19 @@ body.dark .pages-chip { background:rgba(34,197,94,.12); color:#86efac; border-co
         .theme-opt:hover { background: rgba(255,255,255,.08) !important; color: #fff !important; }
         .theme-opt.active-opt { background: rgba(255,255,255,.12) !important; color: #fff !important; }
     </style>
+<style>
+/* Mobile compact top (Dec 2026) */
+@media(max-width:639px){
+ .g-stats{grid-template-columns:repeat(4,1fr)!important;gap:.4rem!important;margin:.75rem 0!important}
+ .g-stats .d-stat{padding:.5rem .25rem!important;text-align:center}
+ .g-stats .d-stat>div:first-child{font-size:.62rem!important}
+ .g-stats .d-stat>div:nth-child(2){font-size:1.05rem!important}
+ .g-cats{display:flex!important;overflow-x:auto;gap:.5rem!important;padding-bottom:.4rem;scrollbar-width:none}
+ .g-cats .cat-btn{flex:0 0 auto;min-height:44px!important;min-width:76px;padding:.4rem .6rem!important;flex-direction:row!important;gap:.35rem}
+ #topicRow{flex-wrap:nowrap!important;overflow-x:auto;gap:.45rem!important;margin-bottom:1rem!important;scrollbar-width:none}
+ #topicRow .topic-btn{flex:0 0 auto;white-space:nowrap}
+}
+</style>
 </head>
  
 <body>
@@ -767,7 +780,7 @@ body.dark .pages-chip { background:rgba(34,197,94,.12); color:#86efac; border-co
 <header class="hdr">
     <div style="max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem;">
         <div style="display:flex;align-items:center;gap:.75rem;">
-            <div style="background:rgba(255,255,255,.1);padding:.25rem;border-radius:.5rem;width:64px;height:64px;display:flex;align-items:center;justify-content:center;"><img width="1024" height="1024" src="images/elkasaby_logo.png" alt="شعار منصة القصبى" loading="lazy" style="width:60px;height:60px;object-fit:contain;border-radius:.5rem;"></div>
+            <div style="background:rgba(255,255,255,.1);padding:.25rem;border-radius:.5rem;width:64px;height:64px;display:flex;align-items:center;justify-content:center;"><img width="1024" height="1024" src="images/elkasaby_logo_256.webp" alt="شعار منصة القصبى" loading="lazy" style="width:60px;height:60px;object-fit:contain;border-radius:.5rem;"></div>
             <div>
                 <div style="font-size:1.1rem;font-weight:800;">منصة القصبى</div>
                 <div style="font-size:.72rem;color:#bfdbfe;">للمواصفات الهندسية وشرح الأكواد</div>
@@ -817,7 +830,7 @@ body.dark .pages-chip { background:rgba(34,197,94,.12); color:#86efac; border-co
 
 <!-- ══ HERO BANNER ══ -->
 <section style="width:100%;position:relative;overflow:hidden;background:#0c1a3a;">
-  <img loading="lazy" decoding="async" width="1600" height="685" src="images/elkasaby_drone_view_city_zoomed.png"
+  <img loading="lazy" decoding="async" width="1600" height="685" src="images/elkasaby_hero.webp"
        alt="منصة القصبى للمواصفات الهندسية"
        style="width:100%;display:block;">
   <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(12,26,58,.15) 0%,rgba(12,26,58,.55) 100%);"></div>
@@ -1001,7 +1014,7 @@ body.dark .pages-chip { background:rgba(34,197,94,.12); color:#86efac; border-co
         <span style="width:.25rem;height:1.75rem;background:#16a34a;border-radius:9999px;display:inline-block;"></span>
         <h2 class="d-text" style="font-size:.95rem;font-weight:700;">حسب الموضوع:</h2>
     </div>
-    <div style="display:flex;flex-wrap:wrap;gap:.625rem;margin-bottom:2rem;">
+    <div id="topicRow" style="display:flex;flex-wrap:wrap;gap:.625rem;margin-bottom:2rem;">
         <button class="topic-btn active" data-topic="all"    onclick="filterTopic('all')">🗂️ الكل</button>
         <button class="topic-btn"       data-topic="خرسانة" onclick="filterTopic('خرسانة')">🏗️ خرسانة</button>
         <button class="topic-btn"       data-topic="تربة"   onclick="filterTopic('تربة')">🌍 تربة</button>
@@ -1073,7 +1086,7 @@ body.dark .pages-chip { background:rgba(34,197,94,.12); color:#86efac; border-co
         <div class="g-services-v2">
             <a href="https://mohamed742406.github.io/asphalt-mix-design-platform/" target="_blank" class="svc-card-v2">
                 <div class="svc-card-v2-imgwrap">
-                    <img src="images/asphalt-platform-card.jpg" alt="منصة تصميم الخلطات الإسفلتية" loading="lazy">
+                    <img src="images/asphalt-platform-card.webp" alt="منصة تصميم الخلطات الإسفلتية" loading="lazy">
                     <div class="svc-card-v2-badge">🛣️</div>
                 </div>
                 <div class="svc-card-v2-body" style="background:linear-gradient(135deg,#0f2a4a,#b8860b);">
@@ -1084,7 +1097,7 @@ body.dark .pages-chip { background:rgba(34,197,94,.12); color:#86efac; border-co
             </a>
             <a href="https://mohamed742406.github.io/plate-load-test/" target="_blank" class="svc-card-v2">
                 <div class="svc-card-v2-imgwrap">
-                    <img src="images/load-test-platform-card.png" alt="منصة اختبار التحميل" loading="lazy">
+                    <img src="images/load-test-platform-card.webp" alt="منصة اختبار التحميل" loading="lazy">
                     <div class="svc-card-v2-badge">⚖️</div>
                 </div>
                 <div class="svc-card-v2-body" style="background:linear-gradient(135deg,#1e3a8a,#1e40af);">
@@ -1095,7 +1108,7 @@ body.dark .pages-chip { background:rgba(34,197,94,.12); color:#86efac; border-co
             </a>
             <a href="https://mohamed742406.github.io/materials-lab/" target="_blank" class="svc-card-v2">
                 <div class="svc-card-v2-imgwrap">
-                    <img src="images/concrete-platform-card.png" alt="منصة اختبار المواد وتصميم الخلطات الخرسانية" loading="lazy">
+                    <img src="images/concrete-platform-card.webp" alt="منصة اختبار المواد وتصميم الخلطات الخرسانية" loading="lazy">
                     <div class="svc-card-v2-badge">🧪</div>
                 </div>
                 <div class="svc-card-v2-body" style="background:linear-gradient(135deg,#374151,#1f2937);">
@@ -1106,7 +1119,7 @@ body.dark .pages-chip { background:rgba(34,197,94,.12); color:#86efac; border-co
             </a>
             <a href="https://mohamed742406.github.io/soil-lab-platform/" target="_blank" class="svc-card-v2">
                 <div class="svc-card-v2-imgwrap">
-                    <img src="images/soil-platform-card.png" alt="منصة اختبارات التربة" loading="lazy">
+                    <img src="images/soil-platform-card.webp" alt="منصة اختبارات التربة" loading="lazy">
                     <div class="svc-card-v2-badge">🌍</div>
                 </div>
                 <div class="svc-card-v2-body" style="background:linear-gradient(135deg,#8B4513,#654321);">
@@ -1144,7 +1157,7 @@ body.dark .pages-chip { background:rgba(34,197,94,.12); color:#86efac; border-co
 
         <!-- Logo -->
         <div class="dua-logo">
-            <img loading="lazy" decoding="async" width="1024" height="1024" src="images/elkasaby_logo.png" alt="شعار منصة القصبى" style="width:90px;height:90px;object-fit:contain;border-radius:14px;">
+            <img loading="lazy" decoding="async" width="1024" height="1024" src="images/elkasaby_logo_256.webp" alt="شعار منصة القصبى" style="width:90px;height:90px;object-fit:contain;border-radius:14px;">
         </div>
 
         <!-- Bismillah -->
@@ -1492,7 +1505,7 @@ function showAll() {
 // ضع رابط الـ Worker هنا بعد النشر. لو تُرك فارغًا تظهر «—» و«التقييم غير متاح».
 var STATS_API = 'https://elkasaby-stats.elkasaby1988.workers.dev';
 var statsCache = null, statsWaiters = null;
-function fmtN(n){ return (typeof n==='number') ? n.toLocaleString('ar-EG') : '—'; }
+function fmtN(n){ return (typeof n==='number') ? n.toLocaleString('en-US') : '—'; }
 function loadServerStats(cb, force){
     if (!STATS_API) { cb(null); return; }
     if (force) { statsCache = null; }
@@ -1718,15 +1731,11 @@ function searchFiles() {
     if(clr) clr.style.display = q ? 'block' : 'none';
  
     var qn = normalizeAr(q);
+    var toks = qn.split(/\s+/).filter(Boolean);
     var filtered = files.filter(function(f){
-        var ms = !q || (
-            f.title.toLowerCase().includes(q) ||
-            normalizeAr(f.title).includes(qn) ||
-            f.code.toLowerCase().includes(q) ||
-            normalizeAr(f.desc).includes(qn) ||
-            (f.topic||'').includes(q) ||
-            normalizeAr(f.topic||'').includes(qn)
-        );
+        var hay  = normalizeAr((f.title||'') + ' ' + (f.code||'') + ' ' + (f.desc||'') + ' ' + (f.topic||'')).toLowerCase();
+        var hay2 = hay.replace(/[\s\-\/]/g, '');
+        var ms = toks.every(function(t){ return hay.indexOf(t) > -1 || hay2.indexOf(t.replace(/[\-\/]/g, '')) > -1; });
         return ms && (currentCategory==='all'||f.group===currentCategory) && (currentTopic==='all'||f.topic===currentTopic);
     });
     if (sort==='newest')         filtered.sort(function(a,b){ var da=a.dateAdded||'', db=b.dateAdded||''; if (db!==da) return db<da?-1:1; return (b.isNew?1:0)-(a.isNew?1:0); });
