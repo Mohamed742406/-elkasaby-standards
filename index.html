@@ -226,10 +226,26 @@ img { transition: transform .35s ease; }
 .t-en { display:block; direction:ltr; text-align:left; unicode-bidi:isolate; font-weight:500; font-size:.78rem; line-height:1.4; margin-top:.2rem; opacity:.85; }
 .file-card .t-ar, .file-card .t-en { display:-webkit-box; -webkit-box-orient:vertical; overflow:hidden; }
 .file-card .t-ar { -webkit-line-clamp:2; line-clamp:2; }
-.file-card .t-en { -webkit-line-clamp:2; line-clamp:2; }
+.file-card .t-en { -webkit-line-clamp:1; line-clamp:1; }
 .g-files { align-items: stretch; }
 .file-card { display:flex; flex-direction:column; }
 .file-card .card-actions { margin-top:auto; }
+/* ── Bidi + uniform-card fixes (Dec 11 2026) ───────────────────────── */
+.code-chip { direction:ltr; unicode-bidi:isolate; display:inline-block; white-space:nowrap; }
+.banner-codes { direction:ltr; unicode-bidi:isolate; }
+.card-strip-slot { height:2.05rem; margin-bottom:.55rem; display:flex; align-items:center; }
+.card-strip-slot .c618-important-strip { margin-bottom:0; width:100%; }
+.file-card h3 { min-height:calc(2 * 1.45em + 1.4em); display:flex; flex-direction:column; justify-content:center; }
+.file-card .card-desc { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; line-clamp:2; overflow:hidden; min-height:calc(2 * 1.55em); }
+.card-meta { min-height:1.45rem; }
+.rating-slot { min-height:1.6rem; display:flex; align-items:center; justify-content:flex-end; }
+@media (max-width:640px){
+  .card-strip-slot:empty { height:0; margin-bottom:.25rem; }
+  .file-card h3 { min-height:0; display:block; }
+  .file-card .card-desc { min-height:0; }
+  .rating-slot { min-height:0; }
+}
+/* ──────────────────────────────────────────────────────────────────── */
 .card-meta { display:flex; align-items:center; justify-content:space-between; gap:.5rem; margin-bottom:.6rem; }
 .card-meta .date-badge { margin-top:0; }
 .pages-chip { background:#f0fdf4; color:#166534; border:1px solid #bbf7d0; border-radius:.4rem; font-size:.65rem; font-weight:700; padding:.1rem .4rem; white-space:nowrap; }
@@ -975,7 +991,7 @@ body.dark .pages-chip { background:rgba(34,197,94,.12); color:#86efac; border-co
                 <input type="text" id="searchInput" oninput="searchFiles()" class="d-input"
                     style="width:100%;padding:.875rem 3rem .875rem 1rem;border:2px solid #e5e7eb;border-radius:.75rem;font-size:.95rem;outline:none;background:#fff;"
                     onfocus="this.style.borderColor='#1E3A8A'" onblur="this.style.borderColor='#e5e7eb'"
-                    placeholder="🔍 ابحث بالكود (C94) أو الموضوع">
+                    placeholder="🔍 ابحث بالكود ⁨(C94)⁩ أو الموضوع">
                 <span id="searchClear" onclick="clearSearch()"
                     style="display:none;position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:#9ca3af;cursor:pointer;">✕</span>
             </div>
@@ -1056,10 +1072,11 @@ body.dark .pages-chip { background:rgba(34,197,94,.12); color:#86efac; border-co
                 <span style="font-size:.68rem;font-weight:800;letter-spacing:.12em;color:#fde68a;">🔥 جديد جداً — مواصفتين: مقاومة ضغط المونة والتصاق الطلاءات</span>
             </div>
             <div style="font-size:1.05rem;font-weight:800;margin-bottom:.4rem;color:#fff;text-shadow:0 0 20px rgba(251,191,36,.4);">
-                ASTM C109/C109M-23 + ASTM D4541-22 — مقاومة ضغط مونة الأسمنت وقوة التصاق الطلاءات بالاقتلاع
+                <span class="banner-codes" style="display:block;font-family:monospace;font-size:.95rem;font-weight:800;letter-spacing:.02em;margin-bottom:.15rem;">ASTM C109/C109M-23 + ASTM D4541-22</span>
+                <span style="display:block;">مقاومة ضغط مونة الأسمنت وقوة التصاق الطلاءات بالاقتلاع</span>
             </div>
             <div style="font-size:.81rem;color:#fef3c7;line-height:1.7;margin-bottom:.75rem;">
-                <strong style="color:#fde68a;">ASTM C109/C109M-23</strong> بيشرح اختبار مقاومة الضغط لمونة الأسمنت الهيدروليكي بمكعبات 50 مم. و<strong style="color:#fde68a;">ASTM D4541-22</strong> بيشرح قياس قوة التصاق الطلاءات بالأسطح المعدنية بالاقتلاع بجهاز محمول.
+                <strong dir="ltr" style="color:#fde68a;unicode-bidi:isolate;">ASTM C109/C109M-23</strong> بيشرح اختبار مقاومة الضغط لمونة الأسمنت الهيدروليكي بمكعبات 50 مم. <span dir="rtl" style="unicode-bidi:isolate;color:#fde68a;font-weight:700;">و <span dir="ltr" style="unicode-bidi:isolate;">ASTM D4541-22</span></span> بيشرح قياس قوة التصاق الطلاءات بالأسطح المعدنية بالاقتلاع بجهاز محمول.
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;">
                 <span style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:.4rem;padding:.15rem .55rem;font-size:.72rem;font-weight:700;">📄 80 صفحة — C109</span>
@@ -1461,9 +1478,14 @@ function splitTitle(t) {
     if (!/[\u0600-\u06FF]/.test(t) && /[A-Za-z]/.test(t)) return { ar: '', en: String(t) };
     return { ar: String(t), en: '' };
 }
+function iso(s) {
+    /* isolate Latin runs that sit inside Arabic parentheses, so the
+       brackets are laid out LTR and stop mirroring in RTL paragraphs */
+    return String(s == null ? '' : s).replace(/\(([^()]*[A-Za-z][^()]*)\)/g, '\u2068($1)\u2069');
+}
 function titleHtml(t, q) {
-    var p = splitTitle(t), f = q ? function(x){ return hl(x, q); } : function(x){ return x; };
-    return (p.ar ? '<span class="t-ar">' + f(p.ar) + '</span>' : '') + (p.en ? '<span class="t-en d-text2">' + f(p.en) + '</span>' : '');
+    var p = splitTitle(t), f = q ? function(x){ return hl(iso(x), q); } : function(x){ return iso(x); };
+    return (p.ar ? '<span class="t-ar">' + f(p.ar) + '</span>' : '') + (p.en ? '<span class="t-en d-text2">' + f(p.en) + '</span>' : '<span class="t-en d-text2" aria-hidden="true"></span>');
 }
 
 function hl(text, q) {
@@ -1689,15 +1711,15 @@ function displayFiles(list, q) {
         card.style.animationDelay = (i * 0.035) + 's';
         card.innerHTML = favHtml + badge
             + '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.75rem;">'
-            + '<span style="background:#eff6ff;color:#1E3A8A;padding:.2rem .6rem;border-radius:.5rem;font-weight:700;font-family:monospace;font-size:.78rem;border:1px solid #bfdbfe;">' + file.code + '</span>'
+            + '<span class="code-chip" dir="ltr" style="background:#eff6ff;color:#1E3A8A;padding:.2rem .6rem;border-radius:.5rem;font-weight:700;font-family:monospace;font-size:.78rem;border:1px solid #bfdbfe;">' + file.code + '</span>'
             + '<div class="tags-row" style="display:flex;gap:.35rem;align-items:center;">'
             + '<span class="topic-' + file.topic + '" style="padding:.15rem .5rem;border-radius:9999px;font-size:.7rem;font-weight:700;">' + icon + ' ' + file.topic + '</span>'
             + '<span style="background:#f3f4f6;color:#6b7280;padding:.15rem .5rem;border-radius:9999px;font-size:.7rem;font-weight:700;">' + file.group + '</span>'
             + '</div></div>'
-            + (file.code === 'ASTM C618' ? '<div class="c618-important-strip">🔥 جديد وهام جداً — دستور الفلاي أش والبوزولانا N · F · C</div>' : (file.strip ? '<div class="c618-important-strip">' + file.strip + '</div>' : ''))
+            + '<div class="card-strip-slot">' + (file.code === 'ASTM C618' ? '<div class="c618-important-strip">🔥 جديد وهام جداً — دستور الفلاي أش والبوزولانا N · F · C</div>' : (file.strip ? '<div class="c618-important-strip">' + iso(file.strip) + '</div>' : '')) + '</div>'
             + '<h3 class="d-text" style="font-size:.9rem;font-weight:700;margin-bottom:.4rem;line-height:1.45;">' + titleHtml(file.title, q) + '</h3>'
-            + '<p class="d-text2 line-clamp-2" style="color:#6b7280;font-size:.82rem;margin-bottom:.5rem;line-height:1.55;">' + hl(file.desc, q) + '</p>'
-            + ((file.dateAdded || file.pages) ? '<div class="card-meta">' + (file.dateAdded ? '<div class="date-badge">📅 ' + file.dateAdded.replace('-','/')  + '</div>' : '<span></span>') + (file.pages ? '<span class="pages-chip">📄 ' + file.pages + ' صفحة</span>' : '') + '</div>' : '')
+            + '<p class="d-text2 card-desc" style="color:#6b7280;font-size:.82rem;margin-bottom:.5rem;line-height:1.55;">' + hl(iso(file.desc), q) + '</p>'
+            + '<div class="card-meta">' + (file.dateAdded ? '<div class="date-badge">📅 ' + file.dateAdded.replace('-','/')  + '</div>' : '<span></span>') + (file.pages ? '<span class="pages-chip">📄 ' + file.pages + ' صفحة</span>' : '') + '</div>'
             + '<div class="card-actions" style="padding-top:.875rem;border-top:1px solid #f3f4f6;display:flex;gap:.4rem;">' + actions + '</div>';
  
         if (!isSoon) {
@@ -1848,7 +1870,7 @@ function openDetail(file) {
         + '<span style="background:#eff6ff;color:#1E3A8A;padding:.25rem .75rem;border-radius:.5rem;font-weight:700;font-family:monospace;font-size:.85rem;">' + file.code + '</span>'
         + '<span class="topic-' + file.topic + '" style="padding:.2rem .75rem;border-radius:9999px;font-size:.78rem;font-weight:700;">' + icon + ' ' + file.topic + '</span></div>'
         + '<h3 class="d-text" style="font-size:1.15rem;font-weight:700;margin-bottom:.875rem;">' + titleHtml(file.title) + '</h3>'
-        + '<p class="d-text2" style="color:#6b7280;line-height:1.7;margin-bottom:1.25rem;">' + file.desc + '</p>'
+        + '<p class="d-text2" style="color:#6b7280;line-height:1.7;margin-bottom:1.25rem;">' + iso(file.desc) + '</p>'
         + (INFOGRAPHICS[file.code] ? '<div style="margin-bottom:1.25rem;border-radius:.875rem;overflow:hidden;border:1px solid #e5e7eb;box-shadow:0 2px 8px rgba(0,0,0,.07)"><img src="'+INFOGRAPHICS[file.code]+'" alt="إنفوجرافيك '+file.code+'" style="width:100%;display:block;cursor:zoom-in;" onclick="this.style.transform=this.style.transform?\'\':\' scale(1.5)\';this.style.transition=\'transform .3s\';this.style.zIndex=\'10\';this.style.position=\'relative\'"/><div style="text-align:center;font-size:.7rem;color:#9ca3af;padding:.4rem;">📊 ملخص بصري للمواصفة — اضغط للتكبير</div></div>' : '')
         + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:.625rem;margin-bottom:1.25rem;">'
         + '<div class="d-inner-bg" style="background:#f9fafb;padding:.75rem;border-radius:.75rem;"><div style="font-size:.7rem;color:#9ca3af;margin-bottom:.2rem;">نوع الكود</div><div class="d-text" style="font-weight:700;">' + file.group + '</div></div>'
@@ -2090,10 +2112,11 @@ function injectCardRating(code, cardEl) {
     fetchRating(code, function(data) {
         if (!data) return;
         var div = document.createElement('div');
+        div.className = 'rating-slot';
         div.innerHTML = buildCardStars(code, data);
         var actions = cardEl.querySelector('[style*="border-top:1px solid #f3f4f6;display:flex"]');
-        if (actions) cardEl.insertBefore(div.firstChild, actions);
-        else cardEl.appendChild(div.firstChild);
+        if (actions) cardEl.insertBefore(div, actions);
+        else cardEl.appendChild(div);
     });
 }
 
