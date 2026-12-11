@@ -245,6 +245,15 @@ img { transition: transform .35s ease; }
   .file-card .card-desc { min-height:0; }
   .rating-slot { min-height:0; }
 }
+/* ── Edition + status marker (preview) ─────────────────────────────── */
+.st-pill { display:inline-flex; align-items:center; gap:.25rem; border-radius:9999px; font-size:.66rem; font-weight:800; padding:.1rem .5rem; white-space:nowrap; border:1px solid; }
+.st-active   { background:#ecfdf5; color:#065f46; border-color:#a7f3d0; }
+.st-superseded { background:#fffbeb; color:#92400e; border-color:#fde68a; }
+.st-withdrawn { background:#fef2f2; color:#991b1b; border-color:#fecaca; }
+.st-unknown  { background:#f3f4f6; color:#6b7280; border-color:#e5e7eb; }
+.st-reapproved { background:#ecfeff; color:#155e75; border-color:#a5f3fc; }
+.st-unstated { background:#eef2ff; color:#3730a3; border-color:#c7d2fe; }
+.card-meta .st-pill { margin-left:.35rem; }
 /* ──────────────────────────────────────────────────────────────────── */
 .card-meta { display:flex; align-items:center; justify-content:space-between; gap:.5rem; margin-bottom:.6rem; }
 .card-meta .date-badge { margin-top:0; }
@@ -1260,7 +1269,7 @@ var files = [
     {code:"ASTM D2488-17ε1",title:"وصف التربة والتعرف عليها بالعين والإيد في الموقع (Description and Identification of Soils - Visual-Manual)",desc:"دليل ASTM D2488-17ε1 بيشرح إزاي توصف التربة في الموقع بالعين والإيد من غير معمل: تقدير نسب الحبيبات، وصف الحجم والشكل والزوايا، اللون والرائحة والرطوبة، واختبارات اللدونة وقوة الجفاف والتتميع. الوصف الميداني لا يغني عن التصنيف المعملي وفق D2487، والدليل يشرح إصدار 17ε1 مع تنبيه بوجود إصدار أحدث D2488-26.",group:"ASTM",topic:"تربة",fileName:"ASTM D2488- Mo.elkasaby.pdf",isNew:true,badgeText:"جديد 🆕",pages:74,dateAdded:"2026-11",strip:"🆕 وصف التربة الميداني بالعين والإيد — 74 صفحة شرح كامل"},
     {code:"ASTM D4429-09a",title:"اختبار نسبة تحمل كاليفورنيا CBR للتربة في موقعها (CBR of Soils in Place)",desc:"شرح اختبار CBR الحقلي: مكبس 2 بوصة (50.8مم) بمعدل اختراق 0.05 بوصة/دقيقة تحت حمل الشاحنة وأوزان السريتشارج، قراءات الإجهاد والاختراق عند 0.1 و0.2 بوصة، وتصحيح المنحنى وحساب النسبة. تنبيه: الإصدار D4429-09a مسحوب منذ 2018 ويوجد بند عمل لإعادته، فالاستخدام التعاقدي يحتاج مراجعة مواصفات المشروع.",group:"ASTM",topic:"تربة",fileName:"ASTM D4429-Mo.elkasaby.pdf",isNew:true,badgeText:"جديد 🆕",pages:23,dateAdded:"2026-11",strip:"⚠️ CBR حقلي — مسحوبة 2018 وبند عمل لإعادتها — 23 صفحة شرح"},
     {code:"AASHTO M 145",title:"مواصفة تصنيف التربة وخلائط التربة والركام لأغراض إنشاء الطرق (Classification of Soils & Soil-Aggregate Mixtures for Highway Construction)",desc:"مواصفة AASHTO M 145 هي النظام المعتمد لتصنيف التربة وخلائط التربة والركام في أعمال الطرق، وبتقسّمها لمجموعات من A-1 لحد A-7 على أساس التدرج الحبيبي وحدود أتربرج. وبتديك دليل المجموعة (Group Index) اللي بتحكم بيه على صلاحية التربة كطبقة تحت الرصف (Subgrade) من ممتازة لضعيفة.",group:"AASHTO",topic:"تربة",fileName:"AASHTO M 145.Mo.elkasaby.pdf",pinned:true,pages:37,dateAdded:"2026-11",strip:"🔥 هام جداً لكل مهندس طرق — تصنيف التربة A-1 → A-7 ودليل المجموعة"},
-    {code:"ASTM D2487-25",title:"مواصفة تصنيف التربة للأغراض الهندسية — النظام الموحّد USCS (Classification of Soils for Engineering Purposes)",desc:"مواصفة ASTM D2487-25 هي نظام التصنيف الموحّد للتربة (USCS) للأغراض الهندسية، وبتحدد نوع التربة برمز زي GW وSM وCL وCH من التدرج الحبيبي ولدونة الجزء الناعم. وبتشرح خطوة بخطوة إزاي تقرأ نتايج المعمل (Cu وCc وLL وPI) وتوصل للاسم الصح للتربة اللي تتسمى بيه في التقرير.",group:"ASTM",topic:"تربة",fileName:"ASTM D2487-25.Mo.elkasaby.pdf",pinned:true,pages:46,dateAdded:"2026-11",strip:"🔥 هام جداً — لازم تكون في إيد كل مهندس · نظام USCS لتصنيف التربة"},
+    {code:"ASTM D2487-25",title:"مواصفة تصنيف التربة للأغراض الهندسية — النظام الموحّد USCS (Classification of Soils for Engineering Purposes)",desc:"مواصفة ASTM D2487-17(2025) هي نظام التصنيف الموحّد للتربة (USCS) للأغراض الهندسية، وبتحدد نوع التربة برمز زي GW وSM وCL وCH من التدرج الحبيبي ولدونة الجزء الناعم. وبتشرح خطوة بخطوة إزاي تقرأ نتايج المعمل (Cu وCc وLL وPI) وتوصل للاسم الصح للتربة اللي تتسمى بيه في التقرير.",group:"ASTM",topic:"تربة",fileName:"ASTM D2487-25.Mo.elkasaby.pdf",pinned:true,pages:46,dateAdded:"2026-11",strip:"🔥 هام جداً — لازم تكون في إيد كل مهندس · نظام USCS لتصنيف التربة"},
     {code:"ASTM C597",title:"مواصفة اختبار سرعة الموجات فوق الصوتية خلال الخرسانة (Pulse Velocity Through Concrete)",desc:"مواصفة ASTM C597 هي المرجع القياسي لقياس سرعة الموجات فوق الصوتية (Pulse Velocity) خلال الخرسانة، وهو اختبار غير إتلافي بنعرف بيه مدى تجانس الخرسانة وجودتها من غير ما نكسر أو نسحب منها عينة. المواصفة بتشرح إزاي نقيس زمن انتقال النبضة بين المرسل والمستقبل ونحسب السرعة من طول المسار على الزمن، وبتوضح طرق وضع المجسات المباشرة وشبه المباشرة والسطحية، وأهمية استخدام مادة ربط بين المجس وسطح الخرسانة وتأثير حديد التسليح والرطوبة على القراءة، وكمان معايرة الجهاز بقضيب مرجعي قبل الاستخدام. وبتساعد في اكتشاف الفراغات والشروخ الداخلية ومتابعة تغير خواص الخرسانة مع الزمن، عشان تطلع قراءات مظبوطة وموثوقة في المعمل والموقع.",group:"ASTM",topic:"خرسانة",fileName:"ASTM C597 - Mo.elkasaby.pdf",pinned:true,pages:28,dateAdded:"2026-11"},
     {code:"ASTM D3080",title:"مواصفة اختبار القص المباشر للتربة تحت ظروف التصريف والتماسك (Direct Shear Test)",desc:"مواصفة ASTM D3080 هي المرجع القياسي لاختبار القص المباشر (Direct Shear Test) للتربة تحت ظروف التصريف بعد التماسك (Consolidated Drained)، واللي بنستخدمه عشان نحدد مقاومة القص للتربة وإزاي بتتصرف تحت أحمال عمودية مختلفة. المواصفة بتشرح تجهيز العينة وتشبيعها وتماسكها داخل صندوق القص (Shear Box)، وإزاي نحدد معدل القص المناسب عشان نضمن تصريف المياه أثناء الاختبار، وبتطلب اختبار ثلاث عينات على الأقل تحت إجهادات عمودية مختلفة. وكمان بتوضح رسم منحنيات إجهاد القص مقابل الإزاحة، ورسم مغلف الانهيار (Failure Envelope) لحساب زاوية الاحتكاك الداخلي وقوة التماسك، وبتأكد على نسبة سُمك العينة لأكبر حجم حبيبات، وأهمية ضبط الأحجار المسامية وأجهزة قياس الإزاحة والحمل عشان تطلع قرايات مظبوطة وموثوقة في المعمل.",group:"ASTM",topic:"تربة",fileName:"ASTM D3080 - Mo.elkasaby.pdf",pinned:true,pages:81,dateAdded:"2026-11"},
     {code:"ASTM D7012",title:"مواصفة اختبار مقاومة الانضغاط ومعاملات المرونة لعينات الكور الصخري (Rock Core Specimens)",desc:"مواصفة ASTM D7012 هي المرجع القياسي لاختبار عينات الكور الصخري السليمة اللي بنستخدمها عشان نحدد مقاومة الانضغاط ومعاملات المرونة تحت حالات إجهاد ودرجات حرارة مختلفة. المواصفة بتضم أربع طرق اختبار أساسية بتشمل الضغط البسيط الحر والضغط ثلاثي المحاور المحصور بضغط هيدروليكي عشان نحاكي ظروف باطن الأرض بدقة، وكمان بتشرح إزاي نرسم منحنيات الإجهاد والانفعال ودوائر مور (Mohr Stress Circles) لحساب معامل ينج (Young's Modulus) ونسبة بواسون وزاوية الاحتكاك الداخلي وقوة التماسك. وبتأكد على شروط تجهيز وتسوية أسطوانة الكور ونسبة الطول للقطر، وأهمية استخدام الغشاء المرن (Flexible Membrane) وأجهزة قياس التشوه بدقة عشان تطلع قرايات مظبوطة وموثوقة في المعمل.",group:"ASTM",topic:"تربة",fileName:"ASTM D7012 - Mo.elkasaby.pdf",pinned:true,pages:87,dateAdded:"2026-11"},
@@ -1648,6 +1657,93 @@ function showToast(msg) {
 // ── Display Files ──────────────────────
 var TOPIC_ICONS = {خرسانة:'🏗️', تربة:'🌍', أسفلت:'🛣️', مواسير:'🔧', طلاءات:'🎨', ركام:'🪨', أسمنت:'🏭', إضافات:'🧪'};
  
+/* ── Editions & status (verified against the official source only) ──── */
+/* edition: the year-bearing designation to show next to the code.
+   status: active | superseded | withdrawn | unknown
+   src: the official page the value was read from. */
+var EDITIONS = {
+  'AASHTO M 145': {designation:'AASHTO M 145-91', status:'unstated', src:'store.transportation.org item M145-91-UL, Year Published 1991, Sept 2026 errata'},
+  'ACI 211': {designation:'ACI PRC-211.1-22', status:'unstated', src:'concrete.org store item 211122 (no status field printed)'},
+  'ACI 211.1-22': {designation:'ACI PRC-211.1-22', status:'unstated', src:'concrete.org store item 211122'},
+  'ACI 214R-11': {designation:'ACI 214-11 (Reapproved 2019)', status:'reapproved', src:'concrete.org store item 21411'},
+  'ASTM C1064': {designation:'ASTM C1064/C1064M-23', status:'active', src:'store.astm.org/c1064_c1064m-23.html'},
+  'ASTM C109/C109M-23': {designation:'ASTM C109/C109M-26a', status:'active', src:'store.astm.org/c0109_c0109m-26a.html'},
+  'ASTM C117': {designation:'ASTM C117-23', status:'active', src:'store.astm.org/c0117-23.html'},
+  'ASTM C1202': {designation:'ASTM C1202-25', status:'active', src:'store.astm.org/c1202-25.html'},
+  'ASTM C1231': {designation:'ASTM C1231/C1231M-23', status:'active', src:'store.astm.org/c1231_c1231m-23.html'},
+  'ASTM C1240': {designation:'ASTM C1240-20', status:'active', src:'store.astm.org/c1240-20.html'},
+  'ASTM C127': {designation:'ASTM C127-25', status:'active', src:'store.astm.org/c0127-25.html'},
+  'ASTM C128': {designation:'ASTM C128-25', status:'active', src:'store.astm.org/c0128-25.html'},
+  'ASTM C131': {designation:'ASTM C131/C131M-20', status:'active', src:'store.astm.org/c0131_c0131m-20.html'},
+  'ASTM C136': {designation:'ASTM C136/C136M-25', status:'active', src:'store.astm.org/c0136_c0136m-25.html'},
+  'ASTM C138': {designation:'ASTM C138/C138M-24a', status:'active', src:'store.astm.org/c0138_c0138m-24a.html'},
+  'ASTM C142': {designation:'ASTM C142/C142M-17(2023)', status:'active', src:'store.astm.org/c0142_c0142m-17r23.html'},
+  'ASTM C143': {designation:'ASTM C143/C143M-26b', status:'active', src:'store.astm.org/c0143_c0143m-26b.html'},
+  'ASTM C1433': {designation:'ASTM C1433-25', status:'active', src:'store.astm.org/c1433-25.html'},
+  'ASTM C150': {designation:'ASTM C150/C150M-24', status:'active', src:'store.astm.org/c0150_c0150m-24.html'},
+  'ASTM C172': {designation:'ASTM C172/C172M-25', status:'active', src:'store.astm.org/c0172_c0172m-25.html'},
+  'ASTM C230': {designation:'ASTM C230/C230M-23', status:'active', src:'store.astm.org/c0230_c0230m-23.html'},
+  'ASTM C270': {designation:'ASTM C270-26', status:'active', src:'store.astm.org/c0270-26.html'},
+  'ASTM C29': {designation:'ASTM C29/C29M-23', status:'active', src:'store.astm.org/c0029_c0029m-23.html'},
+  'ASTM C31': {designation:'ASTM C31/C31M-26b', status:'active', src:'store.astm.org/c0031_c0031m-26b.html'},
+  'ASTM C39': {designation:'ASTM C39/C39M-26', status:'active', src:'store.astm.org/c0039_c0039m-26.html'},
+  'ASTM C42': {designation:'ASTM C42/C42M-20', status:'active', src:'store.astm.org/c0042_c0042m-20.html'},
+  'ASTM C478': {designation:'ASTM C478/C478M-26', status:'active', src:'store.astm.org/c0478_c0478m-26.html'},
+  'ASTM C494': {designation:'ASTM C494/C494M-24', status:'active', src:'store.astm.org/c0494_c0494m-24.html'},
+  'ASTM C511': {designation:'ASTM C511-21', status:'active', src:'store.astm.org/c0511-21.html'},
+  'ASTM C597': {designation:'ASTM C597-22', status:'active', src:'store.astm.org/c0597-22.html'},
+  'ASTM C618': {designation:'ASTM C618-26', status:'active', src:'store.astm.org/c0618-26.html'},
+  'ASTM C702': {designation:'ASTM C702/C702M-24', status:'active', src:'store.astm.org/c0702_c0702m-24.html'},
+  'ASTM C76': {designation:'ASTM C76-25', status:'active', src:'store.astm.org/c0076-25.html'},
+  'ASTM C913': {designation:'ASTM C913-23', status:'active', src:'store.astm.org/c0913-23.html'},
+  'ASTM C94': {designation:'ASTM C94/C94M-26d', status:'active', src:'store.astm.org/c0094_c0094m-26d.html'},
+  'ASTM C989': {designation:'ASTM C989/C989M-26', status:'active', src:'store.astm.org/c0989_c0989m-26.html'},
+  'ASTM D1140': {designation:'ASTM D1140-25', status:'active', src:'store.astm.org/d1140-25.html'},
+  'ASTM D1195': {designation:'ASTM D1195/D1195M-21(2026)', status:'active', src:'store.astm.org/d1195_d1195m-21r26.html'},
+  'ASTM D1196': {designation:'ASTM D1196/D1196M-24', status:'active', src:'store.astm.org/d1196_d1196m-24.html'},
+  'ASTM D1556': {designation:'ASTM D1556/D1556M-24', status:'active', src:'store.astm.org/d1556_d1556m-24.html'},
+  'ASTM D1557': {designation:'ASTM D1557-12(2021)', status:'active', src:'store.astm.org/d1557-12r21.html'},
+  'ASTM D1883': {designation:'ASTM D1883-21', status:'active', src:'store.astm.org/d1883-21.html'},
+  'ASTM D2041': {designation:'ASTM D2041/D2041M-26e1', status:'active', src:'store.astm.org/d2041_d2041m-26e01.html'},
+  'ASTM D2172': {designation:'ASTM D2172/D2172M-26', status:'active', src:'store.astm.org/d2172_d2172m-26.html'},
+  'ASTM D2216': {designation:'ASTM D2216-19', status:'active', src:'store.astm.org/d2216-19.html'},
+  'ASTM D2419': {designation:'ASTM D2419-22', status:'active', src:'store.astm.org/d2419-22.html'},
+  'ASTM D2487-25': {designation:'ASTM D2487-17(2025)', status:'active', src:'store.astm.org/d2487-17r25.html'},
+  'ASTM D2488-17ε1': {designation:'ASTM D2488-26', status:'active', src:'store.astm.org/d2488-26.html'},
+  'ASTM D2726': {designation:'ASTM D2726/D2726M-26', status:'active', src:'store.astm.org/d2726_d2726m-26.html'},
+  'ASTM D3080': {designation:'ASTM D3080/D3080M-23e1', status:'active', src:'store.astm.org/d3080_d3080m-23e01.html'},
+  'ASTM D3282': {designation:'ASTM D3282-24', status:'active', src:'store.astm.org/d3282-24.html'},
+  'ASTM D4318': {designation:'ASTM D4318-26', status:'active', src:'store.astm.org/d4318-26.html'},
+  'ASTM D4429-09a': {status:'withdrawn', note:'مسحوبة 2018 — لا بديل', src:'store.astm.org/d4429-09a.html'},
+  'ASTM D4541-22': {designation:'ASTM D4541-22', status:'active', src:'store.astm.org/d4541-22.html'},
+  'ASTM D4718': {designation:'ASTM D4718/D4718M-15(2023)', status:'active', src:'store.astm.org/d4718_d4718m-15r23.html'},
+  'ASTM D4944': {designation:'ASTM D4944-25a', status:'active', src:'store.astm.org/d4944-25a.html'},
+  'ASTM D4959': {designation:'ASTM D4959-24', status:'active', src:'store.astm.org/d4959-24.html'},
+  'ASTM D5444': {designation:'ASTM D5444-24', status:'active', src:'store.astm.org/d5444-24.html'},
+  'ASTM D6913': {designation:'ASTM D6913/D6913M-17(2025)', status:'active', src:'store.astm.org/d6913_d6913m-17r25.html'},
+  'ASTM D6926': {designation:'ASTM D6926-20', status:'active', src:'store.astm.org/d6926-20.html'},
+  'ASTM D6927': {designation:'ASTM D6927-22', status:'active', src:'store.astm.org/d6927-22.html'},
+  'ASTM D7012': {designation:'ASTM D7012-23', status:'active', src:'store.astm.org/d7012-23.html'},
+  'ASTM D75': {designation:'ASTM D75/D75M-19(2026)', status:'active', src:'store.astm.org/d0075_d0075m-19r26.html'},
+  'ASTM D854': {designation:'ASTM D854-23', status:'active', src:'store.astm.org/d0854-23.html'},
+  'BS EN 12390-3': {designation:'BS EN 12390-3:2019', status:'active', src:'knowledge.bsigroup.com (Current, 31 Jul 2019)'},
+  'BS EN 12390-8': {designation:'BS EN 12390-8:2019', status:'active', src:'knowledge.bsigroup.com (Current, 31 Jul 2019)'},
+  'DIN 18134': {designation:'DIN 18134:2012-04', status:'active', src:'dinmedia.de (NORM AKTUELL)'},
+};
+var STATUS_LABEL = {active:'سارية', superseded:'فيه أحدث إصدار', withdrawn:'مسحوبة', reapproved:'معاد اعتمادها', unstated:'الحالة غير معلنة', unknown:'غير متأكد'};
+var STATUS_CLASS = {active:'st-active', superseded:'st-superseded', withdrawn:'st-withdrawn', reapproved:'st-reapproved', unstated:'st-unstated', unknown:'st-unknown'};
+function editionOf(code) {
+  var e = EDITIONS[code];
+  if (!e) return {edition:'', designation:'', status:'unknown', note:'', label:'غير متأكد', cls:'st-unknown'};
+  return {edition:e.edition||'', designation:e.designation||'', status:e.status, note:e.note||'',
+          label:STATUS_LABEL[e.status]||'غير متأكد', cls:STATUS_CLASS[e.status]||'st-unknown'};
+}
+function chipText(code) {
+  var e = editionOf(code);
+  if (e.designation) return e.designation;      /* publisher's exact designation */
+  return code + e.edition;                       /* edition only when the code has no year */
+}
+
 function displayFiles(list, q) {
     q = (q || '').toLowerCase().trim();
     var c = document.getElementById('filesContainer');
@@ -1711,7 +1807,7 @@ function displayFiles(list, q) {
         card.style.animationDelay = (i * 0.035) + 's';
         card.innerHTML = favHtml + badge
             + '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.75rem;">'
-            + '<span class="code-chip" dir="ltr" style="background:#eff6ff;color:#1E3A8A;padding:.2rem .6rem;border-radius:.5rem;font-weight:700;font-family:monospace;font-size:.78rem;border:1px solid #bfdbfe;">' + file.code + '</span>'
+            + '<span class="code-chip" dir="ltr" style="background:#eff6ff;color:#1E3A8A;padding:.2rem .6rem;border-radius:.5rem;font-weight:700;font-family:monospace;font-size:.78rem;border:1px solid #bfdbfe;">' + chipText(file.code) + '</span>'
             + '<div class="tags-row" style="display:flex;gap:.35rem;align-items:center;">'
             + '<span class="topic-' + file.topic + '" style="padding:.15rem .5rem;border-radius:9999px;font-size:.7rem;font-weight:700;">' + icon + ' ' + file.topic + '</span>'
             + '<span style="background:#f3f4f6;color:#6b7280;padding:.15rem .5rem;border-radius:9999px;font-size:.7rem;font-weight:700;">' + file.group + '</span>'
@@ -1719,7 +1815,7 @@ function displayFiles(list, q) {
             + '<div class="card-strip-slot">' + (file.code === 'ASTM C618' ? '<div class="c618-important-strip">🔥 جديد وهام جداً — دستور الفلاي أش والبوزولانا N · F · C</div>' : (file.strip ? '<div class="c618-important-strip">' + iso(file.strip) + '</div>' : '')) + '</div>'
             + '<h3 class="d-text" style="font-size:.9rem;font-weight:700;margin-bottom:.4rem;line-height:1.45;">' + titleHtml(file.title, q) + '</h3>'
             + '<p class="d-text2 card-desc" style="color:#6b7280;font-size:.82rem;margin-bottom:.5rem;line-height:1.55;">' + hl(iso(file.desc), q) + '</p>'
-            + '<div class="card-meta">' + (file.dateAdded ? '<div class="date-badge">📅 ' + file.dateAdded.replace('-','/')  + '</div>' : '<span></span>') + (file.pages ? '<span class="pages-chip">📄 ' + file.pages + ' صفحة</span>' : '') + '</div>'
+            + '<div class="card-meta">' + '<span style="display:flex;align-items:center;gap:.35rem;">' + (file.dateAdded ? '<div class="date-badge">📅 ' + file.dateAdded.replace('-','/')  + '</div>' : '<span></span>') + '<span class="st-pill ' + editionOf(file.code).cls + '">' + editionOf(file.code).label + '</span>' + '</span>' + (file.pages ? '<span class="pages-chip">📄 ' + file.pages + ' صفحة</span>' : '') + '</div>'
             + '<div class="card-actions" style="padding-top:.875rem;border-top:1px solid #f3f4f6;display:flex;gap:.4rem;">' + actions + '</div>';
  
         if (!isSoon) {
@@ -1867,7 +1963,7 @@ function openDetail(file) {
     var ft = file.title.replace(/'/g,"\\'");
     setEl('modalContent',
         '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem;">'
-        + '<span style="background:#eff6ff;color:#1E3A8A;padding:.25rem .75rem;border-radius:.5rem;font-weight:700;font-family:monospace;font-size:.85rem;">' + file.code + '</span>'
+        + '<span style="background:#eff6ff;color:#1E3A8A;padding:.25rem .75rem;border-radius:.5rem;font-weight:700;font-family:monospace;font-size:.85rem;">' + chipText(file.code) + '</span>'
         + '<span class="topic-' + file.topic + '" style="padding:.2rem .75rem;border-radius:9999px;font-size:.78rem;font-weight:700;">' + icon + ' ' + file.topic + '</span></div>'
         + '<h3 class="d-text" style="font-size:1.15rem;font-weight:700;margin-bottom:.875rem;">' + titleHtml(file.title) + '</h3>'
         + '<p class="d-text2" style="color:#6b7280;line-height:1.7;margin-bottom:1.25rem;">' + iso(file.desc) + '</p>'
