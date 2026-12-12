@@ -262,6 +262,30 @@ img { transition: transform .35s ease; }
 .sum-slot:empty { display:none; }
 .sum-btn { display:flex; align-items:center; justify-content:center; gap:.35rem; width:100%; margin-top:.65rem; padding:.5rem .6rem; border-radius:.65rem; font-size:.78rem; font-weight:700; text-decoration:none; color:#065f46; background:#ecfdf5; border:1.5px solid #a7f3d0; }
 .sum-btn:hover { background:#d1fae5; }
+/* ── قسم المواصفات الملخصة ── */
+.sum-band { background:linear-gradient(to right,#1E3A8A,#172554); border-radius:1rem; padding:1.1rem 1.25rem; color:#fff; box-shadow:0 6px 20px rgba(30,58,138,.25); }
+body.dark .sum-band { background:linear-gradient(to right,#1f2937,#030712); border:1px solid rgba(255,255,255,.08); }
+.sum-band-head { display:flex; align-items:center; justify-content:space-between; gap:.75rem; flex-wrap:wrap; }
+.sum-band-title { display:flex; align-items:center; gap:.6rem; }
+.sum-band-icon { background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.2); border-radius:.6rem; padding:.35rem .55rem; font-size:1.05rem; line-height:1; }
+.sum-band-name { font-size:1.02rem; font-weight:800; }
+.sum-band-sub { font-size:.72rem; color:#bfdbfe; }
+.sum-count { background:rgba(34,197,94,.22); border:1px solid rgba(134,239,172,.45); color:#bbf7d0; border-radius:9999px; padding:.25rem .7rem; font-size:.75rem; font-weight:800; white-space:nowrap; }
+.sum-list { margin-top:.9rem; display:flex; flex-direction:column; gap:.5rem; }
+.sum-row { display:flex; align-items:center; justify-content:space-between; gap:.75rem; flex-wrap:wrap; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.12); border-radius:.8rem; padding:.6rem .8rem; }
+.sum-row-main { display:flex; align-items:center; gap:.6rem; min-width:0; flex:1 1 320px; }
+.sum-row-title { font-size:.85rem; font-weight:700; color:#fff; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.sum-row-side { display:flex; align-items:center; gap:.45rem; flex-wrap:wrap; }
+.sum-row-btn { background:#ecfdf5; color:#065f46; border:1.5px solid #a7f3d0; border-radius:.6rem; padding:.4rem .7rem; font-size:.75rem; font-weight:800; text-decoration:none; white-space:nowrap; }
+.sum-row-btn:hover { background:#d1fae5; }
+.sum-row-link { color:#bfdbfe; font-size:.75rem; font-weight:700; text-decoration:underline; white-space:nowrap; }
+@media(max-width:640px){ .sum-row-title { white-space:normal; } .sum-band { padding:.9rem .85rem; } }
+.sum-toggle { display:inline-flex; align-items:center; gap:.4rem; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22); color:#fff; border-radius:.65rem; padding:.45rem .8rem; font-size:.78rem; font-weight:800; cursor:pointer; font-family:inherit; min-height:44px; }
+.sum-toggle:hover { background:rgba(255,255,255,.2); }
+.sum-toggle .chev { display:inline-block; transition:transform .2s ease; font-size:.7rem; }
+.sum-toggle.open .chev { transform:rotate(180deg); }
+.sum-list[hidden] { display:none; }
+
 /* ──────────────────────────────────────────────────────────────────── */
 .card-meta { display:flex; align-items:center; justify-content:space-between; gap:.5rem; margin-bottom:.6rem; }
 .card-meta .date-badge { margin-top:0; }
@@ -820,6 +844,9 @@ body.dark .pages-chip { background:rgba(34,197,94,.12); color:#86efac; border-co
             </div>
         </div>
         <div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;">
+            <button onclick="goToSummaries()" style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:#fff;padding:.45rem .875rem;border-radius:.5rem;font-size:.8rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:.35rem;min-height:44px;">
+                📄<span>المواصفات الملخصة</span>
+            </button>
             <a href="https://wa.me/966581295794?text=أريد%20الاشتراك%20في%20إشعارات%20المنصة" target="_blank"
                style="background:rgba(34,197,94,.2);border:1px solid rgba(134,239,172,.4);color:#bbf7d0;padding:.45rem .875rem;border-radius:.5rem;font-size:.8rem;font-weight:700;text-decoration:none;display:flex;align-items:center;gap:.35rem;">
                 🔔<span>التحديثات</span>
@@ -1109,6 +1136,27 @@ body.dark .pages-chip { background:rgba(34,197,94,.12); color:#86efac; border-co
         </div>
     </div>
     <!-- ══ END NEW ARRIVAL BANNER: ASTM D2488-17ε1 + ASTM D4429-09a ══ -->
+    <!-- ══ SUMMARIES SECTION ══ -->
+    <section id="summariesSection" style="display:none;margin-bottom:2rem;">
+        <div class="sum-band">
+            <div class="sum-band-head">
+                <div class="sum-band-title">
+                    <span class="sum-band-icon">📄</span>
+                    <div>
+                        <div class="sum-band-name">المواصفات الملخصة</div>
+                        <div class="sum-band-sub">ملخص عربي مبسط لكل مواصفة — بيتحدث أوتوماتيك مع كل ملخص جديد</div>
+                    </div>
+                </div>
+                <div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;">
+                    <span class="sum-count" id="sumCount">0 ملخص</span>
+                    <button class="sum-toggle" id="sumToggle" onclick="toggleSummaries()" aria-expanded="false" aria-controls="sumList">
+                        <span id="sumToggleLabel">اعرض الملخصات</span><span class="chev">▼</span>
+                    </button>
+                </div>
+            </div>
+            <div class="sum-list" id="sumList" hidden></div>
+        </div>
+    </section>
     <div id="filesContainer" class="g-files" style="margin-bottom:3rem;"></div>
  
     <!-- Services -->
@@ -1765,6 +1813,54 @@ function summaryAnchor(id) {
   return '<a class="sum-btn" href="summaries/' + id + '.pdf" target="_blank" rel="noopener" '
     + 'onclick="event.stopPropagation()">📄 الملخص العربي (PDF)</a>';
 }
+function summariesList() {
+    return files.filter(function(f){ return SUMMARY_IDS[stableId(f.code)]; });
+}
+function renderSummariesSection() {
+    var sec = document.getElementById('summariesSection');
+    if (!sec) return;
+    var list = summariesList();
+    if (!list.length) { sec.style.display = 'none'; return; }
+    sec.style.display = '';
+    var n = list.length;
+    var label = n === 1 ? 'ملخص واحد' : (n === 2 ? 'ملخصان' : (n <= 10 ? n + ' ملخصات' : n + ' ملخص'));
+    setEl('sumCount', label);
+    document.getElementById('sumList').innerHTML = list.map(function(f){
+        var id = stableId(f.code);
+        var safeCode = f.code.replace(/'/g, "\\'");
+        return '<div class="sum-row">'
+            + '<div class="sum-row-main"><span class="code-chip" dir="ltr" style="background:#eff6ff;color:#1E3A8A;padding:.2rem .6rem;border-radius:.5rem;font-weight:700;font-family:monospace;font-size:.78rem;border:1px solid #bfdbfe;">' + chipText(f.code) + '</span>'
+            + '<span class="sum-row-title">' + iso(f.title) + '</span></div>'
+            + '<div class="sum-row-side">'
+            + (f.pages ? '<span class="pages-chip">📄 ' + f.pages + ' صفحة</span>' : '')
+            + '<a class="sum-row-btn" href="summaries/' + id + '.pdf" target="_blank" rel="noopener">📄 الملخص العربي (PDF)</a>'
+            + '<a class="sum-row-link" href="#" onclick="openDetailByCode(\'' + safeCode + '\');return false;">المواصفة</a>'
+            + '</div></div>';
+    }).join('');
+}
+function openDetailByCode(code) {
+    var f = files.filter(function(x){ return x.code === code; })[0];
+    if (f) openDetail(f);
+}
+function toggleSummaries(force) {
+    var list = document.getElementById('sumList');
+    var btn  = document.getElementById('sumToggle');
+    if (!list || !btn) return;
+    var open = (typeof force === 'boolean') ? force : list.hasAttribute('hidden');
+    if (open) { list.removeAttribute('hidden'); } else { list.setAttribute('hidden', ''); }
+    btn.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    setEl('sumToggleLabel', open ? 'اخفي الملخصات' : 'اعرض الملخصات');
+}
+function goToSummaries() {
+    var sec = document.getElementById('summariesSection');
+    if (sec && sec.style.display !== 'none') {
+        toggleSummaries(true);
+        sec.scrollIntoView({behavior:'smooth', block:'start'});
+    } else {
+        showToast('لسه مفيش ملخصات مرفوعة');
+    }
+}
 function summarySlot(code) {
   var id = stableId(code);
   if (!id || !SUMMARY_IDS[id]) return '';
@@ -2290,6 +2386,7 @@ window.addEventListener('DOMContentLoaded', function(){
     } else {
         displayFiles(files);
     }
+    renderSummariesSection();
     // Deep link: open modal directly
     if (urlCode) {
         setTimeout(function(){
