@@ -127,7 +127,7 @@
         .pulse { animation: pulse 2s infinite; }
  
         /* Scroll-top */
-        #scrollTopBtn { display: none; position: fixed; bottom: 30px; left: 30px; z-index: 99; border: none; background: #1E3A8A; color: #fff; cursor: pointer; width: 50px; height: 50px; border-radius: 50%; font-size: 1.1rem; box-shadow: 0 4px 15px rgba(0,0,0,.3); transition: .3s; align-items: center; justify-content: center; }
+        #scrollTopBtn { display: none; border: 1px solid rgba(255,255,255,.15); background: rgba(255,255,255,.1); color: #fff; cursor: pointer; width: 44px; height: 44px; border-radius: .5rem; font-size: 1.05rem; font-weight: 700; transition: .3s; align-items: center; justify-content: center; }
         #scrollTopBtn:hover { background: #1e40af; transform: scale(1.1); }
  
         /* Modal */
@@ -317,7 +317,7 @@ body.dark .pages-chip { background:rgba(34,197,94,.12); color:#86efac; border-co
 @media (max-width: 640px) {
   .hdr.hdr-hide { transform: translateY(-100%); }
   #searchInput { font-size:.85rem !important; text-overflow:ellipsis; }
-  #scrollTopBtn { width:40px !important; height:40px !important; bottom:14px !important; left:12px !important; opacity:.8; font-size:.95rem !important; }
+  #scrollTopBtn { width:44px !important; height:44px !important; font-size:1rem !important; }
 }
 </style>
 
@@ -845,8 +845,6 @@ body.dark .pages-chip { background:rgba(34,197,94,.12); color:#86efac; border-co
 </div>
  
 <!-- Scroll Top -->
-<button id="scrollTopBtn" onclick="topFunction()">↑</button>
- 
 <!-- ══ HEADER ══ -->
 <header class="hdr">
     <div style="max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem;">
@@ -858,6 +856,7 @@ body.dark .pages-chip { background:rgba(34,197,94,.12); color:#86efac; border-co
             </div>
         </div>
         <div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;">
+            <button id="scrollTopBtn" onclick="topFunction()" title="أعلى الصفحة" aria-label="أعلى الصفحة" style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:#fff;width:44px;height:44px;border-radius:.5rem;font-size:1.05rem;font-weight:700;cursor:pointer;align-items:center;justify-content:center;">↑</button>
             <button onclick="goToSummaries()" style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:#fff;padding:.45rem .875rem;border-radius:.5rem;font-size:.8rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:.35rem;min-height:44px;">
                 📄<span>المواصفات الملخصة</span>
             </button>
@@ -1134,7 +1133,7 @@ body.dark .pages-chip { background:rgba(34,197,94,.12); color:#86efac; border-co
                 <span style="display:block;">مقاومة ضغط مونة الأسمنت وقوة التصاق الطلاءات بالاقتلاع</span>
             </div>
             <div style="font-size:.81rem;color:#fef3c7;line-height:1.7;margin-bottom:.75rem;">
-                <strong dir="ltr" style="color:#fde68a;unicode-bidi:isolate;">ASTM C109/C109M-23</strong> بيشرح اختبار مقاومة الضغط لمونة الأسمنت الهيدروليكي بمكعبات 50 مم. <span dir="rtl" style="unicode-bidi:isolate;color:#fde68a;font-weight:700;">و <span dir="ltr" style="unicode-bidi:isolate;">ASTM D4541-22</span></span> بيشرح قياس قوة التصاق الطلاءات بالأسطح المعدنية بالاقتلاع بجهاز محمول.
+                <strong dir="ltr" style="color:#fde68a;unicode-bidi:isolate;">ASTM C109/C109M-23</strong> بيشرح اختبار مقاومة الضغط لمونة الأسمنت الهيدروليكي بمكعبات 50 مم. <span style="color:#fde68a;font-weight:700;">و</span>&nbsp;<strong dir="ltr" style="color:#fde68a;unicode-bidi:isolate;">ASTM D4541-22</strong> بيشرح قياس قوة التصاق الطلاءات بالأسطح المعدنية بالاقتلاع بجهاز محمول.
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;">
                 <span style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:.4rem;padding:.15rem .55rem;font-size:.72rem;font-weight:700;">📄 80 صفحة — C109</span>
@@ -1281,7 +1280,7 @@ body.dark .pages-chip { background:rgba(34,197,94,.12); color:#86efac; border-co
 <!-- Footer -->
 <footer style="background:#111827;color:#9ca3af;text-align:center;padding:2rem;margin-top:3rem;border-top:1px solid #1f2937;">
     <div style="max-width:1280px;margin:0 auto;">
-        <p style="font-weight:700;font-size:1.1rem;color:#fff;margin-bottom:.5rem;">© 2025 منصة القصبى للمواصفات الهندسية</p>
+        <p style="font-weight:700;font-size:1.1rem;color:#fff;margin-bottom:.5rem;">© <bdi dir="ltr">2025–2026</bdi> منصة القصبى للمواصفات الهندسية</p>
         <p style="font-size:.875rem;margin-bottom:.5rem;">إعداد وترجمة: م. محمد القصبي</p>
         <a href="mailto:elkasaby1988@gmail.com" style="color:#60a5fa;font-weight:700;font-size:.875rem;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;margin-bottom:1rem;">✉️ elkasaby1988@gmail.com</a>
         <p style="font-size:.72rem;color:#4b5563;border-top:1px solid #1f2937;padding-top:1rem;max-width:580px;margin:0 auto;">
@@ -1339,7 +1338,7 @@ var files = [
     {code:"ASTM D2488-17ε1",title:"وصف التربة والتعرف عليها بالعين والإيد في الموقع (Description and Identification of Soils - Visual-Manual)",desc:"دليل ASTM D2488-17ε1 بيشرح إزاي توصف التربة في الموقع بالعين والإيد من غير معمل: تقدير نسب الحبيبات، وصف الحجم والشكل والزوايا، اللون والرائحة والرطوبة، واختبارات اللدونة وقوة الجفاف والتتميع. الوصف الميداني لا يغني عن التصنيف المعملي وفق D2487، والدليل يشرح إصدار 17ε1 مع تنبيه بوجود إصدار أحدث D2488-26.",group:"ASTM",topic:"تربة",fileName:"ASTM D2488- Mo.elkasaby.pdf",isNew:true,badgeText:"جديد 🆕",pages:74,dateAdded:"2026-11",strip:"🆕 وصف التربة الميداني بالعين والإيد — 74 صفحة شرح كامل"},
     {code:"ASTM D4429-09a",title:"اختبار نسبة تحمل كاليفورنيا CBR للتربة في موقعها (CBR of Soils in Place)",desc:"شرح اختبار CBR الحقلي: مكبس 2 بوصة (50.8مم) بمعدل اختراق 0.05 بوصة/دقيقة تحت حمل الشاحنة وأوزان السريتشارج، قراءات الإجهاد والاختراق عند 0.1 و0.2 بوصة، وتصحيح المنحنى وحساب النسبة. تنبيه: الإصدار D4429-09a مسحوب منذ 2018 ويوجد بند عمل لإعادته، فالاستخدام التعاقدي يحتاج مراجعة مواصفات المشروع.",group:"ASTM",topic:"تربة",fileName:"ASTM D4429-Mo.elkasaby.pdf",isNew:true,badgeText:"جديد 🆕",pages:23,dateAdded:"2026-11",strip:"⚠️ CBR حقلي — مسحوبة 2018 وبند عمل لإعادتها — 23 صفحة شرح"},
     {code:"AASHTO M 145",title:"مواصفة تصنيف التربة وخلائط التربة والركام لأغراض إنشاء الطرق (Classification of Soils & Soil-Aggregate Mixtures for Highway Construction)",desc:"مواصفة AASHTO M 145 هي النظام المعتمد لتصنيف التربة وخلائط التربة والركام في أعمال الطرق، وبتقسّمها لمجموعات من A-1 لحد A-7 على أساس التدرج الحبيبي وحدود أتربرج. وبتديك دليل المجموعة (Group Index) اللي بتحكم بيه على صلاحية التربة كطبقة تحت الرصف (Subgrade) من ممتازة لضعيفة.",group:"AASHTO",topic:"تربة",fileName:"AASHTO M 145.Mo.elkasaby.pdf",pinned:true,pages:37,dateAdded:"2026-11",strip:"🔥 هام جداً لكل مهندس طرق — تصنيف التربة A-1 → A-7 ودليل المجموعة"},
-    {code:"ASTM D2487-25",title:"مواصفة تصنيف التربة للأغراض الهندسية — النظام الموحّد USCS (Classification of Soils for Engineering Purposes)",desc:"مواصفة ASTM D2487-17(2025) هي نظام التصنيف الموحّد للتربة (USCS) للأغراض الهندسية، وبتحدد نوع التربة برمز زي GW وSM وCL وCH من التدرج الحبيبي ولدونة الجزء الناعم. وبتشرح خطوة بخطوة إزاي تقرأ نتايج المعمل (Cu وCc وLL وPI) وتوصل للاسم الصح للتربة اللي تتسمى بيه في التقرير.",group:"ASTM",topic:"تربة",fileName:"ASTM D2487-25.Mo.elkasaby.pdf",pinned:true,pages:46,dateAdded:"2026-11",strip:"🔥 هام جداً — لازم تكون في إيد كل مهندس · نظام USCS لتصنيف التربة"},
+    {code:"ASTM D2487-25",title:"مواصفة تصنيف التربة للأغراض الهندسية — النظام الموحّد USCS (Classification of Soils for Engineering Purposes)",desc:"مواصفة ASTM D2487-17(2025) هي نظام التصنيف الموحّد للتربة (USCS) للأغراض الهندسية، وبتحدد نوع التربة برمز زي GW وSM وCL وCH من التدرج الحبيبي ولدونة الجزء الناعم. وبتشرح خطوة بخطوة إزاي تقرأ نتايج المعمل (Cu وCc وLL وPI) وتوصل للاسم الصح للتربة اللي تتسمى بيه في التقرير.",group:"ASTM",topic:"تربة",fileName:"ASTM D2487-17(2025).Mo.elkasaby.pdf",pinned:true,pages:46,dateAdded:"2026-11",strip:"🔥 هام جداً — لازم تكون في إيد كل مهندس · نظام USCS لتصنيف التربة"},
     {code:"ASTM C597",title:"مواصفة اختبار سرعة الموجات فوق الصوتية خلال الخرسانة (Pulse Velocity Through Concrete)",desc:"مواصفة ASTM C597 هي المرجع القياسي لقياس سرعة الموجات فوق الصوتية (Pulse Velocity) خلال الخرسانة، وهو اختبار غير إتلافي بنعرف بيه مدى تجانس الخرسانة وجودتها من غير ما نكسر أو نسحب منها عينة. المواصفة بتشرح إزاي نقيس زمن انتقال النبضة بين المرسل والمستقبل ونحسب السرعة من طول المسار على الزمن، وبتوضح طرق وضع المجسات المباشرة وشبه المباشرة والسطحية، وأهمية استخدام مادة ربط بين المجس وسطح الخرسانة وتأثير حديد التسليح والرطوبة على القراءة، وكمان معايرة الجهاز بقضيب مرجعي قبل الاستخدام. وبتساعد في اكتشاف الفراغات والشروخ الداخلية ومتابعة تغير خواص الخرسانة مع الزمن، عشان تطلع قراءات مظبوطة وموثوقة في المعمل والموقع.",group:"ASTM",topic:"خرسانة",fileName:"ASTM C597 - Mo.elkasaby.pdf",pinned:true,pages:28,dateAdded:"2026-11"},
     {code:"ASTM D3080",title:"مواصفة اختبار القص المباشر للتربة تحت ظروف التصريف والتماسك (Direct Shear Test)",desc:"مواصفة ASTM D3080 هي المرجع القياسي لاختبار القص المباشر (Direct Shear Test) للتربة تحت ظروف التصريف بعد التماسك (Consolidated Drained)، واللي بنستخدمه عشان نحدد مقاومة القص للتربة وإزاي بتتصرف تحت أحمال عمودية مختلفة. المواصفة بتشرح تجهيز العينة وتشبيعها وتماسكها داخل صندوق القص (Shear Box)، وإزاي نحدد معدل القص المناسب عشان نضمن تصريف المياه أثناء الاختبار، وبتطلب اختبار ثلاث عينات على الأقل تحت إجهادات عمودية مختلفة. وكمان بتوضح رسم منحنيات إجهاد القص مقابل الإزاحة، ورسم مغلف الانهيار (Failure Envelope) لحساب زاوية الاحتكاك الداخلي وقوة التماسك، وبتأكد على نسبة سُمك العينة لأكبر حجم حبيبات، وأهمية ضبط الأحجار المسامية وأجهزة قياس الإزاحة والحمل عشان تطلع قرايات مظبوطة وموثوقة في المعمل.",group:"ASTM",topic:"تربة",fileName:"ASTM D3080 - Mo.elkasaby.pdf",pinned:true,pages:81,dateAdded:"2026-11"},
     {code:"ASTM D7012",title:"مواصفة اختبار مقاومة الانضغاط ومعاملات المرونة لعينات الكور الصخري (Rock Core Specimens)",desc:"مواصفة ASTM D7012 هي المرجع القياسي لاختبار عينات الكور الصخري السليمة اللي بنستخدمها عشان نحدد مقاومة الانضغاط ومعاملات المرونة تحت حالات إجهاد ودرجات حرارة مختلفة. المواصفة بتضم أربع طرق اختبار أساسية بتشمل الضغط البسيط الحر والضغط ثلاثي المحاور المحصور بضغط هيدروليكي عشان نحاكي ظروف باطن الأرض بدقة، وكمان بتشرح إزاي نرسم منحنيات الإجهاد والانفعال ودوائر مور (Mohr Stress Circles) لحساب معامل ينج (Young's Modulus) ونسبة بواسون وزاوية الاحتكاك الداخلي وقوة التماسك. وبتأكد على شروط تجهيز وتسوية أسطوانة الكور ونسبة الطول للقطر، وأهمية استخدام الغشاء المرن (Flexible Membrane) وأجهزة قياس التشوه بدقة عشان تطلع قرايات مظبوطة وموثوقة في المعمل.",group:"ASTM",topic:"تربة",fileName:"ASTM D7012 - Mo.elkasaby.pdf",pinned:true,pages:87,dateAdded:"2026-11"},
@@ -1371,36 +1370,36 @@ var files = [
     {code:"ASTM C494",title:"الإضافات الكيميائية للخرسانة",desc:"الشرح العربي الشامل لمواصفة ASTM C494/C494M-17: الأنواع الثمانية A-S، آلية عمل كل إضافة، جدول المتطلبات الفيزيائية، بروتوكول البصمة والكشف، وأمثلة عملية من الموقع .",group:"ASTM",topic:"إضافات",fileName:"ASTM C494.Mo.elkasaby.pdf",dateAdded:"2026-03",isHot:true,pages:78},
     {code:"ASTM C150",title:"مواصفة الأسمنت البورتلاندي",desc:"الشرح العربي الشامل لمواصفة ASTM C150: أنواع الأسمنت العشرة، المتطلبات الكيميائية والفيزيائية، حسابات Bogue، جداول التركيب، وشهادة Mill Test Report - مع شرح مبسط .",group:"ASTM",topic:"أسمنت",fileName:"ASTM C150.Mo.elkasaby.pdf",dateAdded:"2026-02",pages:48,isHot:true},
     {code:"ASTM D1883",title:"اختبار نسبة تحمل كاليفورنيا (CBR)",desc:"الشرح التفصيلي الكامل لاختبار CBR في المختبر، يشمل تجهيز العينات والغمر بالمياه وعملية الغرز لحساب قوة تحمل التربة والركام.",group:"ASTM",topic:"تربة",fileName:"ASTM D1883-Mo.elkasaby.pdf",dateAdded:"2026-02",pages:52},
-    {code:"ASTM C913",title:"المنشآت الخرسانية مسبقة الصب",desc:"الشرح الكامل لمواصفة ASTM C913 الخاصة بغرف التفتيش والمطابق، مع شرح كلاس التحمل وحسابات ضغط التربة والمياه الجوفية.",group:"ASTM",topic:"مواسير",fileName:"ASTM C913.Mo.elkasaby.pdf",pages:36},
-    {code:"ASTM C142",title:"الكتل الطينية والحبيبات القابلة للتفتت",desc:"شرح مفصل لاختبار فحص الكتل الطينية داخل الركام لضمان قوة تماسك الخرسانة وطول عمرها الافتراضي.",group:"ASTM",topic:"ركام",fileName:"ASTM C142-Mo.elkasaby.pdf",pages:11},
+    {code:"ASTM C913",title:"المنشآت الخرسانية مسبقة الصب",desc:"الشرح الكامل لمواصفة ASTM C913 الخاصة بغرف التفتيش والمطابق، مع شرح كلاس التحمل وحسابات ضغط التربة والمياه الجوفية.",group:"ASTM",topic:"مواسير",fileName:"ASTM C913.Mo.elkasaby.pdf",dateAdded:"2026-02",pages:36},
+    {code:"ASTM C142",title:"الكتل الطينية والحبيبات القابلة للتفتت",desc:"شرح مفصل لاختبار فحص الكتل الطينية داخل الركام لضمان قوة تماسك الخرسانة وطول عمرها الافتراضي.",group:"ASTM",topic:"ركام",fileName:"ASTM C142-Mo.elkasaby.pdf",dateAdded:"2026-02",pages:11},
     {code:"ACI 211.1-22",title:"تصميم الخلطات الخرسانية (الإصدار الحديث)",desc:"الشرح التفصيلي لأحدث إصدار من مواصفة ACI لتصميم الخلطات الخرسانية العادية والثقيلة والكتلية مع أمثلة تطبيقية.",group:"ACI",topic:"خرسانة",fileName:"31-ACI 211.1-22-Mo.elkasaby.pdf",dateAdded:"2025-11",pages:176,isHot:true,alsoFiles:[{code:"ACI 211",title:"تصميم خلطات الخرسانة (Mix Design)",fileName:"تصميم خلطة خرسانة ACI211.pdf",pages:26}]},
-    {code:"ASTM D1195",title:"اختبار التحميل اللوحي المتكرر",desc:"شرح كامل لمواصفة تعيين مرونة التربة ومكونات الرصف عبر دورات التحميل المتكرر.",group:"ASTM",topic:"تربة",fileName:"ASTM D1195.Mo.elkasaby.pdf",pages:15},
-    {code:"ASTM D1196",title:"اختبار التحميل اللوحي غير المتكرر",desc:"الدليل العملي لحساب معامل رد فعل تربة التأسيس k-value وقدرة التحمل.",group:"ASTM",topic:"تربة",fileName:"ASTM D1196.Mo.elkasaby.pdf",pages:13},
-    {code:"ASTM D854",title:"الوزن النوعي للتربة (Specific Gravity)",desc:"الشرح التفصيلي لاختبار الوزن النوعي باستخدام القنينة Pycnometer ومعادلات تصحيح الحرارة.",group:"ASTM",topic:"تربة",fileName:"ASTM D854.Mo.elkasaby.pdf",pages:48},
+    {code:"ASTM D1195",title:"اختبار التحميل اللوحي المتكرر",desc:"شرح كامل لمواصفة تعيين مرونة التربة ومكونات الرصف عبر دورات التحميل المتكرر.",group:"ASTM",topic:"تربة",fileName:"ASTM D1195.Mo.elkasaby.pdf",dateAdded:"2026-02",pages:15},
+    {code:"ASTM D1196",title:"اختبار التحميل اللوحي غير المتكرر",desc:"الدليل العملي لحساب معامل رد فعل تربة التأسيس k-value وقدرة التحمل.",group:"ASTM",topic:"تربة",fileName:"ASTM D1196.Mo.elkasaby.pdf",dateAdded:"2026-02",pages:13},
+    {code:"ASTM D854",title:"الوزن النوعي للتربة (Specific Gravity)",desc:"الشرح التفصيلي لاختبار الوزن النوعي باستخدام القنينة Pycnometer ومعادلات تصحيح الحرارة.",group:"ASTM",topic:"تربة",fileName:"ASTM D854.Mo.elkasaby.pdf",dateAdded:"2026-02",pages:48},
     {code:"ASTM D4318",title:"حدود أتربرج (Liquid & Plastic)",desc:"الشرح العملي الكامل لاختبارات حد السيولة واللدونة وطريقة حساب دليل اللدونة PI وتصنيف التربة.",group:"ASTM",topic:"تربة",fileName:"ASTM D4318-mo.elkasaby.pdf",dateAdded:"2025-10",pages:99},
     {code:"ASTM C94",title:"مواصفة الخرسانة الجاهزة",desc:"الدليل الشامل للخرسانة الجاهزة: حدود القبول والرفض، ضبط وقت الصب، وقواعد إضافة المياه في الموقع.",group:"ASTM",topic:"خرسانة",fileName:"ASTM C94.Mo.elkasaby.pdf",dateAdded:"2025-12",pages:96,isHot:true},
-    {code:"DIN 18134",title:"اختبار التحميل اللوحي",desc:"المواصفة الألمانية للاختبار التحميل Plate Load Test.",group:"أخرى",topic:"تربة",fileName:"DIN-18134-Mo.elkasaby.pdf",pages:90},
+    {code:"DIN 18134",title:"اختبار التحميل اللوحي",desc:"المواصفة الألمانية للاختبار التحميل Plate Load Test.",group:"أخرى",topic:"تربة",fileName:"DIN-18134-Mo.elkasaby.pdf",dateAdded:"2025-12",pages:90},
     {code:"ACI 211",title:"تصميم خلطات الخرسانة (Mix Design)",desc:"شرح مبسط لخطوات تصميم الخلطة الخرسانية مع مثال عددي كامل.",group:"ACI",topic:"خرسانة",fileName:"تصميم خلطة خرسانة ACI211.pdf",pages:26,mergedInto:"ACI 211.1-22"},
-    {code:"ASTM D6913",title:"تحليل التدرج الحبيبي للتربة",desc:"طريقة الاختبار القياسية لتوزيع حجم حبيبات التربة باستخدام المناخل.",group:"ASTM",topic:"تربة",fileName:"ASTM D6913-MO.elkasaby.pdf",pages:219},
-    {code:"ASTM C42",title:"اختبار الكور والكمرات المنشورة (Drilled Cores)",desc:"الدليل الكامل لاستخراج واختبار عينات الكور من الخرسانة المتصلدة وتجهيز الأطراف ومقاومة الضغط.",group:"ASTM",topic:"خرسانة",fileName:"ASTEM.C42-20.Mo.elkasaby.pdf",pages:42},
-    {code:"ACI 214R-11",title:"دليل تقييم نتائج الخرسانة",desc:"الطريقة الإحصائية لتقييم نتائج كسر المكعبات والأسطوانات.",group:"ACI",topic:"خرسانة",fileName:"ACI 214R-11-Mo.elkasaby...pdf",pages:122},
+    {code:"ASTM D6913",title:"تحليل التدرج الحبيبي للتربة",desc:"طريقة الاختبار القياسية لتوزيع حجم حبيبات التربة باستخدام المناخل.",group:"ASTM",topic:"تربة",fileName:"ASTM D6913-MO.elkasaby.pdf",dateAdded:"2025-12",pages:219},
+    {code:"ASTM C42",title:"اختبار الكور والكمرات المنشورة (Drilled Cores)",desc:"الدليل الكامل لاستخراج واختبار عينات الكور من الخرسانة المتصلدة وتجهيز الأطراف ومقاومة الضغط.",group:"ASTM",topic:"خرسانة",fileName:"ASTEM.C42-20.Mo.elkasaby.pdf",dateAdded:"2026-02",pages:42},
+    {code:"ACI 214R-11",title:"دليل تقييم نتائج الخرسانة",desc:"الطريقة الإحصائية لتقييم نتائج كسر المكعبات والأسطوانات.",group:"ACI",topic:"خرسانة",fileName:"ACI 214R-11-Mo.elkasaby...pdf",dateAdded:"2025-12",pages:122},
     {code:"ASTM C39",title:"مقاومة الضغط (اسطوانات)",desc:"الطريقة القياسية لكسر اسطوانات الخرسانة وحساب مقاومة الضغط.",group:"ASTM",topic:"خرسانة",fileName:"C39 -23-Mo.elkasaby.pdf",dateAdded:"2025-10",pages:39},
-    {code:"ASTM C131",title:"مقاومة التآكل (لوس أنجلوس)",desc:"اختبار الركام بجهاز لوس أنجلوس لقياس مقاومة التفتت.",group:"ASTM",topic:"ركام",fileName:"ASTEM C131- Mo.elkasaby.pdf",pages:33},
-    {code:"ASTM C136",title:"التحليل المنخلي للركام",desc:"تدرج حبيبات الركام الناعم والخشن ومنحنيات التدرج.",group:"ASTM",topic:"ركام",fileName:"ASTM C136-Mo.elkasaby.pdf",pages:32},
-    {code:"ASTM C127",title:"الكثافة والامتصاص (ركام خشن)",desc:"الوزن النوعي والامتصاص للركام الخشن.",group:"ASTM",topic:"ركام",fileName:"ASTM -C 127-Mo.elkasaby.pdf",pages:41},
-    {code:"ASTM C702",title:"تقليل عينات الركام",desc:"تقسيم العينات الكبيرة لعينات اختبار ممثلة.",group:"ASTM",topic:"ركام",fileName:"C 702 - C 702M - Mo.elkasaby.pdf",pages:14},
-    {code:"ASTM D75",title:"طرق أخذ عينات الركام",desc:"سحب عينات الركام من الموقع بطريقة صحيحة وممثلة.",group:"ASTM",topic:"ركام",fileName:"D75_D75M-19 -Mo.elkasaby.pdf",pages:32},
-    {code:"ASTM C1231",title:"الأغطية اللاصقة (Capping)",desc:"استخدام الـ Rubber Caps لكسر الاسطوانات بدلاً من الكبريت.",group:"ASTM",topic:"خرسانة",fileName:"C1231-Mo.elkasaby -مترجم.pdf",pages:40},
+    {code:"ASTM C131",title:"مقاومة التآكل (لوس أنجلوس)",desc:"اختبار الركام بجهاز لوس أنجلوس لقياس مقاومة التفتت.",group:"ASTM",topic:"ركام",fileName:"ASTEM C131- Mo.elkasaby.pdf",dateAdded:"2025-12",pages:33},
+    {code:"ASTM C136",title:"التحليل المنخلي للركام",desc:"تدرج حبيبات الركام الناعم والخشن ومنحنيات التدرج.",group:"ASTM",topic:"ركام",fileName:"ASTM C136-Mo.elkasaby.pdf",dateAdded:"2025-12",pages:32},
+    {code:"ASTM C127",title:"الكثافة والامتصاص (ركام خشن)",desc:"الوزن النوعي والامتصاص للركام الخشن.",group:"ASTM",topic:"ركام",fileName:"ASTM -C 127-Mo.elkasaby.pdf",dateAdded:"2025-12",pages:41},
+    {code:"ASTM C702",title:"تقليل عينات الركام",desc:"تقسيم العينات الكبيرة لعينات اختبار ممثلة.",group:"ASTM",topic:"ركام",fileName:"C 702 - C 702M - Mo.elkasaby.pdf",dateAdded:"2025-12",pages:14},
+    {code:"ASTM D75",title:"طرق أخذ عينات الركام",desc:"سحب عينات الركام من الموقع بطريقة صحيحة وممثلة.",group:"ASTM",topic:"ركام",fileName:"D75_D75M-19 -Mo.elkasaby.pdf",dateAdded:"2025-12",pages:32},
+    {code:"ASTM C1231",title:"الأغطية اللاصقة (Capping)",desc:"استخدام الـ Rubber Caps لكسر الاسطوانات بدلاً من الكبريت.",group:"ASTM",topic:"خرسانة",fileName:"C1231-Mo.elkasaby -مترجم.pdf",dateAdded:"2025-12",pages:40},
     {code:"ASTM D1557",title:"اختبار الدمك (المعدل)",desc:"الكثافة الجافة القصوى وعلاقة الرطوبة والكثافة للتربة.",group:"ASTM",topic:"تربة",fileName:"ASTM D1557 -12-Mo.elkasaby.pdf",dateAdded:"2025-09",pages:127},
-    {code:"ASTM D2216",title:"محتوى الرطوبة",desc:"نسبة المياه في التربة والصخور بالطريقة المعملية.",group:"ASTM",topic:"تربة",fileName:"ASTM D2216 -Mo.elkasaby.pdf",pages:44},
-    {code:"ASTM D2041",title:"الكثافة القصوى (Rice Test)",desc:"الكثافة النظرية القصوى للخلطات الأسفلتية.",group:"ASTM",topic:"أسفلت",fileName:"D 2041-19-Mo.elkasaby.pdf",pages:34},
-    {code:"ASTM D6926",title:"تحضير عينات مارشال",desc:"دمك عينات الأسفلت بجهاز مارشال للتصميم والمراقبة.",group:"ASTM",topic:"أسفلت",fileName:"D 6926 - 16-Mo.elkasaby.pdf",pages:32},
-    {code:"ASTM D2172",title:"استخلاص الأسفلت",desc:"فصل البيتومين عن الخلطة وتحديد نسبة الأسفلت.",group:"ASTM",topic:"أسفلت",fileName:"ASTEM D 2172-24-Mo.elkasaby.pdf",pages:86},
-    {code:"ASTM D2726",title:"الكثافة النسبية للأسفلت",desc:"Bulk Specific Gravity للعينات المدموكة من الخلطة الأسفلتية.",group:"ASTM",topic:"أسفلت",fileName:"ASTM D2726 - Mo.elkasaby..pdf",pages:28},
-    {code:"ASTM D5444",title:"تحليل البودرة المستخلصة",desc:"تحليل المواد الناعمة بعد الاستخلاص من الخلطة.",group:"ASTM",topic:"أسفلت",fileName:"ASTM D-5444-24-Mo.elkasaby.pdf",pages:37},
-    {code:"ASTM C76",title:"مواسير الخرسانة المسلحة",desc:"مواصفات أنابيب الصرف الخرسانية المسلحة.",group:"ASTM",topic:"مواسير",fileName:"C76-Mo.elkasaby.pdf",pages:54},
-    {code:"ASTM C478",title:"غرف التفتيش (Manholes)",desc:"غرف المنهولات الخرسانية والقطع الانتقالية.",group:"ASTM",topic:"مواسير",fileName:"C478M -Mo.elkasaby.pdf",pages:78},
-    {code:"ASTM C1433",title:"العبارات الصندوقية",desc:"العبارات الخرسانية Box Culverts وأحجامها ومواصفاتها.",group:"ASTM",topic:"مواسير",fileName:"ASTM C1433.Mo.elkasaby.pdf",pages:188}
+    {code:"ASTM D2216",title:"محتوى الرطوبة",desc:"نسبة المياه في التربة والصخور بالطريقة المعملية.",group:"ASTM",topic:"تربة",fileName:"ASTM D2216 -Mo.elkasaby.pdf",dateAdded:"2025-12",pages:44},
+    {code:"ASTM D2041",title:"الكثافة القصوى (Rice Test)",desc:"الكثافة النظرية القصوى للخلطات الأسفلتية.",group:"ASTM",topic:"أسفلت",fileName:"D 2041-19-Mo.elkasaby.pdf",dateAdded:"2025-12",pages:34},
+    {code:"ASTM D6926",title:"تحضير عينات مارشال",desc:"دمك عينات الأسفلت بجهاز مارشال للتصميم والمراقبة.",group:"ASTM",topic:"أسفلت",fileName:"D 6926 - 16-Mo.elkasaby.pdf",dateAdded:"2025-12",pages:32},
+    {code:"ASTM D2172",title:"استخلاص الأسفلت",desc:"فصل البيتومين عن الخلطة وتحديد نسبة الأسفلت.",group:"ASTM",topic:"أسفلت",fileName:"ASTEM D 2172-24-Mo.elkasaby.pdf",dateAdded:"2025-12",pages:86},
+    {code:"ASTM D2726",title:"الكثافة النسبية للأسفلت",desc:"Bulk Specific Gravity للعينات المدموكة من الخلطة الأسفلتية.",group:"ASTM",topic:"أسفلت",fileName:"ASTM D2726 - Mo.elkasaby..pdf",dateAdded:"2025-12",pages:28},
+    {code:"ASTM D5444",title:"تحليل البودرة المستخلصة",desc:"تحليل المواد الناعمة بعد الاستخلاص من الخلطة.",group:"ASTM",topic:"أسفلت",fileName:"ASTM D-5444-24-Mo.elkasaby.pdf",dateAdded:"2025-12",pages:37},
+    {code:"ASTM C76",title:"مواسير الخرسانة المسلحة",desc:"مواصفات أنابيب الصرف الخرسانية المسلحة.",group:"ASTM",topic:"مواسير",fileName:"C76-Mo.elkasaby.pdf",dateAdded:"2025-12",pages:54},
+    {code:"ASTM C478",title:"غرف التفتيش (Manholes)",desc:"غرف المنهولات الخرسانية والقطع الانتقالية.",group:"ASTM",topic:"مواسير",fileName:"C478M -Mo.elkasaby.pdf",dateAdded:"2025-12",pages:78},
+    {code:"ASTM C1433",title:"العبارات الصندوقية",desc:"العبارات الخرسانية Box Culverts وأحجامها ومواصفاتها.",group:"ASTM",topic:"مواسير",fileName:"ASTM C1433.Mo.elkasaby.pdf",dateAdded:"2026-03",pages:188}
 ];
  
 var currentCategory = 'all';
@@ -1733,9 +1732,9 @@ var TOPIC_ICONS = {خرسانة:'🏗️', تربة:'🌍', أسفلت:'🛣️'
    status: active | superseded | withdrawn | unknown
    src: the official page the value was read from. */
 var EDITIONS = {
-  'AASHTO M 145': {designation:'AASHTO M 145-91', status:'unstated', src:'store.transportation.org item M145-91-UL, Year Published 1991, Sept 2026 errata'},
-  'ACI 211': {designation:'ACI PRC-211.1-22', status:'unstated', src:'concrete.org store item 211122 (no status field printed)'},
-  'ACI 211.1-22': {designation:'ACI PRC-211.1-22', status:'unstated', src:'concrete.org store item 211122'},
+  'AASHTO M 145': {designation:'AASHTO M 145-91 (2025)', status:'reapproved', src:'store.transportation.org 2025 reconfirmation register (DownloadContentFiles id=2552); item M145-91-UL'},
+  'ACI 211': {designation:'ACI PRC-211.1-22', status:'unstated', label:'ضمن مجموعة ACI 2026', src:'concrete.org 2026 collection COLUSB26; store item 211122 (no status field printed)'},
+  'ACI 211.1-22': {designation:'ACI PRC-211.1-22', status:'unstated', label:'ضمن مجموعة ACI 2026', src:'concrete.org 2026 collection COLUSB26 (lists 211.1-22); store item 211122'},
   'ACI 214R-11': {designation:'ACI 214-11 (Reapproved 2019)', status:'reapproved', src:'concrete.org store item 21411'},
   'ASTM C1064': {designation:'ASTM C1064/C1064M-23', status:'active', src:'store.astm.org/c1064_c1064m-23.html'},
   'ASTM C109/C109M-23': {designation:'ASTM C109/C109M-26a', status:'active', src:'store.astm.org/c0109_c0109m-26a.html'},
@@ -1821,7 +1820,7 @@ var FILE_EDITIONS = {
   "ASTM C143": "C143/C143M-15a",
   "ASTM D4944": "D4944-18",
   "ASTM D4959": "D4959-16",
-  "ASTM D1556": null,
+  "ASTM D1556": "D1556/D1556M-15",
   "ASTM C1064": "C1064/C1064M-12",
   "ASTM C138": "C138/C138M-17a",
   "BS EN 12390-3": "BS EN 12390-3:2002",
@@ -1877,7 +1876,7 @@ function editionOf(code) {
   var e = EDITIONS[code];
   if (!e) return {edition:'', designation:'', status:'unknown', note:'', label:'غير متأكد', cls:'st-unknown'};
   return {edition:e.edition||'', designation:e.designation||'', status:e.status, note:e.note||'',
-          label:STATUS_LABEL[e.status]||'غير متأكد', cls:STATUS_CLASS[e.status]||'st-unknown'};
+          label:e.label || STATUS_LABEL[e.status] || 'غير متأكد', cls:STATUS_CLASS[e.status]||'st-unknown'};
 }
 /* ── ملخصات عربية (PDF) ─────────────────────────────────────────
    الاصطلاح: summaries/<stableId(code)>.pdf
@@ -2001,6 +2000,7 @@ function displayFiles(list, q) {
         badge += pagesBadge;
  
         var actions = '';
+        var favHtml = '';
         if (isSoon) {
             actions = '<div style="text-align:center;padding:.625rem;border-radius:.75rem;font-weight:700;background:#f3f4f6;color:#9ca3af;border:1px solid #e5e7eb;width:100%;">'
                     + '⏳ جاري التجهيز...</div>';
@@ -2037,13 +2037,13 @@ function displayFiles(list, q) {
             }
             // fav button overlay
             var isFav = favorites.indexOf(file.code) > -1;
-            var favHtml = '<button class="fav-btn' + (isFav?' active':'') + '" onclick="toggleFav(\'' + fc + '\',event)" title="' + (isFav?'إزالة من المفضلة':'إضافة للمفضلة') + '" style="position:absolute;top:.6rem;right:.75rem;z-index:5;">' + (isFav?'⭐':'☆') + '</button>';
+            var favHtml = '<button class="fav-btn' + (isFav?' active':'') + '" onclick="toggleFav(\'' + fc + '\',event)" title="' + (isFav?'إزالة من المفضلة':'إضافة للمفضلة') + '">' + (isFav?'⭐':'☆') + '</button>';
         }
  
         var card = document.createElement('div');
         card.className = 'file-card d-card fade-in' + (badge ? ' has-ribbon' : '');
         card.style.animationDelay = (i * 0.035) + 's';
-        card.innerHTML = favHtml + badge
+        card.innerHTML = badge
             + '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.75rem;">'
             + '<span class="code-chip" dir="ltr" style="background:#eff6ff;color:#1E3A8A;padding:.2rem .6rem;border-radius:.5rem;font-weight:700;font-family:monospace;font-size:.78rem;border:1px solid #bfdbfe;">' + chipText(file.code) + '</span>'
             + '<div class="tags-row" style="display:flex;gap:.35rem;align-items:center;">'
@@ -2055,6 +2055,7 @@ function displayFiles(list, q) {
             + '<p class="d-text2 card-desc" style="color:#6b7280;font-size:.82rem;margin-bottom:.5rem;line-height:1.55;">' + hl(iso(file.desc), q) + '</p>'
             + editionPair(file.code)
             + '<div class="card-meta">' + '<span style="display:flex;align-items:center;gap:.35rem;">' + (file.dateAdded ? '<div class="date-badge">📅 ' + file.dateAdded.replace('-','/')  + '</div>' : '<span></span>') + '<span class="st-pill ' + editionOf(file.code).cls + '">' + editionOf(file.code).label + '</span>' + '</span>' + (file.pages ? '<span class="pages-chip">📄 ' + file.pages + ' صفحة</span>' : '') + '</div>'
+            + (isSoon ? '' : '<div class="rating-slot" style="justify-content:space-between;">' + favHtml + '<span class="rating-stars-holder"></span></div>')
             + '<div class="card-actions" style="padding-top:.875rem;border-top:1px solid #f3f4f6;display:flex;gap:.4rem;">' + actions + '</div>' + summarySlot(file.code) + alsoBlock;
  
         if (!isSoon) {
@@ -2458,14 +2459,11 @@ function refreshRatingUI(code, data) {
 function injectCardRating(code, cardEl) {
     var safeId = code.replace(/\s/g,'_');
     if (document.getElementById('stars-card-' + safeId)) return;
+    var holder = cardEl.querySelector('.rating-stars-holder');
+    if (!holder) return;
     fetchRating(code, function(data) {
         if (!data) return;
-        var div = document.createElement('div');
-        div.className = 'rating-slot';
-        div.innerHTML = buildCardStars(code, data);
-        var actions = cardEl.querySelector('[style*="border-top:1px solid #f3f4f6;display:flex"]');
-        if (actions) cardEl.insertBefore(div, actions);
-        else cardEl.appendChild(div);
+        holder.innerHTML = buildCardStars(code, data);
     });
 }
 
