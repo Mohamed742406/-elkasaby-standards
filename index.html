@@ -254,6 +254,20 @@ img { transition: transform .35s ease; }
 .st-reapproved { background:#ecfeff; color:#155e75; border-color:#a5f3fc; }
 .st-unstated { background:#eef2ff; color:#3730a3; border-color:#c7d2fe; }
 .card-meta .st-pill { margin-left:.35rem; }
+/* Publisher designation and the edition of the file are separate facts. */
+.edition-pair {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.4rem;margin:.2rem 0 .65rem;font-size:.74rem}
+.edition-pair > div {min-width:0;padding:.38rem .5rem;border-radius:.55rem;border:1px solid #e2e8f0;background:#f8fafc}
+.edition-pair > div.edition-file {background:#eff6ff;border-color:#dbeafe}
+.edition-pair dt {margin:0 0 .15rem;font-size:.68rem;font-weight:700;color:#475569}
+.edition-pair dd {margin:0;line-height:1.4;overflow-wrap:anywhere;font-weight:700;color:#1e3a8a}
+.edition-pair bdi {display:inline}
+body.dark .edition-pair > div {background:#182336;border-color:#374151}
+body.dark .edition-pair > div.edition-file {background:#182d49;border-color:#365077}
+body.dark .edition-pair dt {color:#cbd5e1}
+body.dark .edition-pair dd {color:#bfdbfe}
+body.gold .edition-pair > div, body.gold .edition-pair > div.edition-file {background:#221b0e;border-color:#6e5629}
+body.gold .edition-pair dt {color:#e9d6a9}
+body.gold .edition-pair dd {color:#f7e6b8}
 .alt-std { margin-top:.6rem; padding:.45rem .55rem; background:#f8fafc; border:1px solid #eef2f7; border-radius:.65rem; display:flex; flex-direction:column; gap:.4rem; }
 .alt-std-label { font-size:.7rem; color:#6b7280; font-weight:700; line-height:1.45; }
 .alt-std-actions { display:flex; gap:.3rem; justify-content:flex-start; }
@@ -1787,6 +1801,76 @@ var EDITIONS = {
   'BS EN 12390-8': {designation:'BS EN 12390-8:2019', status:'active', src:'knowledge.bsigroup.com (Current, 31 Jul 2019)'},
   'DIN 18134': {designation:'DIN 18134:2012-04', status:'active', src:'dinmedia.de (NORM AKTUELL)'},
 };
+// Editions transcribed from the designation in each uploaded PDF.
+var FILE_EDITIONS = {
+  "ASTM C109/C109M-23": "C109/C109M-23",
+  "ASTM D4541-22": "D4541-22",
+  "ASTM D2488-17ε1": "D2488-17ε1",
+  "ASTM D4429-09a": "D4429-09a",
+  "AASHTO M 145": "M 145-91 (2004)",
+  "ASTM D2487-25": "D2487-17 (2025)",
+  "ASTM C597": "C597-22",
+  "ASTM D3080": "D3080/D3080M-23",
+  "ASTM D7012": "D7012-23",
+  "ASTM C230": "C230/C230M-14",
+  "ASTM D4718": "D4718/D4718M-15",
+  "ASTM C989": "C989/C989M-16ˢ¹",
+  "ASTM C1202": "C1202-12",
+  "ASTM C1240": "C1240-15",
+  "ASTM C618": "C618-15",
+  "ASTM C143": "C143/C143M-15a",
+  "ASTM D4944": "D4944-18",
+  "ASTM D4959": "D4959-16",
+  "ASTM D1556": null,
+  "ASTM C1064": "C1064/C1064M-12",
+  "ASTM C138": "C138/C138M-17a",
+  "BS EN 12390-3": "BS EN 12390-3:2002",
+  "ASTM C128": "C128-22",
+  "ASTM C270": "C270-14a",
+  "ASTM D6927": "D6927-15",
+  "ASTM C31": "C31/C31M-17",
+  "ASTM C172": "C172/C172M-14a",
+  "ASTM D1140": "D1140-17",
+  "ASTM D3282": "D3282-15",
+  "ASTM C29": "C29/C29M-17a",
+  "BS EN 12390-8": "BS EN 12390-8:2009",
+  "ASTM C511": "C511-19",
+  "ASTM C117": "C117-13",
+  "ASTM D2419": "D2419-14",
+  "ASTM C494": "C494/C494M-17",
+  "ASTM C150": "C150/C150M-17",
+  "ASTM D1883": "D1883-16",
+  "ASTM C913": "C913-16",
+  "ASTM C142": "C142/C142M-10",
+  "ACI 211.1-22": "ACI PRC-211.1-22",
+  "ASTM D1195": "D1195/D1195M-09 (2015)",
+  "ASTM D1196": "D1196/D1196M-12 (2016)",
+  "ASTM D854": "D854-14",
+  "ASTM D4318": "D4318-10ε1",
+  "ASTM C94": "C94/C94M-24",
+  "DIN 18134": "DIN 18134:2012-04",
+  "ACI 211": null,
+  "ASTM D6913": "D6913/D6913M-17",
+  "ASTM C42": "C42/C42M-20",
+  "ACI 214R-11": "ACI 214R-11",
+  "ASTM C39": "C39/C39M-23",
+  "ASTM C131": "C131/C131M-20",
+  "ASTM C136": "C136/C136M-19",
+  "ASTM C127": "C127-15",
+  "ASTM C702": "C702/C702M-11",
+  "ASTM D75": "D75/D75M-19",
+  "ASTM C1231": "C1231/C1231M-23",
+  "ASTM D1557": "D1557-12 (2021)",
+  "ASTM D2216": "D2216-10",
+  "ASTM D2041": "D2041/D2041M-19",
+  "ASTM D6926": "D6926-16",
+  "ASTM D2172": "D2172/D2172M-24",
+  "ASTM D2726": "D2726/D2726M-17",
+  "ASTM D5444": "D5444-24",
+  "ASTM C76": "C76M-16",
+  "ASTM C478": "C478M-15a",
+  "ASTM C1433": "C1433M-16b"
+};
 var STATUS_LABEL = {active:'سارية', superseded:'فيه أحدث إصدار', withdrawn:'مسحوبة', reapproved:'معاد اعتمادها', unstated:'الحالة غير معلنة', unknown:'غير متأكد'};
 var STATUS_CLASS = {active:'st-active', superseded:'st-superseded', withdrawn:'st-withdrawn', reapproved:'st-reapproved', unstated:'st-unstated', unknown:'st-unknown'};
 function editionOf(code) {
@@ -1866,9 +1950,18 @@ function summarySlot(code) {
   return '<div class="sum-slot">' + summaryAnchor(id) + '</div>';
 }
 function chipText(code) {
+  return code.replace(/-\d{2}[a-z]?(?:ε\d+)?$/i, '');
+}
+function fileEditionValue(code) {
+  var designation = FILE_EDITIONS[code];
+  return designation ? '<bdi dir="ltr">' + designation + '</bdi>' : 'غير محدد';
+}
+function editionPair(code) {
   var e = editionOf(code);
-  if (e.designation) return e.designation;      /* publisher's exact designation */
-  return code + e.edition;                       /* edition only when the code has no year */
+  var publisher = e.designation || (e.status === 'withdrawn' ? code : '');
+  return '<dl class="edition-pair">'
+    + '<div class="edition-publisher"><dt>عند الناشر</dt><dd>' + (publisher ? '<bdi dir="ltr">' + publisher + '</bdi>' : 'غير محدد') + '</dd></div>'
+    + '<div class="edition-file"><dt>الملف اللي عندنا</dt><dd>' + fileEditionValue(code) + '</dd></div></dl>';
 }
 
 function displayFiles(list, q) {
@@ -1934,6 +2027,7 @@ function displayFiles(list, q) {
                     var vft = v.title.replace(/'/g,"\\'");
                     return '<div class="alt-std">'
                         + '<span class="alt-std-label">\ud83d\udcce \u0645\u0644\u0641 \u062b\u0627\u0646\u064d: ' + iso(v.title) + (v.pages ? ' \u00b7 ' + v.pages + ' \u0635\u0641\u062d\u0629' : '') + '</span>'
+                        + '<span class="alt-std-label">إصدار الملف الإضافي: ' + fileEditionValue(v.code) + '</span>'
                         + '<span class="alt-std-actions">'
                         + '<a class="alt-std-btn" href="' + encodeURI(v.fileName) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">\ud83d\udc41\ufe0f \u0645\u0639\u0627\u064a\u0646\u0629</a>'
                         + '<button class="alt-std-btn dl" onclick="openCommentModal(\'' + vfn + '\',\'' + vfc + '\',\'' + vft + '\');event.stopPropagation();">\u2b07\ufe0f \u062a\u062d\u0645\u064a\u0644</button>'
@@ -1958,6 +2052,7 @@ function displayFiles(list, q) {
             + '<div class="card-strip-slot">' + (file.code === 'ASTM C618' ? '<div class="c618-important-strip">🔥 جديد وهام جداً — دستور الفلاي أش والبوزولانا N · F · C</div>' : (file.strip ? '<div class="c618-important-strip">' + iso(file.strip) + '</div>' : '')) + '</div>'
             + '<h3 class="d-text" style="font-size:.9rem;font-weight:700;margin-bottom:.4rem;line-height:1.45;">' + titleHtml(file.title, q) + '</h3>'
             + '<p class="d-text2 card-desc" style="color:#6b7280;font-size:.82rem;margin-bottom:.5rem;line-height:1.55;">' + hl(iso(file.desc), q) + '</p>'
+            + editionPair(file.code)
             + '<div class="card-meta">' + '<span style="display:flex;align-items:center;gap:.35rem;">' + (file.dateAdded ? '<div class="date-badge">📅 ' + file.dateAdded.replace('-','/')  + '</div>' : '<span></span>') + '<span class="st-pill ' + editionOf(file.code).cls + '">' + editionOf(file.code).label + '</span>' + '</span>' + (file.pages ? '<span class="pages-chip">📄 ' + file.pages + ' صفحة</span>' : '') + '</div>'
             + '<div class="card-actions" style="padding-top:.875rem;border-top:1px solid #f3f4f6;display:flex;gap:.4rem;">' + actions + '</div>' + summarySlot(file.code) + alsoBlock;
  
@@ -2110,6 +2205,7 @@ function openDetail(file) {
         + '<span class="topic-' + file.topic + '" style="padding:.2rem .75rem;border-radius:9999px;font-size:.78rem;font-weight:700;">' + icon + ' ' + file.topic + '</span></div>'
         + '<h3 class="d-text" style="font-size:1.15rem;font-weight:700;margin-bottom:.875rem;">' + titleHtml(file.title) + '</h3>'
         + '<p class="d-text2" style="color:#6b7280;line-height:1.7;margin-bottom:1.25rem;">' + iso(file.desc) + '</p>'
+        + editionPair(file.code)
         + (INFOGRAPHICS[file.code] ? '<div style="margin-bottom:1.25rem;border-radius:.875rem;overflow:hidden;border:1px solid #e5e7eb;box-shadow:0 2px 8px rgba(0,0,0,.07)"><img src="'+INFOGRAPHICS[file.code]+'" alt="إنفوجرافيك '+file.code+'" style="width:100%;display:block;cursor:zoom-in;" onclick="this.style.transform=this.style.transform?\'\':\' scale(1.5)\';this.style.transition=\'transform .3s\';this.style.zIndex=\'10\';this.style.position=\'relative\'"/><div style="text-align:center;font-size:.7rem;color:#9ca3af;padding:.4rem;">📊 ملخص بصري للمواصفة — اضغط للتكبير</div></div>' : '')
         + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:.625rem;margin-bottom:1.25rem;">'
         + '<div class="d-inner-bg" style="background:#f9fafb;padding:.75rem;border-radius:.75rem;"><div style="font-size:.7rem;color:#9ca3af;margin-bottom:.2rem;">نوع الكود</div><div class="d-text" style="font-weight:700;">' + file.group + '</div></div>'
@@ -2127,6 +2223,7 @@ function openDetail(file) {
             var vft = v.title.replace(/'/g,"\\'");
             return '<div class="alt-std" style="margin-top:.85rem;padding-top:.85rem;">'
                 + '<span class="alt-std-label">\ud83d\udcce \u0645\u0644\u0641 \u062b\u0627\u0646\u064d: ' + iso(v.title) + (v.pages ? ' \u00b7 ' + v.pages + ' \u0635\u0641\u062d\u0629' : '') + '</span>'
+                + '<span class="alt-std-label">إصدار الملف الإضافي: ' + fileEditionValue(v.code) + '</span>'
                 + '<span class="alt-std-actions">'
                 + '<a class="alt-std-btn" href="' + encodeURI(v.fileName) + '" target="_blank" rel="noopener">\ud83d\udc41\ufe0f \u0645\u0639\u0627\u064a\u0646\u0629</a>'
                 + '<button class="alt-std-btn dl" onclick="openCommentModal(\'' + vfn + '\',\'' + vfc + '\',\'' + vft + '\');">\u2b07\ufe0f \u062a\u062d\u0645\u064a\u0644</button>'
