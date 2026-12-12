@@ -13,7 +13,7 @@
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="منصة القصبى للمواصفات الهندسية">
-    <meta name="twitter:description" content="شرح وترجمة المواصفات الهندسية ASTM وACI للمهندسين العرب — 65 مواصفة مجانية">
+    <meta name="twitter:description" content="شرح وترجمة المواصفات الهندسية ASTM وACI للمهندسين العرب — 66 مواصفة مجانية">
     <meta name="twitter:image" content="https://mohamed742406.github.io/-elkasaby-standards/images/elkasaby_logo.png">
     <meta name="twitter:site" content="@elkasaby">
     <meta property="og:title" content="منصة القصبى للمواصفات الهندسية">
@@ -259,6 +259,9 @@ img { transition: transform .35s ease; }
 .alt-std-actions { display:flex; gap:.3rem; justify-content:flex-start; }
 .alt-std-btn { font-size:.7rem; font-weight:700; padding:.34rem .5rem; border-radius:.55rem; border:1.5px solid #1E3A8A; color:#1E3A8A; background:#fff; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:.2rem; cursor:pointer; font-family:inherit; min-width:76px; }
 .alt-std-btn.dl { background:#1E3A8A; color:#fff; border-color:#1E3A8A; }
+.sum-slot:empty { display:none; }
+.sum-btn { display:flex; align-items:center; justify-content:center; gap:.35rem; width:100%; margin-top:.65rem; padding:.5rem .6rem; border-radius:.65rem; font-size:.78rem; font-weight:700; text-decoration:none; color:#065f46; background:#ecfdf5; border:1.5px solid #a7f3d0; }
+.sum-btn:hover { background:#d1fae5; }
 /* ──────────────────────────────────────────────────────────────────── */
 .card-meta { display:flex; align-items:center; justify-content:space-between; gap:.5rem; margin-bottom:.6rem; }
 .card-meta .date-badge { margin-top:0; }
@@ -1744,6 +1747,29 @@ function editionOf(code) {
   return {edition:e.edition||'', designation:e.designation||'', status:e.status, note:e.note||'',
           label:STATUS_LABEL[e.status]||'غير متأكد', cls:STATUS_CLASS[e.status]||'st-unknown'};
 }
+/* ── ملخصات عربية (PDF) ─────────────────────────────────────────
+   الاصطلاح: summaries/<stableId(code)>.pdf
+   الزرار بيظهر بس للـids اللي ملفها مرفوع فعلًا (خريطة صريحة، بتتحدث مع كل دفعة). */
+function stableId(code) {
+  if (typeof code !== 'string') return '';
+  return code.toLowerCase()
+    .replace(/ε\d*/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .replace(/-\d{2}[a-z]?$/, '');
+}
+var SUMMARY_IDS = {
+  "astm-d6913": 1
+};
+function summaryAnchor(id) {
+  return '<a class="sum-btn" href="summaries/' + id + '.pdf" target="_blank" rel="noopener" '
+    + 'onclick="event.stopPropagation()">📄 الملخص العربي (PDF)</a>';
+}
+function summarySlot(code) {
+  var id = stableId(code);
+  if (!id || !SUMMARY_IDS[id]) return '';
+  return '<div class="sum-slot">' + summaryAnchor(id) + '</div>';
+}
 function chipText(code) {
   var e = editionOf(code);
   if (e.designation) return e.designation;      /* publisher's exact designation */
@@ -1837,7 +1863,7 @@ function displayFiles(list, q) {
             + '<h3 class="d-text" style="font-size:.9rem;font-weight:700;margin-bottom:.4rem;line-height:1.45;">' + titleHtml(file.title, q) + '</h3>'
             + '<p class="d-text2 card-desc" style="color:#6b7280;font-size:.82rem;margin-bottom:.5rem;line-height:1.55;">' + hl(iso(file.desc), q) + '</p>'
             + '<div class="card-meta">' + '<span style="display:flex;align-items:center;gap:.35rem;">' + (file.dateAdded ? '<div class="date-badge">📅 ' + file.dateAdded.replace('-','/')  + '</div>' : '<span></span>') + '<span class="st-pill ' + editionOf(file.code).cls + '">' + editionOf(file.code).label + '</span>' + '</span>' + (file.pages ? '<span class="pages-chip">📄 ' + file.pages + ' صفحة</span>' : '') + '</div>'
-            + '<div class="card-actions" style="padding-top:.875rem;border-top:1px solid #f3f4f6;display:flex;gap:.4rem;">' + actions + '</div>' + alsoBlock;
+            + '<div class="card-actions" style="padding-top:.875rem;border-top:1px solid #f3f4f6;display:flex;gap:.4rem;">' + actions + '</div>' + summarySlot(file.code) + alsoBlock;
  
         if (!isSoon) {
             card.addEventListener('click', (function(f){ return function(e){
@@ -1998,6 +2024,7 @@ function openDetail(file) {
         + '<button class="btn-primary" onclick="openCommentModal(\'' + fn + '\',\'' + fc + '\',\'' + ft + '\');closeModal(\'detailModal\');" style="padding:.875rem;border-radius:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:.4rem;">⬇️ تحميل الملف</button>'
         + '<button class="d-action-btn" onclick="openShare(\'' + fc + '\',\'' + ft + '\',\'' + fn + '\');closeModal(\'detailModal\');" style="padding:.875rem;border-radius:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:.4rem;border:2px solid #d1d5db;background:transparent;color:#4b5563;cursor:pointer;">↗️ مشاركة</button>'
         + '</div>'
+        + summarySlot(file.code)
         + (file.alsoFiles ? file.alsoFiles.map(function(v){
             var vfn = v.fileName.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
             var vfc = v.code.replace(/'/g,"\\'");
