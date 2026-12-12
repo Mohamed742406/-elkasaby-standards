@@ -254,6 +254,11 @@ img { transition: transform .35s ease; }
 .st-reapproved { background:#ecfeff; color:#155e75; border-color:#a5f3fc; }
 .st-unstated { background:#eef2ff; color:#3730a3; border-color:#c7d2fe; }
 .card-meta .st-pill { margin-left:.35rem; }
+.alt-std { margin-top:.6rem; padding:.45rem .55rem; background:#f8fafc; border:1px solid #eef2f7; border-radius:.65rem; display:flex; flex-direction:column; gap:.4rem; }
+.alt-std-label { font-size:.7rem; color:#6b7280; font-weight:700; line-height:1.45; }
+.alt-std-actions { display:flex; gap:.3rem; justify-content:flex-start; }
+.alt-std-btn { font-size:.7rem; font-weight:700; padding:.34rem .5rem; border-radius:.55rem; border:1.5px solid #1E3A8A; color:#1E3A8A; background:#fff; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:.2rem; cursor:pointer; font-family:inherit; min-width:76px; }
+.alt-std-btn.dl { background:#1E3A8A; color:#fff; border-color:#1E3A8A; }
 /* ──────────────────────────────────────────────────────────────────── */
 .card-meta { display:flex; align-items:center; justify-content:space-between; gap:.5rem; margin-bottom:.6rem; }
 .card-meta .date-badge { margin-top:0; }
@@ -1303,14 +1308,14 @@ var files = [
     {code:"ASTM D1883",title:"اختبار نسبة تحمل كاليفورنيا (CBR)",desc:"الشرح التفصيلي الكامل لاختبار CBR في المختبر، يشمل تجهيز العينات والغمر بالمياه وعملية الغرز لحساب قوة تحمل التربة والركام.",group:"ASTM",topic:"تربة",fileName:"ASTM D1883-Mo.elkasaby.pdf",dateAdded:"2026-02",pages:52},
     {code:"ASTM C913",title:"المنشآت الخرسانية مسبقة الصب",desc:"الشرح الكامل لمواصفة ASTM C913 الخاصة بغرف التفتيش والمطابق، مع شرح كلاس التحمل وحسابات ضغط التربة والمياه الجوفية.",group:"ASTM",topic:"مواسير",fileName:"ASTM C913.Mo.elkasaby.pdf",pages:36},
     {code:"ASTM C142",title:"الكتل الطينية والحبيبات القابلة للتفتت",desc:"شرح مفصل لاختبار فحص الكتل الطينية داخل الركام لضمان قوة تماسك الخرسانة وطول عمرها الافتراضي.",group:"ASTM",topic:"ركام",fileName:"ASTM C142-Mo.elkasaby.pdf",pages:11},
-    {code:"ACI 211.1-22",title:"تصميم الخلطات الخرسانية (الإصدار الحديث)",desc:"الشرح التفصيلي لأحدث إصدار من مواصفة ACI لتصميم الخلطات الخرسانية العادية والثقيلة والكتلية مع أمثلة تطبيقية.",group:"ACI",topic:"خرسانة",fileName:"31-ACI 211.1-22-Mo.elkasaby.pdf",dateAdded:"2025-11",pages:176,isHot:true},
+    {code:"ACI 211.1-22",title:"تصميم الخلطات الخرسانية (الإصدار الحديث)",desc:"الشرح التفصيلي لأحدث إصدار من مواصفة ACI لتصميم الخلطات الخرسانية العادية والثقيلة والكتلية مع أمثلة تطبيقية.",group:"ACI",topic:"خرسانة",fileName:"31-ACI 211.1-22-Mo.elkasaby.pdf",dateAdded:"2025-11",pages:176,isHot:true,alsoFiles:[{code:"ACI 211",title:"تصميم خلطات الخرسانة (Mix Design)",fileName:"تصميم خلطة خرسانة ACI211.pdf",pages:26}]},
     {code:"ASTM D1195",title:"اختبار التحميل اللوحي المتكرر",desc:"شرح كامل لمواصفة تعيين مرونة التربة ومكونات الرصف عبر دورات التحميل المتكرر.",group:"ASTM",topic:"تربة",fileName:"ASTM D1195.Mo.elkasaby.pdf",pages:15},
     {code:"ASTM D1196",title:"اختبار التحميل اللوحي غير المتكرر",desc:"الدليل العملي لحساب معامل رد فعل تربة التأسيس k-value وقدرة التحمل.",group:"ASTM",topic:"تربة",fileName:"ASTM D1196.Mo.elkasaby.pdf",pages:13},
     {code:"ASTM D854",title:"الوزن النوعي للتربة (Specific Gravity)",desc:"الشرح التفصيلي لاختبار الوزن النوعي باستخدام القنينة Pycnometer ومعادلات تصحيح الحرارة.",group:"ASTM",topic:"تربة",fileName:"ASTM D854.Mo.elkasaby.pdf",pages:48},
     {code:"ASTM D4318",title:"حدود أتربرج (Liquid & Plastic)",desc:"الشرح العملي الكامل لاختبارات حد السيولة واللدونة وطريقة حساب دليل اللدونة PI وتصنيف التربة.",group:"ASTM",topic:"تربة",fileName:"ASTM D4318-mo.elkasaby.pdf",dateAdded:"2025-10",pages:99},
     {code:"ASTM C94",title:"مواصفة الخرسانة الجاهزة",desc:"الدليل الشامل للخرسانة الجاهزة: حدود القبول والرفض، ضبط وقت الصب، وقواعد إضافة المياه في الموقع.",group:"ASTM",topic:"خرسانة",fileName:"ASTM C94.Mo.elkasaby.pdf",dateAdded:"2025-12",pages:96,isHot:true},
     {code:"DIN 18134",title:"اختبار التحميل اللوحي",desc:"المواصفة الألمانية للاختبار التحميل Plate Load Test.",group:"أخرى",topic:"تربة",fileName:"DIN-18134-Mo.elkasaby.pdf",pages:90},
-    {code:"ACI 211",title:"تصميم خلطات الخرسانة (Mix Design)",desc:"شرح مبسط لخطوات تصميم الخلطة الخرسانية مع مثال عددي كامل.",group:"ACI",topic:"خرسانة",fileName:"تصميم خلطة خرسانة ACI211.pdf",pages:26},
+    {code:"ACI 211",title:"تصميم خلطات الخرسانة (Mix Design)",desc:"شرح مبسط لخطوات تصميم الخلطة الخرسانية مع مثال عددي كامل.",group:"ACI",topic:"خرسانة",fileName:"تصميم خلطة خرسانة ACI211.pdf",pages:26,mergedInto:"ACI 211.1-22"},
     {code:"ASTM D6913",title:"تحليل التدرج الحبيبي للتربة",desc:"طريقة الاختبار القياسية لتوزيع حجم حبيبات التربة باستخدام المناخل.",group:"ASTM",topic:"تربة",fileName:"ASTM D6913-MO.elkasaby.pdf",pages:219},
     {code:"ASTM C42",title:"اختبار الكور والكمرات المنشورة (Drilled Cores)",desc:"الدليل الكامل لاستخراج واختبار عينات الكور من الخرسانة المتصلدة وتجهيز الأطراف ومقاومة الضغط.",group:"ASTM",topic:"خرسانة",fileName:"ASTEM.C42-20.Mo.elkasaby.pdf",pages:42},
     {code:"ACI 214R-11",title:"دليل تقييم نتائج الخرسانة",desc:"الطريقة الإحصائية لتقييم نتائج كسر المكعبات والأسطوانات.",group:"ACI",topic:"خرسانة",fileName:"ACI 214R-11-Mo.elkasaby...pdf",pages:122},
@@ -1397,6 +1402,7 @@ function removeRecent(e, code) {
 
 function openDetailByCode(code) {
     var f = files.find(function(x){ return x.code===code; });
+    if (f && f.mergedInto) f = files.find(function(x){ return x.code===f.mergedInto; });
     if(f) openDetail(f);
 }
 
@@ -1523,7 +1529,7 @@ function updateFavBar() {
 }
 
 function showFavorites() {
-    var favFiles = files.filter(function(f){ return favorites.indexOf(f.code) > -1; });
+    var favFiles = files.filter(function(f){ return favorites.indexOf(f.code) > -1 || (f.alsoFiles && f.alsoFiles.some(function(v){ return favorites.indexOf(v.code) > -1; })); });
     displayFiles(favFiles, currentQuery);
     setEl('count', favFiles.length);
 }
@@ -1549,7 +1555,7 @@ function loadServerStats(cb, force){
 // ── Stats ──────────────────────────────
 function loadStats() {
     updateFavBar();
-    setEl('filesCount', files.filter(function(f){ return f.fileName !== '#'; }).length);
+    setEl('filesCount', files.filter(function(f){ return f.fileName !== '#' && !f.mergedInto; }).length);
     setEl('count', files.length);
     if (!STATS_API) return;
     var vd = localStorage.getItem('elk-visit-day'), today = new Date().toISOString().slice(0,10);
@@ -1746,6 +1752,7 @@ function chipText(code) {
 
 function displayFiles(list, q) {
     q = (q || '').toLowerCase().trim();
+    list = list.filter(function(f){ return !f.mergedInto; });
     var c = document.getElementById('filesContainer');
     c.innerHTML = '';
     setEl('count', list.length);
@@ -1797,6 +1804,20 @@ function displayFiles(list, q) {
                 + 'onclick="openShare(\'' + fc + '\',\'' + ft + '\',\'' + fn + '\');event.stopPropagation();" '
                 + 'style="padding:.5rem;border-radius:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:.25rem;width:33%;font-size:.78rem;border:2px solid #d1d5db;background:transparent;color:#4b5563;cursor:pointer;">'
                 + '↗️<span>شارك</span></button>';
+            var alsoBlock = '';
+            if (file.alsoFiles) {
+                alsoBlock = file.alsoFiles.map(function(v){
+                    var vfn = v.fileName.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+                    var vfc = v.code.replace(/'/g,"\\'");
+                    var vft = v.title.replace(/'/g,"\\'");
+                    return '<div class="alt-std">'
+                        + '<span class="alt-std-label">\ud83d\udcce \u0645\u0644\u0641 \u062b\u0627\u0646\u064d: ' + iso(v.title) + (v.pages ? ' \u00b7 ' + v.pages + ' \u0635\u0641\u062d\u0629' : '') + '</span>'
+                        + '<span class="alt-std-actions">'
+                        + '<a class="alt-std-btn" href="' + encodeURI(v.fileName) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">\ud83d\udc41\ufe0f \u0645\u0639\u0627\u064a\u0646\u0629</a>'
+                        + '<button class="alt-std-btn dl" onclick="openCommentModal(\'' + vfn + '\',\'' + vfc + '\',\'' + vft + '\');event.stopPropagation();">\u2b07\ufe0f \u062a\u062d\u0645\u064a\u0644</button>'
+                        + '</span></div>';
+                }).join('');
+            }
             // fav button overlay
             var isFav = favorites.indexOf(file.code) > -1;
             var favHtml = '<button class="fav-btn' + (isFav?' active':'') + '" onclick="toggleFav(\'' + fc + '\',event)" title="' + (isFav?'إزالة من المفضلة':'إضافة للمفضلة') + '" style="position:absolute;top:.6rem;right:.75rem;z-index:5;">' + (isFav?'⭐':'☆') + '</button>';
@@ -1816,7 +1837,7 @@ function displayFiles(list, q) {
             + '<h3 class="d-text" style="font-size:.9rem;font-weight:700;margin-bottom:.4rem;line-height:1.45;">' + titleHtml(file.title, q) + '</h3>'
             + '<p class="d-text2 card-desc" style="color:#6b7280;font-size:.82rem;margin-bottom:.5rem;line-height:1.55;">' + hl(iso(file.desc), q) + '</p>'
             + '<div class="card-meta">' + '<span style="display:flex;align-items:center;gap:.35rem;">' + (file.dateAdded ? '<div class="date-badge">📅 ' + file.dateAdded.replace('-','/')  + '</div>' : '<span></span>') + '<span class="st-pill ' + editionOf(file.code).cls + '">' + editionOf(file.code).label + '</span>' + '</span>' + (file.pages ? '<span class="pages-chip">📄 ' + file.pages + ' صفحة</span>' : '') + '</div>'
-            + '<div class="card-actions" style="padding-top:.875rem;border-top:1px solid #f3f4f6;display:flex;gap:.4rem;">' + actions + '</div>';
+            + '<div class="card-actions" style="padding-top:.875rem;border-top:1px solid #f3f4f6;display:flex;gap:.4rem;">' + actions + '</div>' + alsoBlock;
  
         if (!isSoon) {
             card.addEventListener('click', (function(f){ return function(e){
@@ -1977,6 +1998,17 @@ function openDetail(file) {
         + '<button class="btn-primary" onclick="openCommentModal(\'' + fn + '\',\'' + fc + '\',\'' + ft + '\');closeModal(\'detailModal\');" style="padding:.875rem;border-radius:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:.4rem;">⬇️ تحميل الملف</button>'
         + '<button class="d-action-btn" onclick="openShare(\'' + fc + '\',\'' + ft + '\',\'' + fn + '\');closeModal(\'detailModal\');" style="padding:.875rem;border-radius:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:.4rem;border:2px solid #d1d5db;background:transparent;color:#4b5563;cursor:pointer;">↗️ مشاركة</button>'
         + '</div>'
+        + (file.alsoFiles ? file.alsoFiles.map(function(v){
+            var vfn = v.fileName.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+            var vfc = v.code.replace(/'/g,"\\'");
+            var vft = v.title.replace(/'/g,"\\'");
+            return '<div class="alt-std" style="margin-top:.85rem;padding-top:.85rem;">'
+                + '<span class="alt-std-label">\ud83d\udcce \u0645\u0644\u0641 \u062b\u0627\u0646\u064d: ' + iso(v.title) + (v.pages ? ' \u00b7 ' + v.pages + ' \u0635\u0641\u062d\u0629' : '') + '</span>'
+                + '<span class="alt-std-actions">'
+                + '<a class="alt-std-btn" href="' + encodeURI(v.fileName) + '" target="_blank" rel="noopener">\ud83d\udc41\ufe0f \u0645\u0639\u0627\u064a\u0646\u0629</a>'
+                + '<button class="alt-std-btn dl" onclick="openCommentModal(\'' + vfn + '\',\'' + vfc + '\',\'' + vft + '\');">\u2b07\ufe0f \u062a\u062d\u0645\u064a\u0644</button>'
+                + '</span></div>';
+        }).join('') : '')
         + (file.dateAdded ? '<div style="margin-top:.5rem;font-size:.72rem;color:#9ca3af">📅 أضيف: ' + formatDate(file.dateAdded) + '</div>' : '')
         + '<div style="margin-top:.75rem;display:flex;align-items:center;gap:.5rem">'
         + '<button class="copy-link-btn" onclick="copyDeepLink(\'' + fc + '\');event.stopPropagation()">🔗 نسخ رابط المواصفة</button>'
@@ -2290,7 +2322,7 @@ function initDashboard() {
     });
 
     // ── Auto-Counters from files ─────────
-    var totalFiles = files.length;
+    var totalFiles = files.filter(function(f){ return !f.mergedInto; }).length;
     var hotCount   = files.filter(function(f){return f.isHot;}).length;
 
     // Update metric cards
