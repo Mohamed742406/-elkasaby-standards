@@ -813,10 +813,10 @@ body.dark .pages-chip { background:rgba(34,197,94,.12); color:#86efac; border-co
  .g-stats .d-stat{padding:.5rem .25rem!important;text-align:center}
  .g-stats .d-stat>div:first-child{font-size:.62rem!important}
  .g-stats .d-stat>div:nth-child(2){font-size:1.05rem!important}
- .g-cats{display:flex!important;overflow-x:auto;gap:.5rem!important;padding-bottom:.4rem;scrollbar-width:none}
- .g-cats .cat-btn{flex:0 0 auto;min-height:44px!important;min-width:76px;padding:.4rem .6rem!important;flex-direction:row!important;gap:.35rem}
- #topicRow{flex-wrap:nowrap!important;overflow-x:auto;gap:.45rem!important;margin-bottom:1rem!important;scrollbar-width:none}
- #topicRow .topic-btn{flex:0 0 auto;white-space:nowrap}
+ .g-cats{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:.5rem!important}
+ .g-cats .cat-btn{min-height:44px!important;min-width:0;padding:.4rem .2rem!important;flex-direction:row!important;gap:.25rem}
+ #topicRow{flex-wrap:wrap!important;gap:.45rem!important;margin-bottom:1rem!important}
+ #topicRow .topic-btn{min-height:44px;padding-inline:.7rem;white-space:nowrap}
 }
 </style>
 </head>
@@ -847,7 +847,7 @@ body.dark .pages-chip { background:rgba(34,197,94,.12); color:#86efac; border-co
             <button onclick="goToSummaries()" style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:#fff;padding:.45rem .875rem;border-radius:.5rem;font-size:.8rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:.35rem;min-height:44px;">
                 📄<span>المواصفات الملخصة</span>
             </button>
-            <a href="https://wa.me/966581295794?text=أريد%20الاشتراك%20في%20إشعارات%20المنصة" target="_blank"
+            <a href="https://wa.me/966581295794?text=%D8%A3%D8%B1%D9%8A%D8%AF+%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83+%D9%81%D9%8A+%D8%A5%D8%B4%D8%B9%D8%A7%D8%B1%D8%A7%D8%AA+%D8%A7%D9%84%D9%85%D9%86%D8%B5%D8%A9" target="_blank" rel="noopener"
                style="background:rgba(34,197,94,.2);border:1px solid rgba(134,239,172,.4);color:#bbf7d0;padding:.45rem .875rem;border-radius:.5rem;font-size:.8rem;font-weight:700;text-decoration:none;display:flex;align-items:center;gap:.35rem;">
                 🔔<span>التحديثات</span>
             </a>
@@ -1144,7 +1144,7 @@ body.dark .pages-chip { background:rgba(34,197,94,.12); color:#86efac; border-co
                     <span class="sum-band-icon">📄</span>
                     <div>
                         <div class="sum-band-name">المواصفات الملخصة</div>
-                        <div class="sum-band-sub">ملخص عربي مبسط لكل مواصفة — بيتحدث أوتوماتيك مع كل ملخص جديد</div>
+                        <div class="sum-band-sub">الملخصات العربية المتاحة حاليًا. بنضيف ملخصات جديدة تباعًا.</div>
                     </div>
                 </div>
                 <div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;">
@@ -1832,7 +1832,6 @@ function renderSummariesSection() {
             + '<div class="sum-row-main"><span class="code-chip" dir="ltr" style="background:#eff6ff;color:#1E3A8A;padding:.2rem .6rem;border-radius:.5rem;font-weight:700;font-family:monospace;font-size:.78rem;border:1px solid #bfdbfe;">' + chipText(f.code) + '</span>'
             + '<span class="sum-row-title">' + iso(f.title) + '</span></div>'
             + '<div class="sum-row-side">'
-            + (f.pages ? '<span class="pages-chip">📄 ' + f.pages + ' صفحة</span>' : '')
             + '<a class="sum-row-btn" href="summaries/' + id + '.pdf" target="_blank" rel="noopener">📄 الملخص العربي (PDF)</a>'
             + '<a class="sum-row-link" href="#" onclick="openDetailByCode(\'' + safeCode + '\');return false;">المواصفة</a>'
             + '</div></div>';
@@ -1901,6 +1900,7 @@ function displayFiles(list, q) {
         var badge = '';
         var pagesBadge = '';
         if (isSoon)               badge = '<div class="soon-badge">قريباً ⏳</div>';
+        else if (editionOf(file.code).status === 'withdrawn') badge = '';
         else if (file.badgeText) badge = '<div class="new-badge">' + file.badgeText + '</div>';
         else if (file.isNew)     badge = '<div class="new-badge">جديد 🔥</div>';
         else if (file.isHot)     badge = '<div class="hot-badge">الأكثر طلباً ⭐</div>';
@@ -1999,7 +1999,7 @@ function searchFiles() {
         var ms = toks.every(function(t){ return hay.indexOf(t) > -1 || hay2.indexOf(t.replace(/[\-\/]/g, '')) > -1; });
         return ms && (currentCategory==='all'||f.group===currentCategory) && (currentTopic==='all'||f.topic===currentTopic);
     });
-    if (sort==='newest')         filtered.sort(function(a,b){ var da=a.dateAdded||'', db=b.dateAdded||''; if (db!==da) return db<da?-1:1; return (b.isNew?1:0)-(a.isNew?1:0); });
+    if (sort==='newest')         filtered.sort(function(a,b){ var da=a.dateAdded||'', db=b.dateAdded||''; if (db!==da) return db<da?-1:1; return Number(!!b.isNew && editionOf(b.code).status !== 'withdrawn') - Number(!!a.isNew && editionOf(a.code).status !== 'withdrawn'); });
     else if (sort==='mostDownloaded') filtered.sort(function(a,b){ return (b.isHot?1:0)-(a.isHot?1:0); });
     else if (sort==='alpha')     filtered.sort(function(a,b){ return a.code.localeCompare(b.code); });
     else { filtered.sort(function(a,b){ return (b.pinned?1:0)-(a.pinned?1:0); }); }
@@ -2446,8 +2446,9 @@ function initDashboard() {
     });
 
     // ── Auto-Counters from files ─────────
-    var totalFiles = files.filter(function(f){ return !f.mergedInto; }).length;
-    var hotCount   = files.filter(function(f){return f.isHot;}).length;
+    var visibleFiles = files.filter(function(f){ return f.fileName !== '#' && !f.mergedInto; });
+    var totalFiles = visibleFiles.length;
+    var hotCount   = visibleFiles.filter(function(f){return f.isHot;}).length;
 
     // Update metric cards
     // Update metric cards
@@ -2466,14 +2467,14 @@ function initDashboard() {
     var topicOrder  = ['تربة','خرسانة','ركام','أسفلت','مواسير','إضافات','أسمنت','طلاءات'];
     var topicColors = ['#10b981','#3b82f6','#f59e0b','#6b7280','#8b5cf6','#06b6d4','#f43f5e','#ec4899'];
     var tCounts = topicOrder.map(function(t){
-        return files.filter(function(f){return f.topic===t;}).length;
+        return visibleFiles.filter(function(f){return f.topic===t;}).length;
     });
 
     // Orgs: calculated from files
     var orgOrder  = ['ASTM','ACI','BS','AASHTO','أخرى'];
     var orgColors = ['#3b82f6','#10b981','#f43f5e','#f59e0b','#6b7280'];
     var gCounts = orgOrder.map(function(o){
-        return files.filter(function(f){return f.group===o;}).length;
+        return visibleFiles.filter(function(f){return f.group===o;}).length;
     });
 
     // ── Donut chart ─────────────────────────
@@ -2548,7 +2549,7 @@ function initDashboard() {
     }
 
     // ── Auto-Render: Hot Files Table ────────
-    var hotFiles = files.filter(function(f){return f.isHot;});
+    var hotFiles = visibleFiles.filter(function(f){return f.isHot;});
     var tb = document.getElementById('dbFilesBody');
     if(tb){
         tb.innerHTML = '';
