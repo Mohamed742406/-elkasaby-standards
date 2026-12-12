@@ -1856,7 +1856,7 @@ function goToSummaries() {
     var sec = document.getElementById('summariesSection');
     if (sec && sec.style.display !== 'none') {
         toggleSummaries(true);
-        sec.scrollIntoView({behavior:'smooth', block:'start'});
+        sec.scrollIntoView({behavior:'smooth', block:'center'});
     } else {
         showToast('لسه مفيش ملخصات مرفوعة');
     }
