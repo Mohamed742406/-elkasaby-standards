@@ -1902,11 +1902,15 @@ var SUMMARY_IDS = {
   "astm-d6927": 1,
   "astm-d6926": 1,
   "astm-d2172": 1,
-  "astm-d2726": 1
+  "astm-d2726": 1,
+  "astm-c1064": 1,
+  "astm-c117": 1,
+  "astm-c29": 1
 };
+var VERIFIED_IDS = { "astm-c1064": 1, "astm-c117": 1, "astm-c29": 1 };
 function summaryAnchor(id) {
   return '<a class="sum-btn" href="summaries/' + id + '.pdf" target="_blank" rel="noopener" '
-    + 'onclick="event.stopPropagation()">📄 الملخص العربي (PDF)</a>';
+    + 'onclick="event.stopPropagation()">' + (VERIFIED_IDS[id] ? '✅ ' : '📄 ') + 'الملخص العربي (PDF)</a>';
 }
 function summariesList() {
     return files.filter(function(f){ return SUMMARY_IDS[stableId(f.code)]; });
@@ -2057,6 +2061,7 @@ function displayFiles(list, q) {
         card.innerHTML = badge
             + '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.75rem;">'
             + '<span class="code-chip" dir="ltr" style="background:#eff6ff;color:#1E3A8A;padding:.2rem .6rem;border-radius:.5rem;font-weight:700;font-family:monospace;font-size:.78rem;border:1px solid #bfdbfe;">' + chipText(file.code) + '</span>'
+            + (VERIFIED_IDS[stableId(file.code)] ? '<span title="الملخص العربي مرفوع ومتأكد" style="background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;padding:.15rem .5rem;border-radius:9999px;font-size:.7rem;font-weight:800;white-space:nowrap;">✅ ملخص مرفوع</span>' : '')
             + '<div class="tags-row" style="display:flex;gap:.35rem;align-items:center;">'
             + '<span class="topic-' + file.topic + '" style="padding:.15rem .5rem;border-radius:9999px;font-size:.7rem;font-weight:700;">' + icon + ' ' + file.topic + '</span>'
             + '<span style="background:#f3f4f6;color:#6b7280;padding:.15rem .5rem;border-radius:9999px;font-size:.7rem;font-weight:700;">' + file.group + '</span>'
