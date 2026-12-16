@@ -1914,11 +1914,20 @@ var SUMMARY_IDS = {
   "astm-d1556": 1,
   "astm-c127": 1,
   "astm-c128": 1,
-  "astm-d2419": 1
+  "astm-d2419": 1,
+  "astm-c109": 1,
+  "astm-d4541": 1
 };
-var VERIFIED_IDS = { "astm-c1064": 1, "astm-c117": 1, "astm-c29": 1, "astm-d2216": 1, "astm-c143": 1, "astm-d1883": 1, "astm-d2488": 1, "astm-c138": 1, "astm-d1556": 1, "astm-c127": 1, "astm-c128": 1, "astm-d2419": 1 };
+var VERIFIED_IDS = { "astm-c1064": 1, "astm-c117": 1, "astm-c29": 1, "astm-d2216": 1, "astm-c143": 1, "astm-d1883": 1, "astm-d2488": 1, "astm-c138": 1, "astm-d1556": 1, "astm-c127": 1, "astm-c128": 1, "astm-d2419": 1, "astm-c109": 1, "astm-d4541": 1 };
+var SUMMARY_FILE = {
+  "astm-c109": "ملخص-ASTM-C109",
+  "astm-d4541": "ملخص-ASTM-D4541"
+};
+function summaryHref(id) {
+  return 'summaries/' + (SUMMARY_FILE[id] || id) + '.pdf';
+}
 function summaryAnchor(id) {
-  return '<a class="sum-btn" href="summaries/' + id + '.pdf" target="_blank" rel="noopener" '
+  return '<a class="sum-btn" href="' + summaryHref(id) + '" target="_blank" rel="noopener" '
     + 'onclick="event.stopPropagation()">' + (VERIFIED_IDS[id] ? '✅ ' : '📄 ') + 'الملخص العربي (PDF)</a>';
 }
 function summariesList() {
@@ -1940,7 +1949,7 @@ function renderSummariesSection() {
             + '<div class="sum-row-main"><span class="code-chip" dir="ltr" style="background:#eff6ff;color:#1E3A8A;padding:.2rem .6rem;border-radius:.5rem;font-weight:700;font-family:monospace;font-size:.78rem;border:1px solid #bfdbfe;">' + chipText(f.code) + '</span>'
             + '<span class="sum-row-title">' + iso(f.title) + '</span></div>'
             + '<div class="sum-row-side">'
-            + '<a class="sum-row-btn" href="summaries/' + id + '.pdf" target="_blank" rel="noopener">📄 الملخص العربي (PDF)</a>'
+            + '<a class="sum-row-btn" href="' + summaryHref(id) + '" target="_blank" rel="noopener">📄 الملخص العربي (PDF)</a>'
             + '<a class="sum-row-link" href="#" onclick="openDetailByCode(\'' + safeCode + '\');return false;">المواصفة</a>'
             + '</div></div>';
     }).join('');
