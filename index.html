@@ -307,6 +307,7 @@ body.dark .sum-band { background:linear-gradient(to right,#1f2937,#030712); bord
 body.dark .pages-chip { background:rgba(34,197,94,.12); color:#86efac; border-color:rgba(134,239,172,.25); }
 .has-ribbon .tags-row { margin-left:2.6rem; }
 .new-badge, .soon-badge, .hot-badge { top:10px; left:-38px; padding:3px 38px; font-size:.66rem; }
+.new-badge.nb-new { left:-48px; top:18px; width:170px; padding:4px 0; text-align:center; line-height:1.35; }
 .db-charts-row > *, .db-bottom-row > *, .db-grid > * { min-width:0; }
 .db-bottom-row > * { overflow-x:auto; }
 @media (max-width: 760px) {
@@ -1332,7 +1333,7 @@ body.dark .pages-chip { background:rgba(34,197,94,.12); color:#86efac; border-co
 <!-- ══ JS ══ -->
 <script>
 var files = [
-    {code:"BS 7263-1",title:"البلاطات والبردورات والقنوات والحواف والأرباع الخرسانية سابقة الصب (Precast Concrete Flags, Kerbs, Channels, Edgings and Quadrants - Part 1: Specification)",desc:"مواصفة BS 7263-1:1990 هي مرجع البلاطات والبردورات والقنوات والحواف والأرباع الخرسانية سابقة الصب: المقاسات والتفاوتات المسموحة، ومواد الخلطة ونسبة الهواء المحبوس، ومقاومة الانحناء والامتصاص، وإزاي تستلم الشحنة في المصنع أو الموقع وترفض اللي مش مطابق.",group:"BS",topic:"خرسانة",fileName:"BS 7263-1-1990.Mo.elkasaby.pdf",isNew:true,badgeText:"جديد 🆕",pages:67,dateAdded:"2026-12"},
+    {code:"BS 7263-1",title:"البلاطات والبردورات والقنوات والحواف والأرباع الخرسانية سابقة الصب (Precast Concrete Flags, Kerbs, Channels, Edgings and Quadrants - Part 1: Specification)",desc:"مواصفة BS 7263-1:1990 هي مرجع البلاطات والبردورات والقنوات والحواف والأرباع الخرسانية سابقة الصب: المقاسات والتفاوتات المسموحة، ومواد الخلطة ونسبة الهواء المحبوس، ومقاومة الانحناء والامتصاص، وإزاي تستلم الشحنة في المصنع أو الموقع وترفض اللي مش مطابق.",group:"BS",topic:"خرسانة",fileName:"BS 7263-1-1990.Mo.elkasaby.pdf",isNew:true,pages:67,dateAdded:"2026-12"},
     {code:"ASTM C109/C109M-23",title:"اختبار مقاومة الضغط لمونة الأسمنت الهيدروليكي باستخدام مكعبات 50 مم (Compressive Strength of Hydraulic Cement Mortars - 2-in. or 50-mm Cube Specimens)",desc:"دليل ASTM C109/C109M-23 بيشرح إزاي تختبر مقاومة الضغط لمونة الأسمنت الهيدروليكي على مكعبات 50 مم، من تحضير العينات لحد الكسر وحساب النتيجة، بشرح خطوة خطوة تمشي عليه في المعمل.",group:"ASTM",topic:"أسمنت",fileName:"ASTM_C109-Mo.elkasaby.pdf",pages:80,dateAdded:"2026-12",strip:"🤝 أُضيفت بناءً على طلب الزملاء — 80 صفحة"},
     {code:"ASTM D4541-22",title:"اختبار قوة الاقتلاع لالتصاق الطلاءات باستخدام أجهزة الالتصاق المحمولة (Pull-Off Strength of Coatings Using Portable Adhesion Testers)",desc:"دليل ASTM D4541-22 (يوليو 2022) بيشرح إزاي تقيس قوة التصاق نظام الطلاء بالأسطح المعدنية بطريقة الاقتلاع بجهاز محمول، خطوة بخطوة من تجهيز السطح لحد قراءة النتيجة.",group:"ASTM",topic:"طلاءات",fileName:"ASTM_D4541-Mo.elkasaby.pdf",pages:76,dateAdded:"2026-12",strip:"🤝 أُضيفت بناءً على طلب الزملاء — 76 صفحة"},
     {code:"ASTM D2488-17ε1",title:"وصف التربة والتعرف عليها بالعين والإيد في الموقع (Description and Identification of Soils - Visual-Manual)",desc:"دليل ASTM D2488-17ε1 بيشرح إزاي توصف التربة في الموقع بالعين والإيد من غير معمل: تقدير نسب الحبيبات، وصف الحجم والشكل والزوايا، اللون والرائحة والرطوبة، واختبارات اللدونة وقوة الجفاف والتتميع. الوصف الميداني لا يغني عن التصنيف المعملي وفق D2487، والدليل يشرح إصدار 17ε1 مع تنبيه بوجود إصدار أحدث D2488-26.",group:"ASTM",topic:"تربة",fileName:"ASTM D2488- Mo.elkasaby.pdf",pages:74,dateAdded:"2026-11",strip:"🆕 وصف التربة الميداني بالعين والإيد — 74 صفحة شرح كامل"},
@@ -2072,7 +2073,7 @@ function displayFiles(list, q) {
         if (isSoon)               badge = '<div class="soon-badge">قريباً ⏳</div>';
         else if (file.badgeText) badge = '<div class="new-badge">' + file.badgeText + '</div>';
         else if (editionOf(file.code).status === 'withdrawn') badge = '';
-        else if (file.isNew)     badge = '<div class="new-badge">جديد 🔥</div>';
+        else if (file.isNew)     badge = '<div class="new-badge nb-new">جديد 🆕</div>';
         else if (file.isHot)     badge = '<div class="hot-badge">الأكثر طلباً ⭐</div>';
         badge += pagesBadge;
  
