@@ -2072,8 +2072,8 @@ function displayFiles(list, q) {
         var pagesBadge = '';
         if (isSoon)               badge = '<div class="soon-badge">قريباً ⏳</div>';
         else if (file.badgeText) badge = '<div class="new-badge">' + file.badgeText + '</div>';
-        else if (editionOf(file.code).status === 'withdrawn') badge = '';
         else if (file.isNew)     badge = '<div class="new-badge nb-new">جديد 🆕</div>';
+        else if (editionOf(file.code).status === 'withdrawn') badge = '';
         else if (file.isHot)     badge = '<div class="hot-badge">الأكثر طلباً ⭐</div>';
         badge += pagesBadge;
  
