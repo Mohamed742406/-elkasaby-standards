@@ -1150,15 +1150,7 @@ body.dark .pages-chip { background:rgba(34,197,94,.12); color:#86efac; border-co
                     <button onclick="toggleSummaries(true);document.getElementById('summariesSection').scrollIntoView({behavior:'smooth',block:'center'});" style="background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);padding:.35rem 1rem;border-radius:.5rem;font-size:.82rem;font-weight:800;cursor:pointer;transition:.2s;" onmouseover="this.style.transform='translateY(-1px)'" onmouseout="this.style.transform='none'">الملخص العربي ←</button>
                 </span>
             </div>
-            <div id="airBatchInfographics" style="margin-top:.8rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.7rem;">
-                <a href="images/ASTM C173_infographic.webp" target="_blank" rel="noopener" title="إنفوجرافيك ASTM C173/C173M-16 — الطريقة الحجمية" style="display:block;border-radius:.6rem;overflow:hidden;border:1px solid rgba(255,255,255,.28);background:#0b1220;">
-                    <img src="images/ASTM C173_infographic.webp" alt="إنفوجرافيك ASTM C173/C173M-16 — الطريقة الحجمية" loading="lazy" style="width:100%;height:auto;display:block;">
-                </a>
-                <a href="images/ASTM C231_infographic.webp" target="_blank" rel="noopener" title="إنفوجرافيك ASTM C231/C231M-17a — الطريقة الضغطية" style="display:block;border-radius:.6rem;overflow:hidden;border:1px solid rgba(255,255,255,.28);background:#0b1220;">
-                    <img src="images/ASTM C231_infographic.webp" alt="إنفوجرافيك ASTM C231/C231M-17a — الطريقة الضغطية" loading="lazy" style="width:100%;height:auto;display:block;">
-                </a>
-            </div>
-        </div>
+
     </div>
     <!-- ══ END NEW ARRIVAL BANNER: ASTM C173/C173M-16 + ASTM C231/C231M-17a ══ -->
     <!-- ══ SUMMARIES SECTION ══ -->
@@ -2151,7 +2143,7 @@ function displayFiles(list, q) {
         var card = document.createElement('div');
         card.className = 'file-card d-card fade-in' + (badge ? ' has-ribbon' : '');
         card.style.animationDelay = (i * 0.035) + 's';
-        card.innerHTML = badge
+        card.innerHTML = badge + (CARD_THUMBS[file.code] ? '<a href="'+CARD_THUMBS[file.code]+'" target="_blank" rel="noopener" title="إنفوجرافيك '+file.code+'" style="display:block;margin:0 0 .8rem;border-radius:.75rem;overflow:hidden;border:1px solid #e5e7eb;background:#f8fafc;"><img src="'+CARD_THUMBS[file.code]+'" alt="إنفوجرافيك '+file.code+'" loading="lazy" style="width:100%;height:190px;object-fit:cover;object-position:top center;display:block;"></a>' : '')
             + '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.75rem;">'
             + '<span class="code-chip" dir="ltr" style="background:#eff6ff;color:#1E3A8A;padding:.2rem .6rem;border-radius:.5rem;font-weight:700;font-family:monospace;font-size:.78rem;border:1px solid #bfdbfe;">' + chipText(file.code) + '</span>'
             + ''
@@ -2236,6 +2228,10 @@ function resetFilters() {
 }
  
 // ── Detail Modal ───────────────────────
+var CARD_THUMBS = {
+    'ASTM C173/C173M-16': 'images/ASTM C173_infographic.webp',
+    'ASTM C231/C231M-17a': 'images/ASTM C231_infographic.webp'
+};
 var INFOGRAPHICS = {
     'ASTM C173/C173M-16': 'images/ASTM C173_infographic.webp',
     'ASTM C231/C231M-17a': 'images/ASTM C231_infographic.webp',
