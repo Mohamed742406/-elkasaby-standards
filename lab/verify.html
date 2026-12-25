@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>التحقق من تقرير — منصة اختبارات التربة السريعة</title>
+<style>
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#e9edf2}
+.bar{padding:14px 18px;color:#fff;font-size:17px;line-height:1.6;overflow-wrap:anywhere;font-weight:700}
+.ok{background:#1f8f4a}.bad{background:#c0392b}.warn{background:#b07d00}.wait{background:#1e3a8a}
+.box{padding:10px 18px;font-size:13px;color:#333;background:#fff;border-bottom:1px solid #ddd;overflow-wrap:anywhere}
+.cmp{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.cmp input{padding:6px;flex:1 1 9rem;min-width:0;max-width:100%;box-sizing:border-box;border:1px solid #bbb;border-radius:6px}
+.cmp button{padding:6px 12px;border:0;border-radius:6px;background:#1e3a8a;color:#fff;font-family:inherit;cursor:pointer}
+iframe{display:block;width:100%;height:calc(100vh - 150px);border:0;background:#fff}
+</style></head><body>
+<div id="bar" class="bar wait">جارٍ التحقق...</div>
+<div class="box" id="info"></div>
+<div class="box cmp">قارنها بنسختك: اكتب البصمة المطبوعة على الورقة <input id="fp" dir="ltr" placeholder="FBA8F5C0"> <button onclick="cmp()">تحقق</button> <span id="cres"></span></div>
+<iframe id="rep" dir="ltr" sandbox="allow-same-origin allow-scripts"></iframe>
+<script src="fbconfig.js"></script>
+<script>
+var CFG=window.QL_FB||{};try{var _s=JSON.parse(localStorage.getItem('qlp_fb_cfg')||'null');if(_s&&_s.apiKey&&_s.projectId)CFG=_s}catch(e){}
+var FSB=CFG.fsBase||'https://firestore.googleapis.com';
+function sha256(str){var enc=unescape(encodeURIComponent(str)),l=enc.length,i,j,w=[],hh=[],k=[];var rr=function(v,a){return(v>>>a)|(v<<(32-a))};var p=0,isP={},c=2;for(;p<64;c++){if(!isP[c]){for(i=0;i<313;i+=c)isP[i]=c;hh[p]=(Math.pow(c,.5)*4294967296)|0;k[p++]=(Math.pow(c,1/3)*4294967296)|0}}hh=hh.slice(0,8);enc+='\x80';while(enc.length%64-56)enc+='\x00';for(i=0;i<enc.length;i++){j=enc.charCodeAt(i);w[i>>2]|=j<<((3-i)%4)*8}w[w.length]=((l*8)/4294967296)|0;w[w.length]=(l*8)|0;for(j=0;j<w.length;){var ww=w.slice(j,j+=16),old=hh.slice(0);for(i=0;i<64;i++){var w15=ww[i-15],w2=ww[i-2],a=hh[0],e=hh[4];var t1=hh[7]+(rr(e,6)^rr(e,11)^rr(e,25))+((e&hh[5])^(~e&hh[6]))+k[i]+(ww[i]=(i<16)?ww[i]:(ww[i-16]+(rr(w15,7)^rr(w15,18)^(w15>>>3))+ww[i-7]+(rr(w2,17)^rr(w2,19)^(w2>>>10)))|0);var t2=(rr(a,2)^rr(a,13)^rr(a,22))+((a&hh[1])^(a&hh[2])^(hh[1]&hh[2]));hh=[(t1+t2)|0].concat(hh);hh[4]=(hh[4]+t1)|0;hh.length=8}for(i=0;i<8;i++)hh[i]=(hh[i]+old[i])|0}var out='';for(i=0;i<8;i++)for(j=3;j+1;j--){var b=(hh[i]>>(j*8))&255;out+=(b<16?'0':'')+b.toString(16)}return out}
+var tok=new URLSearchParams(location.search).get('t'),FP='';
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function p2(n){return('0'+n).slice(-2)}
+function fmtDate(s){var d=new Date(s);if(isNaN(d.getTime()))return s;return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())+' '+p2(d.getHours())+':'+p2(d.getMinutes())}
+function bdi(s){return'<bdi>'+esc(s)+'</bdi>'}
+function stAr(s){return s==='superseded'?'مُستبدَل':(s==='revoked'?'ملغي':s)}
+function set(c,t,i){var b=document.getElementById('bar');b.className='bar '+c;b.textContent=t;document.getElementById('info').innerHTML=i||''}
+function cmp(){var v=document.getElementById('fp').value.replace(/[^0-9a-f]/gi,'').toLowerCase();document.getElementById('cres').textContent=!v?'':((FP.indexOf(v)===0&&v.length>=8)?'مطابقة للسجل المختبري':'غير مطابقة للسجل المختبري')}
+var rep=document.getElementById('rep'),rzT=null;
+function fit(){var d;try{d=rep.contentDocument}catch(e){return}if(!d||!d.body)return;var db=d.body;db.style.transform='none';db.style.width='';var w=Math.max(d.documentElement.scrollWidth,db.scrollWidth,1),h=Math.max(d.documentElement.scrollHeight,db.scrollHeight,1);var cw=rep.clientWidth||window.innerWidth;if(w>cw+2&&cw>0){var s=cw/w;db.style.width=w+'px';db.style.transform='scale('+s+')';db.style.transformOrigin='0 0';rep.style.height=Math.ceil(h*s)+'px'}else{rep.style.height='calc(100vh - 150px)'}}
+rep.addEventListener('load',function(){fit();setTimeout(fit,700)});
+window.addEventListener('resize',function(){if(rzT)clearTimeout(rzT);rzT=setTimeout(fit,200)});
+if(!tok){set('bad','لا يوجد رابط تقرير')}else{
+fetch(FSB+'/v1/projects/'+CFG.projectId+'/databases/(default)/documents/quick_reports/'+tok+'?key='+CFG.apiKey).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+ var f=d.fields,html=f.html.stringValue;FP=f.fp.stringValue;var same=sha256(html)===f.hfp.stringValue;
+ var st=f.status?f.status.stringValue:'active';
+ var meta=[];
+ if(f.id)meta.push('رقم التقرير '+bdi(f.id.stringValue));
+ if(f.at)meta.push('تاريخ الإصدار '+bdi(fmtDate(f.at.stringValue)));
+ if(f.code&&f.code.stringValue)meta.push('كود العينة '+bdi(f.code.stringValue));
+ if(f.client&&f.client.stringValue)meta.push('العميل '+bdi(f.client.stringValue));
+ if(f.project&&f.project.stringValue)meta.push('المشروع '+bdi(f.project.stringValue));
+ if(same&&f.fp)meta.push('البصمة '+bdi(FP.slice(0,8).toUpperCase()));
+ var line=meta.join(' | ');
+ if(st!=='active')set('warn','هذا التقرير '+stAr(st)+(f.supersededBy?(' — النسخة الأحدث: '+f.supersededBy.stringValue):' — الورقة اللي في إيدك مش النسخة المعتمدة'),line);
+ else if(same)set('ok','✔ التقرير أصلي ومطابق للسجل المختبري',line+'<br>تم فحص النسخة المخزنة الآن: لم يطرأ عليها أي تغيير');
+ else set('bad','النسخة المخزنة لا تطابق بصمتها — التقرير اتعدّل بعد النشر',line);
+ rep.srcdoc=html;
+}).catch(function(){set('bad','التقرير غير موجود أو الرابط غير صحيح')})}
+</script></body></html>
