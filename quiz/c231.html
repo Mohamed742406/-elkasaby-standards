@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>اختبر نفسك — ASTM C231/C231M-17a | منصة القصبي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#f8fafc;color:#1f2937;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+.wrap{max-width:32rem;margin:0 auto;padding:1rem}
+.top{display:flex;align-items:center;gap:.6rem;padding:.9rem 0 .6rem}
+.top a{color:#1E3A8A;text-decoration:none;font-weight:800;font-size:.82rem}
+.badge{background:#eff6ff;color:#1E3A8A;font-size:.68rem;font-weight:800;padding:.2rem .55rem;border-radius:.5rem;margin-right:auto;font-family:monospace;direction:ltr}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:1rem;padding:1.1rem;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:1rem}
+h1{font-size:1.15rem;font-weight:900;color:#111827;line-height:1.5;margin-bottom:.35rem}
+.sub{font-size:.8rem;color:#6b7280;line-height:1.7}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:1rem 0}
+.stat{background:#f9fafb;border:1px solid #eef2f7;border-radius:.75rem;padding:.6rem .4rem;text-align:center}
+.stat b{display:block;font-size:1.1rem;color:#1E3A8A;font-weight:900}
+.stat span{font-size:.66rem;color:#6b7280}
+.btn{display:block;width:100%;background:#1E3A8A;color:#fff;border:0;border-radius:.8rem;padding:.9rem;font-family:inherit;font-weight:800;font-size:.95rem;cursor:pointer}
+.btn.ghost{background:transparent;color:#1E3A8A;border:2px solid #1E3A8A;margin-top:.6rem}
+.btn.small{padding:.6rem;font-size:.85rem}
+.sec-list{display:flex;flex-direction:column;gap:.4rem;margin-top:.9rem}
+.sec-row{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;padding:.45rem .6rem;background:#f9fafb;border-radius:.6rem}
+.sec-row b{color:#1E3A8A}
+/* question screen */
+.prog{height:.45rem;background:#e5e7eb;border-radius:9999px;overflow:hidden;margin:.2rem 0 .9rem}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#1E3A8A,#3b82f6);border-radius:9999px;transition:width .25s}
+.qmeta{display:flex;justify-content:space-between;font-size:.7rem;color:#6b7280;margin-bottom:.7rem}
+.qmeta .chip{background:#eff6ff;color:#1E3A8A;font-weight:800;padding:.15rem .55rem;border-radius:.45rem}
+.qtext{font-size:1rem;font-weight:800;line-height:1.8;color:#111827;margin-bottom:1rem}
+.opt{display:flex;align-items:flex-start;gap:.6rem;width:100%;text-align:right;background:#fff;border:2px solid #e5e7eb;border-radius:.8rem;padding:.8rem .9rem;margin-bottom:.6rem;font-family:inherit;font-size:.88rem;font-weight:600;color:#374151;cursor:pointer;line-height:1.7;transition:.15s}
+.opt .k{flex-shrink:0;width:1.5rem;height:1.5rem;border-radius:50%;background:#f3f4f6;color:#6b7280;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800}
+.opt.sel{border-color:#1E3A8A;background:#eff6ff}
+.opt.sel .k{background:#1E3A8A;color:#fff}
+.opt.ok{border-color:#16a34a;background:#f0fdf4}
+.opt.ok .k{background:#16a34a;color:#fff}
+.opt.bad{border-color:#dc2626;background:#fef2f2}
+.opt.bad .k{background:#dc2626;color:#fff}
+.num-in{width:100%;border:2px solid #e5e7eb;border-radius:.8rem;padding:.85rem;font-family:inherit;font-size:1rem;font-weight:800;text-align:center;outline:none;margin-bottom:.6rem}
+.num-in:focus{border-color:#1E3A8A}
+.feedback{margin-top:.4rem;border-radius:.8rem;padding:.8rem .9rem;font-size:.8rem;line-height:1.8;display:none}
+.feedback.show{display:block}
+.feedback.good{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534}
+.feedback.bad{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
+.feedback .src,.rev .meta a{display:inline-flex;align-items:center;gap:.25rem;margin-top:.4rem;font-size:.72rem;font-weight:800;color:#1E3A8A;text-decoration:none;background:#eff6ff;border:1px solid #bfdbfe;border-radius:.45rem;padding:.2rem .55rem}
+.feedback .src:active,.rev .meta a:active{background:#dbeafe}
+/* result */
+.score{text-align:center;padding:.6rem 0 .4rem}
+.score b{display:block;font-size:2.6rem;font-weight:900;color:#1E3A8A;line-height:1.2}
+.score span{font-size:.8rem;color:#6b7280}
+.bar{height:.6rem;background:#e5e7eb;border-radius:9999px;overflow:hidden;margin:.8rem 0}
+.bar i{display:block;height:100%;background:#16a34a}
+.rev{border-top:1px solid #f3f4f6;padding:.8rem 0;font-size:.82rem;line-height:1.8}
+.rev .qn{font-weight:900;color:#dc2626;font-size:.72rem}
+.rev .qt{font-weight:700;margin:.2rem 0 .35rem}
+.rev .ya{color:#dc2626}
+.rev .ca{color:#16a34a;font-weight:800}
+.rev .meta{font-size:.7rem;color:#6b7280;margin-top:.25rem}
+.rev .ex{font-size:.74rem;color:#4b5563;margin-top:.2rem}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="../index.html">← المنصة</a>
+    <span class="badge">ASTM C231/C231M-17a</span>
+  </div>
+
+  <!-- START -->
+  <div id="startView">
+    <div class="card">
+      <h1>اختبر نفسك — نسبة الهواء بطريقة الضغط</h1>
+      <p class="sub">٣٩ سؤال على كل بنود دليل C231/C231M-17a (٤٢ صفحة). كل سؤال مربوط ببنده ورقم صفحته، وكل إجابة معاها شرح سطر واحد من النص.</p>
+      <div class="stats">
+        <div class="stat"><b id="stTotal">39</b><span>سؤال</span></div>
+        <div class="stat"><b id="stClauses">0</b><span>بند</span></div>
+        <div class="stat"><b>٤٢</b><span>صفحة</span></div>
+      </div>
+      <button class="btn" onclick="startQuiz()">ابدأ الأسئلة</button>
+      <div class="sec-list" id="secList"></div>
+    </div>
+  </div>
+
+  <!-- QUESTION -->
+  <div id="quizView" class="hide">
+    <div class="prog"><i id="progBar" style="width:0%"></i></div>
+    <div class="qmeta"><span id="qCounter">سؤال 1 من 39</span><span class="chip" id="qType">اختيار</span></div>
+    <div class="card">
+      <div class="qtext" id="qText"></div>
+      <div id="qBody"></div>
+      <div class="feedback" id="fb"></div>
+      <button class="btn small" id="nextBtn" style="margin-top:.8rem;display:none" onclick="nextQ()">السؤال اللي بعده</button>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="resultView" class="hide">
+    <div class="card">
+      <div class="score"><b id="scorePct">0%</b><span id="scoreLine"></span></div>
+      <div class="bar"><i id="scoreBar" style="width:0%"></i></div>
+      <div class="sec-list" id="secScore"></div>
+      <button class="btn" style="margin-top:1rem" onclick="reviewWrong()" id="revBtn">راجع أخطاءك</button>
+      <button class="btn ghost" onclick="retryWrong()" id="retryBtn">أعد الأسئلة الغلط بس</button>
+      <button class="btn ghost" onclick="restartAll()">من الأول</button>
+    </div>
+    <div id="reviewBox" class="card hide"></div>
+  </div>
+</div>
+
+<script>
+var DATA = [{"n": 1, "sec": "النطاق والمراجع", "type": "اختيار", "q": "طريقة C231 بتعيّن نسبة الهواء في الخرسانة الطازجة إزاي؟", "opts": ["بملاحظة تغيّر حجم الخرسانة لما الضغط عليها يتغيّر", "بملاحظة كمية الماء اللي بتطلع من الوعاء", "بالفرق بين الوزن الفعلي والوزن النظري", "بفحص العينة المتصلدة تحت الميكروسكوب"], "ans": 0, "clause": "1.1", "page": 3, "ex": "بند 1.1: التعيين من ملاحظة تغيّر حجم الخرسانة مع تغيّر الضغط."}, {"n": 2, "sec": "النطاق والمراجع", "type": "صح/خطأ", "q": "طريقة الضغط دي تنفع مع الخرسانة المصنوعة من ركام خفيف الوزن أو خبث أفران مبرَّد بالهوا.", "opts": ["صح", "خطأ"], "ans": 1, "clause": "1.2", "page": 3, "ex": "بند 1.2: مش بتنطبق على الركام الخفيف ولا خبث الأفران ولا الركام عالي المسامية."}, {"n": 3, "sec": "النطاق والمراجع", "type": "اختيار", "q": "الخرسانة اللي ركامها خفيف أو مسامي بيتعمل لها اختبار نسبة الهواء بأي طريقة؟", "opts": ["C173/C173M — الطريقة الحجمية", "C138/C138M — الوزنية", "C143/C143M — الهبوط", "C31/C31M — صنع العينات"], "ans": 0, "clause": "1.2", "page": 3, "ex": "بند 1.2: في الحالات دي تروح على C173/C173M الحجمية."}, {"n": 4, "sec": "النطاق والمراجع", "type": "اختيار", "q": "الملاحظات والحواشي المكتوبة في نص المواصفة حكمها إيه؟", "opts": ["كلام توضيحي مش شرط، ما عدا الحواشي اللي جوه الجداول والأشكال فبتتحسب مع الجدول", "إلزامية كلها زي البنود المرقّمة", "ممنوعة ومش بتتقرا", "بتتحسب على أجهزة النوع B بس"], "ans": 0, "clause": "1.3", "page": 4, "ex": "بند 1.3: NOTE والحواشي توضيحية، ما عدا الموجودة داخل الجداول والأشكال."}, {"n": 5, "sec": "النطاق والمراجع", "type": "اختيار", "q": "C172/C172M في قايمة الوثائق المشار إليها بتغطي إيه؟", "opts": ["أخذ عينات الخرسانة الطازجة", "الكثافة والإنتاجية", "الهبوط", "نسبة الهواء بالطريقة الحجمية"], "ans": 0, "clause": "2.1", "page": 5, "ex": "بند 2.1: C172/C172M هي ممارسة أخذ عينات الخرسانة الطازجة."}, {"n": 6, "sec": "الأجهزة", "type": "اختيار", "q": "جهازا النوع A والنوع B بيعتمدان على أي مبدأ؟", "opts": ["قانون بويل — الضغط × الحجم ثابت عند نفس درجة الحرارة", "قانون أرخميدس", "قانون هنري", "قانون شارل"], "ans": 0, "clause": "4.1", "page": 7, "ex": "بند 4.1: التصميمان التشغيليان بيعتمدا على مبدأ قانون بويل."}, {"n": 7, "sec": "الأجهزة", "type": "اختيار", "q": "في جهاز النوع A القراية بتتاخد من فين؟", "opts": ["من نزول مستوى الماء في العنق المدرج", "من وش عداد الضغط مباشرة", "من ميزان الوزن", "من مسطرة على الغطاء"], "ans": 0, "clause": "4.1.1", "page": 7, "ex": "بند 4.1.1: ماء لارتفاع معلوم فوق عينة معلومة، والقراية هي نزول مستوى الماء في العنق."}, {"n": 8, "sec": "الأجهزة", "type": "اختيار", "q": "وفي جهاز النوع B القراية إزاي؟", "opts": ["من عداد ضغط مدرَّج بنسبة الهواء عند ضغط التساوي", "من نزول الماء في العنق المدرج", "من حجم الماء اللي بيطلع من الصمام", "من الفرق في وزن الجهاز"], "ans": 0, "clause": "4.1.2", "page": 9, "ex": "بند 4.1.2: غرفة هوا معلومة الحجم بتتساوى مع هوا العينة، والعداد مدرَّج بنسبة الهواء."}, {"n": 9, "sec": "الأجهزة", "type": "إكمال رقم", "q": "ضغوط التشغيل المستخدمة في النوع B من كام كيلو باسكال لحد 205؟", "opts": [], "ans": "50", "clause": "4.1.2", "page": 9, "ex": "بند 4.1.2: ضغوط تشغيل من 50 إلى 205 كيلو باسكال [7.5 إلى 30 psi]."}, {"n": 10, "sec": "الأجهزة", "type": "صح/خطأ", "q": "وعاء القياس لازم يكون أسطواني، وقطره بين 0.75 و1.25 من ارتفاعه.", "opts": ["صح", "خطأ"], "ans": 0, "clause": "4.2", "page": 10, "ex": "بند 4.2: أسطواني معدن صلب، القطر بين 0.75 و1.25 من الارتفاع."}, {"n": 11, "sec": "الأجهزة", "type": "إكمال رقم", "q": "التمدد في الوعاء والغطاء تحت ضغط التشغيل ما يزيدش عن كام في المية على مقياس المؤشر؟", "opts": [], "ans": "0.1", "clause": "4.2", "page": 10, "ex": "بند 4.2: صلب بدرجة إن التمدد تحت ضغط التشغيل ما يزيدش عن 0.1%."}, {"n": 12, "sec": "الأجهزة", "type": "اختيار", "q": "غطاء جهاز النوع A بيتجهز بأنبوب قائم مصنوع من إيه؟", "opts": ["أنبوب شفاف مدرَّج أو أنبوب معدني بتجويف منتظم", "خرطوم مطاطي مرن", "ماسورة حديد ملحومة", "زجاجة بلاستيك"], "ans": 0, "clause": "4.3.2", "page": 11, "ex": "بند 4.3.2: أنبوب قائم شفاف مدرَّج أو معدني ذو تجويف منتظم."}, {"n": 13, "sec": "الأجهزة", "type": "إكمال رقم", "q": "وزن الشاكوش للمكاييل الأكبر من 14 لتر كام كيلوجرام تقريبًا؟", "opts": [], "ans": "1.0", "clause": "4.10", "page": 14, "ex": "بند 4.10: 0.60 ± 0.25 كجم للمكاييل 14 لتر أو أصغر، و1.0 ± 0.25 كجم للأكبر."}, {"n": 14, "sec": "المعايرة", "type": "صح/خطأ", "q": "تغيّرات الضغط الجوي بتأثر على معايرة جهاز النوع A ومش بتأثر على النوع B.", "opts": ["صح", "خطأ"], "ans": 0, "clause": "5.1", "page": 17, "ex": "بند 5.1: التعامل الخشن بيأثر على النوعين، والضغط الجوي بيأثر على النوع A بس."}, {"n": 15, "sec": "المعايرة", "type": "اختيار", "q": "اختبار المعايرة النهائي A1.7/A1.9 بيتعمل كل قد إيه على الأكثر؟", "opts": ["كل 3 شهور", "كل سنة", "كل أسبوع", "كل 5 سنين"], "ans": 0, "clause": "5.1", "page": 17, "ex": "بند 5.1: A1.7/A1.9 كل 3 شهور على الأكثر، وA1.2–A1.6 مرة واحدة أو عند الشك."}, {"n": 16, "sec": "المعايرة", "type": "إكمال رقم", "q": "بعد أي خبط أو تغيّر ارتفاع أكبر من كام متر لازم إعادة معايرة فورية للنوع A؟", "opts": [], "ans": "180", "clause": "5.1", "page": 17, "ex": "بند 5.1: إعادة معايرة فورية بعد الخبط أو تغيّر الارتفاع أكثر من 180 م."}, {"n": 17, "sec": "المعايرة", "type": "اختيار", "q": "سجل المعايرة لازم يتضمّن إيه؟", "opts": ["معامل التمدد وحجم وعاء المعايرة وقراءة الجهاز عند نقطة الاختبار", "اسم الفني وتوقيعه بس", "تاريخ شراء الجهاز", "رقم فاتورة الشراء"], "ans": 0, "clause": "5.2", "page": 17, "ex": "بند 5.2: السجل يحتفظ بمعامل التمدد وحجم وعاء المعايرة وقراءة الجهاز عند نقطة المعايرة."}, {"n": 18, "sec": "معامل تصحيح الركام", "type": "اختيار", "q": "معامل تصحيح الركام بيتعيَّن على عينة إيه؟", "opts": ["ركام ناعم وخشن مدمجين بنفس حالة الرطوبة والكمية والنسب اللي في الخرسانة", "ركام ناعم لوحده جاف", "عينة خرسانة كاملة بعد الدمك", "أسمنت وماء بس"], "ans": 0, "clause": "6.1", "page": 17, "ex": "بند 6.1: عينة مدمجة من الركام الناعم والخشن بنفس الرطوبة والكمية والنسب."}, {"n": 19, "sec": "معامل تصحيح الركام", "type": "اختيار", "q": "في بند 6.2 وزن الركام الناعم Fs والخشن Cs بيتحسبوا بأي معادلة؟", "opts": ["Fs = (S/B) × Fb و Cs = (S/B) × Cb", "Fs = Fb + S و Cs = Cb − S", "Fs = S × B و Cs = C × B", "Fs = Fb / S و Cs = Cb / S"], "ans": 0, "clause": "6.2", "page": 18, "ex": "بند 6.2: المعادلتين 1 و2 بنسبة S/B من أوزان الخلطة."}, {"n": 20, "sec": "معامل تصحيح الركام", "type": "إكمال رقم", "q": "في بند 6.3 الركام بيتدمك خفيف من 8 لـ كام مرة مع كل إضافة؟", "opts": [], "ans": "12", "clause": "6.3", "page": 19, "ex": "بند 6.3: كميات صغيرة في كل مرة، ودمك خفيف من 8 إلى 12 مرة، وتقليب بعد كل إضافة."}, {"n": 21, "sec": "معامل تصحيح الركام", "type": "اختيار", "q": "في جهاز النوع A معامل تصحيح الركام G بيساوي إيه؟", "opts": ["h1 − h2", "h2 − h1", "h1 + h2", "A1 + G"], "ans": 0, "clause": "6.4.2", "page": 20, "ex": "بند 6.4.2: G = h1 − h2 زي الشكل 1."}, {"n": 22, "sec": "معامل تصحيح الركام", "type": "اختيار", "q": "وفي جهاز النوع B قبل القراية بتعمل إيه؟", "opts": ["تشيل من الوعاء كمية ماء تعادل تقريبًا حجم الهوا المتوقع في العينة", "تضيف ماء لحد علامة الصفر", "تفتح الصمام الرئيسي على طول", "تسخّن الجهاز"], "ans": 0, "clause": "6.4.3", "page": 20, "ex": "بند 6.4.3: إزالة حجم ماء من الجهاز المملوء يعادل تقريبًا حجم الهوا المتوقع."}, {"n": 23, "sec": "أخذ العينة والدمك", "type": "اختيار", "q": "لو الخرسانة فيها ركام خشن محجوز على منخل 50 مم تعمل إيه؟", "opts": ["تغربل كمية كافية غربلة رطبة على منخل 37.5 مم بأقل اضطراب وتستخدم المادة المارّة", "ترمي العينة", "تكسر الحصى وتستخدمه كله", "تستخدم الطريقة الوزنية C138"], "ans": 0, "clause": "7.1", "page": 20, "ex": "بند 7.1: غربلة رطبة على 37.5 مم زي C172، والتصحيح بعدين بمعادلة التحويل."}, {"n": 24, "sec": "أخذ العينة والدمك", "type": "اختيار", "q": "الخرسانة اللي هبوطها أكبر من 75 مم بتتدمك إزاي؟", "opts": ["بالرج بالقضيب", "بالهزاز", "بالشاكوش بس", "من غير دمك"], "ans": 0, "clause": "8.1.1", "page": 21, "ex": "بند 8.1.1: هبوط أكبر من 75 مم = رج، أقل من 25 مم = هز، وبينهم الاتنين ينفعوا."}, {"n": 25, "sec": "أخذ العينة والدمك", "type": "اختيار", "q": "واللي هبوطها أقل من 25 مم؟", "opts": ["بالهزاز", "بالرج بالقضيب", "بالرج والهز مع بعض", "بالشاكوش"], "ans": 0, "clause": "8.1.1", "page": 21, "ex": "بند 8.1.1: أقل من 25 مم تترص أو تتدمك بالهز."}, {"n": 26, "sec": "أخذ العينة والدمك", "type": "إكمال رقم", "q": "في الرج: 3 طبقات متساوية، وكام ضربة في كل طبقة موزعة على المقطع؟", "opts": [], "ans": "25", "clause": "8.1.2", "page": 22, "ex": "بند 8.1.2: ثلاث طبقات متساوية و25 ضربة منتظمة في كل طبقة."}, {"n": 27, "sec": "أخذ العينة والدمك", "type": "إكمال رقم", "q": "بعد رج كل طبقة بيتعمل كام لـ 15 خبطة شاكوش على جوانب الوعاء؟", "opts": [], "ans": "10", "clause": "8.1.2", "page": 22, "ex": "بند 8.1.2: من 10 لـ 15 خبطة شاكوش على جوانب الوعاء بعد كل طبقة."}, {"n": 28, "sec": "أخذ العينة والدمك", "type": "اختيار", "q": "في طريقة الهز (8.1.3) الخرسانة بتتحط في كام طبقة وكام إدخال؟", "opts": ["طبقتين متساويتين، و3 إدخالات لكل طبقة", "3 طبقات، و25 ضربة لكل طبقة", "طبقة واحدة، و3 إدخالات", "4 طبقات، وإدخال واحد لكل طبقة"], "ans": 0, "clause": "8.1.3", "page": 22, "ex": "بند 8.1.3: طبقتين متساويتين، وكل طبقة بتتدمك بثلاث إدخالات، والهزاز ما يرتاحش على الوعاء."}, {"n": 29, "sec": "أخذ العينة والدمك", "type": "اختيار", "q": "في بند 8.2.1 الماء بيتضاف فوق الخرسانة لحد فين؟", "opts": ["لحد حوالي منتصف العنق المدرج", "لحد علامة الصفر بالظبط", "لحد فوق العنق", "مفيش ماء بيتضاف"], "ans": 0, "clause": "8.2.1", "page": 24, "ex": "بند 8.2.1: تنضيف الفلانشات، تجميع الجهاز، وماء لحد منتصف العنق تقريبًا."}, {"n": 30, "sec": "الحساب", "type": "اختيار", "q": "نسبة الهواء الظاهرة لجهاز النوع A بتتحسب بأي معادلة؟", "opts": ["A1 = h1 − h2", "A1 = h2 − h1", "A1 = h1 + h2", "A1 = G − h1"], "ans": 0, "clause": "8.2.3", "page": 25, "ex": "المعادلة 3 في بند 8.2.3: A1 = h1 − h2."}, {"n": 31, "sec": "الحساب", "type": "إكمال رقم", "q": "اختبار التأكيد 8.2.4: التعيينان المتتاليان لازم يتطابقوا في حدود كام % هوا؟", "opts": [], "ans": "0.2", "clause": "8.2.4", "page": 25, "ex": "بند 8.2.4: التكرار من غير إضافة ماء، والفرق في حدود 0.2% هوا."}, {"n": 32, "sec": "الحساب", "type": "اختيار", "q": "المعادلة 5 لنسبة الهواء في العينة المختبرة As = ؟", "opts": ["A1 − G", "A1 + G", "A1 × G", "G − A1"], "ans": 0, "clause": "9.1", "page": 28, "ex": "بند 9.1: As = A1 − G، و G هو معامل تصحيح الركام من القسم 6."}, {"n": 33, "sec": "الحساب", "type": "اختيار", "q": "نسبة الهواء في جزء المونة Am بتتحسب إزاي؟", "opts": ["Am = 100 As Vc / Vm", "Am = As + Vm", "Am = As × Vc", "Am = Vc / Vm"], "ans": 0, "clause": "9.3", "page": 29, "ex": "بند 9.3: Am = 100 As Vc / Vm، بتتطلب لما تبقى عايز هوا المونة لوحده."}, {"n": 34, "sec": "التقرير", "type": "اختيار", "q": "نسبة الهواء في التقرير بتتكتب لأقرب كام؟", "opts": ["لأقرب 0.1% بعد خصم معامل تصحيح الركام", "لأقرب 1%", "لأقرب 0.01%", "لأقرب رقم صحيح"], "ans": 0, "clause": "10.1.1", "page": 29, "ex": "بند 10.1.1: لأقرب 0.1% بعد خصم معامل التصحيح."}, {"n": 35, "sec": "التقرير", "type": "اختيار", "q": "ولو قراية العداد تعدّت 8% بتكتب إزاي؟", "opts": ["القراءة المصححة لأقرب نصف قسمة تدريج على العداد", "لأقرب 1% زي العادي", "من غير تصحيح خالص", "بتكتب 8% على طول"], "ans": 0, "clause": "10.1.1", "page": 29, "ex": "بند 10.1.1: فوق 8% تُبلَّغ القراءة المصححة لأقرب نصف قسمة على العداد."}, {"n": 36, "sec": "التقرير", "type": "اختيار", "q": "بند 10.1.2 بيطلب في التقرير إيه؟", "opts": ["تاريخ ووقت الاختبار", "اسم سائق العربية", "رقم عربية الخلط", "سعر الخلطة"], "ans": 0, "clause": "10.1.2", "page": 30, "ex": "بند 10.1.2: تاريخ ووقت الاختبار."}, {"n": 37, "sec": "الدقة والانحياز", "type": "اختيار", "q": "دقة الفني الواحد لجهاز النوع A في المواصفة اتحددت إزاي؟", "opts": ["ما حددتش انحراف معياري", "0.18%", "0.26%", "0.4%"], "ans": 0, "clause": "11.1.1", "page": 30, "ex": "بند 11.1.1: الانحراف المعياري للفني الواحد للنوع A ما حددش في المواصفة."}, {"n": 38, "sec": "الدقة والانحياز", "type": "إكمال رقم", "q": "النوع B و نسبة هوا أقل من 3%: أقصى انحراف معياري للفني الواحد كام %؟", "opts": [], "ans": "0.18", "clause": "11.2.1.1", "page": 32, "ex": "بند 11.2.1.1: أقصى انحراف معياري 0.18%، والفرق بين اختبارين ما يزيدش عن 0.5%."}, {"n": 39, "sec": "الدقة والانحياز", "type": "اختيار", "q": "الانحياز في طريقة الاختبار دي إيه؟", "opts": ["مفيش انحياز، لأن نسبة الهواء في الخرسانة الطازجة ما تتعرّفش إلا بطرق الاختبار نفسها", "انحياز موجب 0.5%", "انحياز سالب 0.3%", "المواصفة ما بتتكلمش عن الانحياز"], "ans": 0, "clause": "11.3", "page": 34, "ex": "بند 11.3: مفيش انحياز لأن نسبة الهواء ما تتعرّفش إلا بمصطلحات طرق الاختبار."}];
+var SECTIONS = ["النطاق والمراجع", "الأجهزة", "المعايرة", "معامل تصحيح الركام", "أخذ العينة والدمك", "الحساب", "التقرير", "الدقة والانحياز"];
+var CL = (function(){ var s={}; DATA.forEach(function(q){ s[q.clause]=1; }); return Object.keys(s).length; })();
+document.getElementById('stTotal').textContent = DATA.length;
+document.getElementById('stClauses').textContent = CL;
+document.getElementById('secList').innerHTML = SECTIONS.map(function(sec){
+  var n = DATA.filter(function(q){return q.sec===sec;}).length;
+  return '<div class="sec-row"><span>'+sec+'</span><b>'+n+' سؤال</b></div>';
+}).join('');
+
+var list = [], idx = 0, answers = [], order = [];
+
+function startQuiz(pool){
+  list = pool && pool.length ? pool.slice() : DATA.slice();
+  idx = 0; answers = list.map(function(){ return null; });
+  document.getElementById('startView').classList.add('hide');
+  document.getElementById('resultView').classList.add('hide');
+  document.getElementById('reviewBox').classList.add('hide');
+  document.getElementById('quizView').classList.remove('hide');
+  window.scrollTo(0,0);
+  renderQ();
+}
+
+function renderQ(){
+  var q = list[idx];
+  document.getElementById('progBar').style.width = Math.round((idx/list.length)*100) + '%';
+  document.getElementById('qCounter').textContent = 'سؤال ' + (idx+1) + ' من ' + list.length;
+  document.getElementById('qType').textContent = q.type;
+  document.getElementById('qText').textContent = q.q;
+  var body = document.getElementById('qBody');
+  var fb = document.getElementById('fb');
+  fb.className = 'feedback'; fb.innerHTML = '';
+  var nb = document.getElementById('nextBtn');
+  nb.style.display = 'none';
+  nb.textContent = (idx === list.length-1) ? 'اعرض النتيجة' : 'السؤال اللي بعده';
+  if (q.type === 'إكمال رقم') {
+    body.innerHTML = '<input class="num-in" id="numIn" type="text" inputmode="decimal" placeholder="اكتب الرقم" autocomplete="off">'
+      + '<button class="btn small" id="confBtn" onclick="submitNum()">تأكيد</button>';
+    var el = document.getElementById('numIn');
+    el.addEventListener('keydown', function(e){ if(e.key === 'Enter') submitNum(); });
+  } else {
+    body.innerHTML = q.opts.map(function(op, i){
+      return '<button class="opt" data-i="'+i+'" onclick="choose('+i+')"><span class="k">'+ (i+1) +'</span><span>'+op+'</span></button>';
+    }).join('');
+  }
+  window.scrollTo(0,0);
+}
+
+function numEq(a, b){
+  var x = parseFloat(String(a).replace(/[٠-٩]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).replace(/[^0-9.]/g,''));
+  var y = parseFloat(String(b).replace(/[^0-9.]/g,''));
+  if (isNaN(x) || isNaN(y)) return String(a).trim() === String(b).trim();
+  return Math.abs(x - y) < 0.0001;
+}
+
+function submitNum(){
+  var v = document.getElementById('numIn').value;
+  if (!v.trim()) return;
+  answers[idx] = {given: v, ok: numEq(v, list[idx].ans)};
+  reveal();
+}
+
+function choose(i){
+  if (answers[idx]) return;
+  answers[idx] = {given: i, ok: (i === list[idx].ans)};
+  document.querySelectorAll('.opt').forEach(function(b, k){
+    b.disabled = true;
+    if (k === list[idx].ans) b.classList.add('ok');
+    else if (k === i) b.classList.add('bad');
+  });
+  reveal();
+}
+
+var PDF='../ASTM%20C231-C231M-17a-Mo.elkasaby.pdf';
+function srcLink(q){
+  return '<a class="src" href="'+PDF+'#page='+q.page+'" target="_blank" rel="noopener" title="افتح المواصفة عند صفحة '+q.page+'">📄 البند '+q.clause+' · صفحة '+q.page+'</a>';
+}
+function reveal(){
+  var q = list[idx], a = answers[idx];
+  var fb = document.getElementById('fb');
+  var right = (q.type === 'إكمال رقم') ? q.ans : q.opts[q.ans];
+  fb.className = 'feedback show ' + (a.ok ? 'good' : 'bad');
+  fb.innerHTML = (a.ok ? '✅ صح. ' : '❌ الإجابة الصح: <b>' + right + '</b>. ')
+    + q.ex
+    + srcLink(q);
+  var nb = document.getElementById('nextBtn');
+  nb.style.display = 'block';
+}
+
+function nextQ(){
+  if (idx < list.length - 1) { idx++; renderQ(); }
+  else showResult();
+}
+
+function showResult(){
+  document.getElementById('quizView').classList.add('hide');
+  document.getElementById('resultView').classList.remove('hide');
+  var right = answers.filter(function(a){ return a && a.ok; }).length;
+  var pct = Math.round((right / list.length) * 100);
+  document.getElementById('scorePct').textContent = pct + '%';
+  document.getElementById('scoreLine').textContent = right + ' صح من ' + list.length + ' سؤال';
+  document.getElementById('scoreBar').style.width = pct + '%';
+  var wrong = answers.filter(function(a){ return a && !a.ok; }).length;
+  document.getElementById('revBtn').style.display = wrong ? 'block' : 'none';
+  document.getElementById('retryBtn').style.display = wrong ? 'block' : 'none';
+  document.getElementById('secScore').innerHTML = SECTIONS.map(function(sec){
+    var qs = list.map(function(q,i){ return {q:q, a:answers[i]}; }).filter(function(o){ return o.q.sec === sec; });
+    if (!qs.length) return '';
+    var ok = qs.filter(function(o){ return o.a && o.a.ok; }).length;
+    return '<div class="sec-row"><span>' + sec + '</span><b>' + ok + '/' + qs.length + '</b></div>';
+  }).join('');
+  window.scrollTo(0,0);
+}
+
+function reviewWrong(){
+  var box = document.getElementById('reviewBox');
+  var rows = list.map(function(q,i){ return {q:q, a:answers[i]}; }).filter(function(o){ return o.a && !o.a.ok; });
+  box.innerHTML = '<h3 style="font-size:.95rem;font-weight:900;margin-bottom:.5rem">مراجعة الأخطاء (' + rows.length + ')</h3>'
+    + rows.map(function(o){
+        var q = o.q;
+        var right = (q.type === 'إكمال رقم') ? q.ans : q.opts[q.ans];
+        var mine = (q.type === 'إكمال رقم') ? o.a.given : (q.opts[o.a.given] || '—');
+        return '<div class="rev"><div class="qn">سؤال ' + q.n + ' · ' + q.sec + '</div>'
+          + '<div class="qt">' + q.q + '</div>'
+          + '<div class="ya">إجابتك: ' + mine + '</div>'
+          + '<div class="ca">الصح: ' + right + '</div>'
+          + '<div class="meta">' + srcLink(q) + '</div>'
+          + '<div class="ex">' + q.ex + '</div></div>';
+      }).join('');
+  box.classList.remove('hide');
+  box.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function retryWrong(){
+  var pool = list.filter(function(q,i){ return answers[i] && !answers[i].ok; });
+  if (pool.length) startQuiz(pool);
+}
+
+function restartAll(){ startQuiz(null); }
+
+window.__quiz = {startQuiz:startQuiz, choose:choose, nextQ:nextQ, submitNum:submitNum, list:function(){return list;}, answers:function(){return answers;}};
+</script>
+</body>
+</html>

@@ -27,8 +27,8 @@ h1{font-size:1.15rem;font-weight:900;color:#111827;line-height:1.5;margin-bottom
 .sec-row{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;padding:.45rem .6rem;background:#f9fafb;border-radius:.6rem}
 .sec-row b{color:#1E3A8A}
 /* question screen */
-.prog{height:.45rem;background:#e5e7eb;border-radius:9999px;overflow:hidden;margin:.2rem 0 .9rem;display:flex}
-.prog i{display:block;height:100%;background:linear-gradient(90deg,#3b82f6,#1E3A8A);border-radius:9999px;transition:width .25s;margin-inline-start:auto}
+.prog{height:.45rem;background:#e5e7eb;border-radius:9999px;overflow:hidden;margin:.2rem 0 .9rem}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#1E3A8A,#3b82f6);border-radius:9999px;transition:width .25s}
 .qmeta{display:flex;justify-content:space-between;font-size:.7rem;color:#6b7280;margin-bottom:.7rem}
 .qmeta .chip{background:#eff6ff;color:#1E3A8A;font-weight:800;padding:.15rem .55rem;border-radius:.45rem}
 .qtext{font-size:1rem;font-weight:800;line-height:1.8;color:#111827;margin-bottom:1rem}
@@ -46,13 +46,14 @@ h1{font-size:1.15rem;font-weight:900;color:#111827;line-height:1.5;margin-bottom
 .feedback.show{display:block}
 .feedback.good{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534}
 .feedback.bad{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
-.feedback .src{display:block;margin-top:.35rem;font-size:.72rem;color:#6b7280}
+.feedback .src,.rev .meta a{display:inline-flex;align-items:center;gap:.25rem;margin-top:.4rem;font-size:.72rem;font-weight:800;color:#1E3A8A;text-decoration:none;background:#eff6ff;border:1px solid #bfdbfe;border-radius:.45rem;padding:.2rem .55rem}
+.feedback .src:active,.rev .meta a:active{background:#dbeafe}
 /* result */
 .score{text-align:center;padding:.6rem 0 .4rem}
 .score b{display:block;font-size:2.6rem;font-weight:900;color:#1E3A8A;line-height:1.2}
 .score span{font-size:.8rem;color:#6b7280}
-.bar{height:.6rem;background:#e5e7eb;border-radius:9999px;overflow:hidden;margin:.8rem 0;display:flex}
-.bar i{display:block;height:100%;background:#16a34a;margin-inline-start:auto}
+.bar{height:.6rem;background:#e5e7eb;border-radius:9999px;overflow:hidden;margin:.8rem 0}
+.bar i{display:block;height:100%;background:#16a34a}
 .rev{border-top:1px solid #f3f4f6;padding:.8rem 0;font-size:.82rem;line-height:1.8}
 .rev .qn{font-weight:900;color:#dc2626;font-size:.72rem}
 .rev .qt{font-weight:700;margin:.2rem 0 .35rem}
@@ -185,6 +186,10 @@ function choose(i){
   reveal();
 }
 
+var PDF='../ASTM%20C173-C173M-16-Mo.elkasaby.pdf';
+function srcLink(q){
+  return '<a class="src" href="'+PDF+'#page='+q.page+'" target="_blank" rel="noopener" title="افتح المواصفة عند صفحة '+q.page+'">📄 البند '+q.clause+' · صفحة '+q.page+'</a>';
+}
 function reveal(){
   var q = list[idx], a = answers[idx];
   var fb = document.getElementById('fb');
@@ -192,7 +197,7 @@ function reveal(){
   fb.className = 'feedback show ' + (a.ok ? 'good' : 'bad');
   fb.innerHTML = (a.ok ? '✅ صح. ' : '❌ الإجابة الصح: <b>' + right + '</b>. ')
     + q.ex
-    + '<span class="src">البند ' + q.clause + ' · صفحة ' + q.page + '</span>';
+    + srcLink(q);
   var nb = document.getElementById('nextBtn');
   nb.style.display = 'block';
 }
@@ -234,7 +239,7 @@ function reviewWrong(){
           + '<div class="qt">' + q.q + '</div>'
           + '<div class="ya">إجابتك: ' + mine + '</div>'
           + '<div class="ca">الصح: ' + right + '</div>'
-          + '<div class="meta">البند ' + q.clause + ' · صفحة ' + q.page + '</div>'
+          + '<div class="meta">' + srcLink(q) + '</div>'
           + '<div class="ex">' + q.ex + '</div></div>';
       }).join('');
   box.classList.remove('hide');

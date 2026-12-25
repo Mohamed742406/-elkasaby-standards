@@ -1753,8 +1753,9 @@ function openSpecHelp() {
         src += '<div class="help-src"><span><bdi dir="ltr">' + publisher + '</bdi></span><em>الأحدث عند الناشر</em></div>';
     }
     src += '<div class="help-src"><span>دليل القصبي</span><em>' + (pages || 'الملف المرفوع') + '</em></div>';
-    if (code === 'ASTM C173/C173M-16') {
-        src += '<a class="help-src" href="quiz/c173.html" style="text-decoration:none"><span>📝 اختبر نفسك</span><em>٣٩ سؤال مربوطين بالبنود</em></a>';
+    if (code === 'ASTM C173/C173M-16' || code === 'ASTM C231/C231M-17a') {
+        var quizHref = (code === 'ASTM C173/C173M-16') ? 'quiz/c173.html' : 'quiz/c231.html';
+        src += '<a class="help-src" href="' + quizHref + '" style="text-decoration:none"><span>📝 اختبر نفسك</span><em>٣٩ سؤال مربوطين بالبنود</em></a>';
     }
     if (hasSummary) {
         src += '<div class="help-src"><span>الملخص العربي</span><a href="' + summaryHref(stableId(code)) + '" target="_blank" rel="noopener">افتح PDF</a></div>';
@@ -2577,7 +2578,7 @@ function openDetail(file) {
         + '<button class="btn-primary" onclick="openCommentModal(\'' + fn + '\',\'' + fc + '\',\'' + ft + '\');closeModal(\'detailModal\');" style="padding:.875rem;border-radius:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:.4rem;">⬇️ تحميل الملف</button>'
         + '<button class="d-action-btn" onclick="openShare(\'' + fc + '\',\'' + ft + '\',\'' + fn + '\');closeModal(\'detailModal\');" style="padding:.875rem;border-radius:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:.4rem;border:2px solid #d1d5db;background:transparent;color:#4b5563;cursor:pointer;">↗️ مشاركة</button>'
         + '</div>'
-        + (file.code === 'ASTM C173/C173M-16' ? '<a href="quiz/c173.html" style="margin-bottom:.625rem;padding:.875rem;border-radius:.75rem;font-weight:800;display:flex;align-items:center;justify-content:center;gap:.4rem;text-decoration:none;border:2px solid #16a34a;color:#15803d;background:#f0fdf4;">📝 اختبر نفسك — ٣٩ سؤال على المواصفة</a>' : '')
+        + ((file.code === 'ASTM C173/C173M-16' || file.code === 'ASTM C231/C231M-17a') ? '<a href="quiz/' + (file.code === 'ASTM C173/C173M-16' ? 'c173' : 'c231') + '.html" style="margin-bottom:.625rem;padding:.875rem;border-radius:.75rem;font-weight:800;display:flex;align-items:center;justify-content:center;gap:.4rem;text-decoration:none;border:2px solid #16a34a;color:#15803d;background:#f0fdf4;">📝 اختبر نفسك — ٣٩ سؤال على المواصفة</a>' : '')
         + summarySlot(file.code)
         + (file.alsoFiles ? file.alsoFiles.map(function(v){
             var vfn = v.fileName.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
