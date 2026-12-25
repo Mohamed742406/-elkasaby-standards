@@ -1,5 +1,5 @@
 // منصة القصبى - Service Worker v4.4
-const CACHE_NAME = 'elkasaby-v57';
+const CACHE_NAME = 'elkasaby-v58';
 
 self.addEventListener('install', function(e) {
   self.skipWaiting();
