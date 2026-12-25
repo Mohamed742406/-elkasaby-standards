@@ -349,6 +349,63 @@ body.dark .help-title{color:#f3f4f6;}
 body.dark .help-step{color:#d1d5db;}
 body.dark .help-src{background:#111827;border-color:#374151;}
 body.dark .help-src span{color:#f3f4f6;}
+/* ══ MULTI-INDEX (الفهرس) ══ */
+.idx-card{background:#fff;border:1px solid #e5e7eb;border-radius:1rem;box-shadow:0 1px 3px rgba(0,0,0,.06);padding:1.1rem;margin-bottom:1.25rem;}
+body.dark .idx-card{background:#111827;border-color:#1f2937;}
+.idx-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-bottom:.875rem;}
+.idx-title{font-size:1rem;font-weight:800;margin:0;}
+.idx-sub{font-size:.72rem;color:#9ca3af;margin-top:.15rem;}
+.idx-tabs{display:flex;gap:.3rem;background:#f3f4f6;padding:.28rem;border-radius:.75rem;flex-wrap:wrap;}
+body.dark .idx-tabs{background:#1f2937;}
+.idx-tab{border:0;background:transparent;color:#4b5563;font-family:inherit;font-size:.8rem;font-weight:800;padding:.5rem .85rem;border-radius:.55rem;cursor:pointer;white-space:nowrap;}
+body.dark .idx-tab{color:#9ca3af;}
+.idx-tab.active{background:#1E3A8A;color:#fff;box-shadow:0 4px 12px rgba(30,58,138,.28);}
+.idx-resume{display:none;align-items:center;gap:.7rem;background:linear-gradient(135deg,#eff6ff,#e0f2fe);border:1.5px solid #bfdbfe;border-radius:.85rem;padding:.7rem .85rem;margin-bottom:.875rem;cursor:pointer;transition:.18s;}
+.idx-resume:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(30,58,138,.14);}
+body.dark .idx-resume{background:#0f172a;border-color:#1e3a8a;}
+.idx-resume-play{width:2.1rem;height:2.1rem;flex-shrink:0;border-radius:50%;background:#1E3A8A;color:#fff;display:flex;align-items:center;justify-content:center;font-size:.8rem;}
+.idx-resume-line{font-size:.82rem;color:#1f2937;line-height:1.5;}
+body.dark .idx-resume-line{color:#e5e7eb;}
+.idx-resume-meta{font-size:.7rem;color:#6b7280;margin-top:.15rem;}
+.idx-pane{display:none;}
+.idx-pane.on{display:block;}
+.idx-row2{display:flex;flex-wrap:wrap;gap:.75rem;}
+.idx-grp-label{font-size:.72rem;font-weight:800;color:#9ca3af;letter-spacing:.04em;margin:.15rem 0 .5rem;}
+.idx-cats{margin-bottom:1rem;}
+.idx-n{font-size:.66rem;font-weight:800;color:#1E3A8A;background:#eff6ff;border-radius:9999px;padding:.05rem .4rem;margin-top:.15rem;display:inline-block;}
+body.dark .idx-n{background:#1e293b;color:#93c5fd;}
+.topic-btn .idx-n{margin:0 .25rem 0 0;background:#eef2f7;color:#4b5563;}
+.topic-btn.active .idx-n{background:rgba(255,255,255,.25);color:#fff;}
+.idx-list{display:flex;flex-direction:column;gap:.5rem;}
+.idx-item{display:flex;align-items:center;gap:.7rem;padding:.6rem .7rem;border:1px solid #eef2f7;border-radius:.75rem;background:#fff;}
+body.dark .idx-item{background:#0b1220;border-color:#1f2937;}
+.idx-code{font-family:monospace;font-weight:800;font-size:.76rem;color:#1E3A8A;background:#eff6ff;padding:.22rem .5rem;border-radius:.45rem;flex-shrink:0;direction:ltr;}
+body.dark .idx-code{background:#1e293b;color:#93c5fd;}
+.idx-item-body{flex:1;min-width:0;}
+.idx-item-title{font-size:.82rem;font-weight:700;color:#1f2937;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+body.dark .idx-item-title{color:#e5e7eb;}
+.idx-item-meta{font-size:.68rem;color:#9ca3af;margin-top:.12rem;}
+.idx-open{border:2px solid #1E3A8A;background:transparent;color:#1E3A8A;font-family:inherit;font-size:.76rem;font-weight:800;padding:.35rem .85rem;border-radius:.55rem;cursor:pointer;flex-shrink:0;transition:.18s;}
+.idx-open:hover{background:#1E3A8A;color:#fff;}
+body.dark .idx-open{border-color:#60a5fa;color:#93c5fd;}
+.idx-empty{font-size:.78rem;color:#9ca3af;text-align:center;padding:1.2rem .5rem;}
+.idx-foot{display:flex;justify-content:space-between;align-items:center;gap:.5rem;font-size:.78rem;color:#6b7280;margin-top:.85rem;border-top:1px solid #f3f4f6;padding-top:.6rem;}
+body.dark .idx-foot{border-color:#1f2937;}
+@media(max-width:520px){
+  .idx-tab{font-size:.74rem;padding:.45rem .6rem;}
+  .idx-head{gap:.5rem;}
+  .idx-title{font-size:.95rem;}
+  .idx-item{flex-wrap:wrap;gap:.45rem .55rem;}
+  .idx-code{order:1;}
+  .idx-open{order:2;margin-right:auto;padding:.3rem .7rem;font-size:.72rem;}
+  .idx-item-body{order:3;flex:1 1 100%;}
+  .idx-item-title{font-size:.8rem;white-space:normal;line-height:1.45;}
+  .idx-item-meta{font-size:.68rem;}
+}
+
+
+
+
 </style>
 
     <!-- ── PWA Manifest ── -->
@@ -1071,75 +1128,85 @@ body.dark .help-src span{color:#f3f4f6;}
         </div>
     </div>
  
-    <!-- Search -->
-    <div class="d-card" style="background:#fff;padding:1.25rem;border-radius:1rem;box-shadow:0 1px 3px rgba(0,0,0,.06);border:1px solid #e5e7eb;margin-bottom:1.25rem;">
-        <div style="display:flex;flex-wrap:wrap;gap:.75rem;">
-            <div style="position:relative;flex:1;min-width:180px;">
-                <input type="text" id="searchInput" oninput="searchFiles()" class="d-input"
-                    style="width:100%;padding:.875rem 3rem .875rem 1rem;border:2px solid #e5e7eb;border-radius:.75rem;font-size:.95rem;outline:none;background:#fff;"
-                    onfocus="this.style.borderColor='#1E3A8A'" onblur="this.style.borderColor='#e5e7eb'"
-                    placeholder="🔍 ابحث بالكود ⁨(C94)⁩ أو الموضوع">
-                <span id="searchClear" onclick="clearSearch()"
-                    style="display:none;position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:#9ca3af;cursor:pointer;">✕</span>
+    <!-- ══ INDEX: فهرس متعدد (بالكود / بالتصنيف / آخر ما فتحت) ══ -->
+    <div class="idx-card">
+        <div class="idx-head">
+            <div>
+                <h2 class="idx-title d-text">الفهرس</h2>
+                <div class="idx-sub"><span id="idxTotal">0</span> مواصفة · اختار طريقة العرض</div>
             </div>
-            <select id="sortSelect" onchange="searchFiles()" class="d-input"
-                style="padding:.875rem 1rem;border:2px solid #e5e7eb;border-radius:.75rem;font-size:.875rem;outline:none;background:#fff;font-weight:700;min-width:160px;cursor:pointer;">
-                <option value="default">📋 الترتيب الافتراضي (الأحدث أولاً)</option>
-                <option value="newest">🆕 الأحدث أولاً</option>
-                <option value="mostDownloaded">🔥 الأكثر تحميلاً</option>
-                <option value="alpha">🔤 أبجدي</option>
-            </select>
+            <div class="idx-tabs" role="tablist">
+                <button class="idx-tab active" data-idx="code" onclick="idxTab('code')">🔍 بالكود</button>
+                <button class="idx-tab" data-idx="cat" onclick="idxTab('cat')">🗂️ بالتصنيف</button>
+                <button class="idx-tab" data-idx="recent" onclick="idxTab('recent')">🕘 آخر ما فتحت</button>
+            </div>
         </div>
-        <div style="margin-top:.625rem;display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:#6b7280;">
-            <span>يعرض <span id="count" style="font-weight:700;color:#1E3A8A;">0</span> ملف</span>
+
+        <div class="idx-resume" id="idxResume" onclick="idxResumeOpen()">
+            <span class="idx-resume-play">▶</span>
+            <div style="flex:1;min-width:0;">
+                <div class="idx-resume-line">تابع من حيث وقفت: <b id="idxResumeTitle"></b></div>
+                <div class="idx-resume-meta" id="idxResumeMeta"></div>
+            </div>
+        </div>
+
+        <div class="idx-pane on" id="idxPaneCode">
+            <div class="idx-row2">
+                <div style="position:relative;flex:1;min-width:180px;">
+                    <input type="text" id="searchInput" oninput="searchFiles()" class="d-input"
+                        style="width:100%;padding:.875rem 3rem .875rem 1rem;border:2px solid #e5e7eb;border-radius:.75rem;font-size:.95rem;outline:none;background:#fff;"
+                        onfocus="this.style.borderColor='#1E3A8A'" onblur="this.style.borderColor='#e5e7eb'"
+                        placeholder="🔍 ابحث بالكود ⁨(C94)⁩ أو الموضوع">
+                    <span id="searchClear" onclick="clearSearch()"
+                        style="display:none;position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:#9ca3af;cursor:pointer;">✕</span>
+                </div>
+                <select id="sortSelect" onchange="searchFiles()" class="d-input"
+                    style="padding:.875rem 1rem;border:2px solid #e5e7eb;border-radius:.75rem;font-size:.875rem;outline:none;background:#fff;font-weight:700;min-width:160px;cursor:pointer;">
+                    <option value="default">📋 الترتيب الافتراضي (الأحدث أولاً)</option>
+                    <option value="newest">🆕 الأحدث أولاً</option>
+                    <option value="mostDownloaded">🔥 الأكثر تحميلاً</option>
+                    <option value="alpha">🔤 أبجدي</option>
+                </select>
+            </div>
+            <!-- Search History -->
+            <div id="shSection" style="display:none;margin-top:.75rem">
+                <div class="rv-label">بحثت عنها من قبل</div>
+                <div class="sh-wrap" id="shStrip"></div>
+            </div>
+        </div>
+
+        <div class="idx-pane" id="idxPaneCat">
+            <div class="idx-grp-label">حسب نوع الكود</div>
+            <div class="g-cats idx-cats">
+                <div class="cat-btn active" data-category="all"    onclick="filterCategory('all')">   <span style="font-size:1.3rem;margin-bottom:.2rem;">📚</span><span style="font-weight:700;font-size:.8rem;">الكل</span><span class="idx-n" data-catn="all">0</span></div>
+                <div class="cat-btn"       data-category="ASTM"   onclick="filterCategory('ASTM')">  <span style="font-size:1.3rem;margin-bottom:.2rem;">🧪</span><span style="font-weight:700;font-size:.8rem;">ASTM</span><span class="idx-n" data-catn="ASTM">0</span></div>
+                <div class="cat-btn"       data-category="ACI"    onclick="filterCategory('ACI')">   <span style="font-size:1.3rem;margin-bottom:.2rem;">🏗️</span><span style="font-weight:700;font-size:.8rem;">ACI</span><span class="idx-n" data-catn="ACI">0</span></div>
+                <div class="cat-btn"       data-category="BS"     onclick="filterCategory('BS')">    <span style="font-size:1.3rem;margin-bottom:.2rem;">🇬🇧</span><span style="font-weight:700;font-size:.8rem;">BS</span><span class="idx-n" data-catn="BS">0</span></div>
+                <div class="cat-btn"       data-category="AASHTO" onclick="filterCategory('AASHTO')"><span style="font-size:1.3rem;margin-bottom:.2rem;">🛣️</span><span style="font-weight:700;font-size:.8rem;">AASHTO</span><span class="idx-n" data-catn="AASHTO">0</span></div>
+                <div class="cat-btn"       data-category="أخرى"   onclick="filterCategory('أخرى')"> <span style="font-size:1.3rem;margin-bottom:.2rem;">🌐</span><span style="font-weight:700;font-size:.8rem;">أخرى</span><span class="idx-n" data-catn="أخرى">0</span></div>
+            </div>
+            <div class="idx-grp-label">حسب الموضوع</div>
+            <div id="topicRow" style="display:flex;flex-wrap:wrap;gap:.625rem;">
+                <button class="topic-btn active" data-topic="all"    onclick="filterTopic('all')">🗂️ الكل <span class="idx-n" data-topicn="all">0</span></button>
+                <button class="topic-btn"       data-topic="خرسانة" onclick="filterTopic('خرسانة')">🏗️ خرسانة <span class="idx-n" data-topicn="خرسانة">0</span></button>
+                <button class="topic-btn"       data-topic="تربة"   onclick="filterTopic('تربة')">🌍 تربة <span class="idx-n" data-topicn="تربة">0</span></button>
+                <button class="topic-btn"       data-topic="أسفلت"  onclick="filterTopic('أسفلت')">🛣️ أسفلت <span class="idx-n" data-topicn="أسفلت">0</span></button>
+                <button class="topic-btn"       data-topic="مواسير" onclick="filterTopic('مواسير')">🔧 مواسير <span class="idx-n" data-topicn="مواسير">0</span></button>
+                <button class="topic-btn"       data-topic="ركام"   onclick="filterTopic('ركام')">🪨 ركام <span class="idx-n" data-topicn="ركام">0</span></button>
+                <button class="topic-btn"       data-topic="أسمنت"  onclick="filterTopic('أسمنت')">🏭 أسمنت <span class="idx-n" data-topicn="أسمنت">0</span></button>
+                <button class="topic-btn"       data-topic="طلاءات" onclick="filterTopic('طلاءات')">🎨 طلاءات <span class="idx-n" data-topicn="طلاءات">0</span></button>
+                <button class="topic-btn"       data-topic="إضافات" onclick="filterTopic('إضافات')">🧪 إضافات <span class="idx-n" data-topicn="إضافات">0</span></button>
+            </div>
+        </div>
+
+        <div class="idx-pane" id="idxPaneRecent">
+            <div class="idx-list" id="idxRecentList"></div>
+        </div>
+
+        <div class="idx-foot">
+            <span>يعرض <span id="count" style="font-weight:800;color:#1E3A8A;">0</span> ملف</span>
             <span id="activeFiltersLabel" style="font-size:.72rem;color:#2563eb;font-weight:700;"></span>
         </div>
-    </div>
- 
-
- 
-    <!-- Category Filter -->
-    <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.875rem;">
-        <span style="width:.25rem;height:1.75rem;background:#1E3A8A;border-radius:9999px;display:inline-block;"></span>
-        <h2 class="d-text" style="font-size:.95rem;font-weight:700;">حسب نوع الكود:</h2>
-    </div>
-    <div class="g-cats" style="margin-bottom:1.25rem;">
-        <div class="cat-btn active" data-category="all"    onclick="filterCategory('all')">   <span style="font-size:1.3rem;margin-bottom:.2rem;">📚</span><span style="font-weight:700;font-size:.8rem;">الكل</span></div>
-        <div class="cat-btn"       data-category="ASTM"   onclick="filterCategory('ASTM')">  <span style="font-size:1.3rem;margin-bottom:.2rem;">🧪</span><span style="font-weight:700;font-size:.8rem;">ASTM</span></div>
-        <div class="cat-btn"       data-category="ACI"    onclick="filterCategory('ACI')">   <span style="font-size:1.3rem;margin-bottom:.2rem;">🏗️</span><span style="font-weight:700;font-size:.8rem;">ACI</span></div>
-        <div class="cat-btn"       data-category="BS"     onclick="filterCategory('BS')">    <span style="font-size:1.3rem;margin-bottom:.2rem;">🇬🇧</span><span style="font-weight:700;font-size:.8rem;">BS</span></div>
-        <div class="cat-btn"       data-category="AASHTO" onclick="filterCategory('AASHTO')"><span style="font-size:1.3rem;margin-bottom:.2rem;">🛣️</span><span style="font-weight:700;font-size:.8rem;">AASHTO</span></div>
-        <div class="cat-btn"       data-category="أخرى"   onclick="filterCategory('أخرى')"> <span style="font-size:1.3rem;margin-bottom:.2rem;">🌐</span><span style="font-weight:700;font-size:.8rem;">أخرى</span></div>
-    </div>
- 
-    <!-- Topic Filter -->
-    <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.875rem;">
-        <span style="width:.25rem;height:1.75rem;background:#16a34a;border-radius:9999px;display:inline-block;"></span>
-        <h2 class="d-text" style="font-size:.95rem;font-weight:700;">حسب الموضوع:</h2>
-    </div>
-    <div id="topicRow" style="display:flex;flex-wrap:wrap;gap:.625rem;margin-bottom:2rem;">
-        <button class="topic-btn active" data-topic="all"    onclick="filterTopic('all')">🗂️ الكل</button>
-        <button class="topic-btn"       data-topic="خرسانة" onclick="filterTopic('خرسانة')">🏗️ خرسانة</button>
-        <button class="topic-btn"       data-topic="تربة"   onclick="filterTopic('تربة')">🌍 تربة</button>
-        <button class="topic-btn"       data-topic="أسفلت"  onclick="filterTopic('أسفلت')">🛣️ أسفلت</button>
-        <button class="topic-btn"       data-topic="مواسير" onclick="filterTopic('مواسير')">🔧 مواسير</button>
-        <button class="topic-btn"       data-topic="ركام"   onclick="filterTopic('ركام')">🪨 ركام</button>
-        <button class="topic-btn"       data-topic="أسمنت"  onclick="filterTopic('أسمنت')">🏭 أسمنت</button>
-        <button class="topic-btn"       data-topic="طلاءات" onclick="filterTopic('طلاءات')">🎨 طلاءات</button>
-        <button class="topic-btn"       data-topic="إضافات" onclick="filterTopic('إضافات')">🧪 إضافات</button>
-    </div>
- 
-    <!-- Files -->
-    <!-- Recently Viewed -->
-    <div id="rvSection" style="display:none">
-        <div class="rv-label">شفتها مؤخراً</div>
-        <div class="rv-strip" id="rvStrip"></div>
-    </div>
-
-    <!-- Search History -->
-    <div id="shSection" style="display:none;margin-bottom:.75rem">
-        <div class="rv-label">بحثت عنها من قبل</div>
-        <div class="sh-wrap" id="shStrip"></div>
     </div>
 
     <div id="favBar" class="fav-bar">
@@ -1492,37 +1559,105 @@ function formatDate(d) {
     return (MONTHS_AR[parts[1]] || parts[1]) + ' ' + parts[0];
 }
 
-// ─── Recently Viewed ─────────────────────────
+// ─── Recently Viewed + Multi-Index (الفهرس) ─────────────────────────
+recentlyViewed = (function(raw){
+    return (Array.isArray(raw) ? raw : []).map(function(x){
+        return (typeof x === 'string') ? {code:x, ts:0} : x;
+    }).filter(function(x){ return x && x.code; });
+})(recentlyViewed);
+
+var idxResumeCode = null;
+
+function idxTimeAr(ts) {
+    if (!ts) return '';
+    var d = new Date(ts), now = new Date();
+    var hm = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+    if (d.toDateString() === now.toDateString()) return 'النهاردة ' + hm;
+    var y = new Date(now.getTime() - 86400000);
+    if (d.toDateString() === y.toDateString()) return 'أمس ' + hm;
+    var mm = ('0' + (d.getMonth() + 1)).slice(-2);
+    return d.getDate() + ' ' + (MONTHS_AR[mm] || mm) + ' ' + hm;
+}
+
 function addToRecent(code) {
-    recentlyViewed = recentlyViewed.filter(function(c){ return c !== code; });
-    recentlyViewed.unshift(code);
-    if(recentlyViewed.length > 5) recentlyViewed = recentlyViewed.slice(0,5);
+    recentlyViewed = recentlyViewed.filter(function(r){ return r.code !== code; });
+    recentlyViewed.unshift({code: code, ts: Date.now()});
+    if (recentlyViewed.length > 8) recentlyViewed = recentlyViewed.slice(0, 8);
     localStorage.setItem('elkasaby-rv', JSON.stringify(recentlyViewed));
     renderRecentlyViewed();
 }
 
 function renderRecentlyViewed() {
-    var sec  = document.getElementById('rvSection');
-    var strip = document.getElementById('rvStrip');
-    if(!sec || !strip) return;
-    if(recentlyViewed.length === 0){ sec.style.display='none'; return; }
-    sec.style.display = 'block';
-    strip.innerHTML = recentlyViewed.map(function(code){
-        var f = files.find(function(x){ return x.code===code; });
-        if(!f) return '';
-        var safeCode = code.replace(/'/g,"\\'");
-        return '<div class="rv-chip" onclick="openDetailByCode(\''+safeCode+'\')">'
-            + '<span>'+code+'</span>'
-            + '<span class="rv-x" onclick="removeRecent(event,\''+safeCode+'\')">✕</span>'
-            +'</div>';
+    var list   = document.getElementById('idxRecentList');
+    var resume = document.getElementById('idxResume');
+    var items = recentlyViewed.map(function(r){
+        var f = files.find(function(x){ return x.code === r.code; });
+        return f ? {f: f, ts: r.ts} : null;
+    }).filter(Boolean);
+
+    if (resume) {
+        if (items.length) {
+            var f0 = items[0].f;
+            idxResumeCode = f0.code;
+            var tEl = document.getElementById('idxResumeTitle');
+            var mEl = document.getElementById('idxResumeMeta');
+            if (tEl) tEl.textContent = f0.code + ' — ' + f0.title;
+            if (mEl) mEl.textContent = (f0.pages ? f0.pages + ' صفحة في الدليل' : 'الملف مرفوع')
+                + (items[0].ts ? ' · آخر فتح ' + idxTimeAr(items[0].ts) : '');
+            resume.style.display = 'flex';
+        } else {
+            idxResumeCode = null;
+            resume.style.display = 'none';
+        }
+    }
+
+    if (!list) return;
+    if (!items.length) {
+        list.innerHTML = '<div class="idx-empty">لسه مفتحتش أي مواصفة — ابدأ من «بالكود» أو «بالتصنيف».</div>';
+        return;
+    }
+    list.innerHTML = items.map(function(it){
+        var f = it.f;
+        var safe = f.code.replace(/'/g, "\\'");
+        var icon = (typeof TOPIC_ICONS !== 'undefined' && TOPIC_ICONS[f.topic]) ? TOPIC_ICONS[f.topic] : '📄';
+        var ttl  = (typeof titleHtml === 'function') ? titleHtml(f.title) : f.title;
+        return '<div class="idx-item">'
+            + '<span class="idx-code">' + f.code + '</span>'
+            + '<div class="idx-item-body">'
+            +   '<div class="idx-item-title">' + ttl + '</div>'
+            +   '<div class="idx-item-meta">' + icon + ' ' + f.topic
+            +     (f.pages ? ' · ' + f.pages + ' صفحة' : '')
+            +     (it.ts ? ' · آخر فتح ' + idxTimeAr(it.ts) : '') + '</div>'
+            + '</div>'
+            + '<button class="idx-open" onclick="openDetailByCode(\'' + safe + '\')">فتح</button>'
+            + '</div>';
     }).join('');
 }
 
-function removeRecent(e, code) {
-    e.stopPropagation();
-    recentlyViewed = recentlyViewed.filter(function(c){ return c !== code; });
-    localStorage.setItem('elkasaby-rv', JSON.stringify(recentlyViewed));
-    renderRecentlyViewed();
+function idxTab(name) {
+    document.querySelectorAll('.idx-tab').forEach(function(b){ b.classList.toggle('active', b.dataset.idx === name); });
+    var panes = {code: 'idxPaneCode', cat: 'idxPaneCat', recent: 'idxPaneRecent'};
+    Object.keys(panes).forEach(function(k){
+        var el = document.getElementById(panes[k]);
+        if (el) el.classList.toggle('on', k === name);
+    });
+    if (name === 'recent') renderRecentlyViewed();
+}
+
+function idxResumeOpen() {
+    if (idxResumeCode) openDetailByCode(idxResumeCode);
+}
+
+function updateIdxCounts() {
+    var active = files.filter(function(f){ return f.fileName !== '#' && !f.mergedInto; });
+    setEl('idxTotal', active.length);
+    var cats = {all: active.length}, tops = {all: active.length};
+    active.forEach(function(f){
+        cats[f.group] = (cats[f.group] || 0) + 1;
+        tops[f.topic] = (tops[f.topic] || 0) + 1;
+    });
+    document.querySelectorAll('[data-catn]').forEach(function(el){ el.textContent = cats[el.dataset.catn] || 0; });
+    document.querySelectorAll('[data-topicn]').forEach(function(el){ el.textContent = tops[el.dataset.topicn] || 0; });
 }
 
 function openDetailByCode(code) {
@@ -1557,6 +1692,7 @@ function renderSearchHistory() {
 }
 
 function applySearch(q) {
+    if (typeof idxTab === 'function') idxTab('code');
     var el = document.getElementById('searchInput');
     if(el){ el.value=q; searchFiles(); }
 }
@@ -2690,6 +2826,7 @@ window.addEventListener('DOMContentLoaded', function(){
             if(f) openDetail(f);
         }, 400);
     }
+    updateIdxCounts();
     renderRecentlyViewed();
     renderSearchHistory();
     var t = localStorage.getItem('theme');
@@ -3143,6 +3280,7 @@ self.addEventListener('notificationclick', function(e) {
   document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
 })();
 </script>
+
 
 
 <!--
