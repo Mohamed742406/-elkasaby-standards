@@ -619,7 +619,7 @@ function tajRuleHTML(ch, rule, d) {
     <div class="tj-letters">${(rule.letters || []).map(l => `<span class="tj-let">${esc(l)}</span>`).join('')}</div>
   </div>`;
   if (!ready) {
-    return head + '<div class="tj-card"><p>هذا الحكم لسه تحت الإنشاء، هنكمله بعد ما محمد يوافق على نموذج الإظهار.</p></div>';
+    return head + '<div class="tj-card"><p>هذا الحكم قيد الإعداد.</p></div>';
   }
   const body = `
     <div class="tj-sec">تعريف الحكم</div>
