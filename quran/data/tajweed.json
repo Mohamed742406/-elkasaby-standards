@@ -178,6 +178,12 @@
        "what": "شرح تحفة الأطفال · الحلقة ٢، وفيها شرح أبيات الإظهار",
        "url": "https://faqieh.com/ar/media/231614",
        "site": "فقيه"
+      },
+      {
+       "who": "الشيخ أحمد عامر",
+       "what": "حكم الإظهار · من السلسلة الميسرة لتعليم التجويد",
+       "url": "https://midad.com/lesson/142642",
+       "site": "مداد"
       }
      ],
      "quiz": [
@@ -287,7 +293,14 @@
        ],
        "note": "النون ساكنة في «من» وجاء بعدها الياء، فندغمها في الياء مع غنّة.",
        "lead": true,
-       "trail": true
+       "trail": true,
+       "audio": {
+        "src": "https://cdn.islamic.network/quran/audio/128/ar.husary/616.mp3",
+        "dur": 36.47,
+        "start": 11.88,
+        "end": 17.68
+       },
+       "clipOnly": true
       },
       {
        "key": "2:5",
@@ -322,7 +335,14 @@
        ],
        "note": "النون ساكنة في «من» وجاء بعدها الراء، فندغمها في الراء من غير غنّة.",
        "lead": false,
-       "trail": true
+       "trail": true,
+       "audio": {
+        "src": "https://cdn.islamic.network/quran/audio/128/ar.husary/12.mp3",
+        "dur": 19.28,
+        "start": 5.15,
+        "end": 8.45
+       },
+       "clipOnly": false
       },
       {
        "key": "24:40",
@@ -357,7 +377,14 @@
        ],
        "note": "النون ساكنة في «من» وجاء بعدها النون، فصارت نونًا واحدة مشدّدة بغنّة.",
        "lead": true,
-       "trail": false
+       "trail": false,
+       "audio": {
+        "src": "https://cdn.islamic.network/quran/audio/128/ar.husary/2831.mp3",
+        "dur": 51.51,
+        "start": 43.84,
+        "end": 48.07
+       },
+       "clipOnly": true
       }
      ],
      "links": [
@@ -371,6 +398,12 @@
        "who": "أيمن رشدي سويد",
        "what": "صفحة السلسلة كاملة: أحكام النون الساكنة والتنوين (خمس مواد)",
        "url": "https://midad.com/collection/54043",
+       "site": "مداد"
+      },
+      {
+       "who": "الشيخ أحمد عامر",
+       "what": "الإدغام وأحكامه · من السلسلة الميسرة لتعليم التجويد",
+       "url": "https://midad.com/lesson/142640",
        "site": "مداد"
       }
      ],
@@ -467,7 +500,14 @@
        ],
        "note": "النون ساكنة في «من» وجاء بعدها الباء، فقلبناها ميمًا مخفاة بغنّة.",
        "lead": false,
-       "trail": true
+       "trail": true,
+       "audio": {
+        "src": "https://cdn.islamic.network/quran/audio/128/ar.husary/34.mp3",
+        "dur": 39.71,
+        "start": 7.18,
+        "end": 11.21
+       },
+       "clipOnly": true
       },
       {
        "key": "2:33",
@@ -502,7 +542,14 @@
        ],
        "note": "النون في «أنبئهم» جاء بعدها الباء، فتُقلب ميمًا بغنّة.",
        "lead": false,
-       "trail": true
+       "trail": true,
+       "audio": {
+        "src": "https://cdn.islamic.network/quran/audio/128/ar.husary/40.mp3",
+        "dur": 51.07,
+        "start": 3.84,
+        "end": 9.66
+       },
+       "clipOnly": true
       },
       {
        "key": "22:61",
@@ -537,7 +584,14 @@
        ],
        "note": "التنوين في «سميع» جاء بعده الباء، فيُقلب ميمًا بغنّة.",
        "lead": true,
-       "trail": false
+       "trail": false,
+       "audio": {
+        "src": "https://cdn.islamic.network/quran/audio/128/ar.husary/2656.mp3",
+        "dur": 28.11,
+        "start": 18.27,
+        "end": 23.85
+       },
+       "clipOnly": true
       }
      ],
      "links": [
@@ -551,6 +605,12 @@
        "who": "أيمن رشدي سويد",
        "what": "صفحة السلسلة كاملة: أحكام النون الساكنة والتنوين (خمس مواد)",
        "url": "https://midad.com/collection/54043",
+       "site": "مداد"
+      },
+      {
+       "who": "الشيخ أحمد عامر",
+       "what": "حكم الإقلاب · من السلسلة الميسرة لتعليم التجويد",
+       "url": "https://midad.com/lesson/142645",
        "site": "مداد"
       }
      ],
@@ -668,7 +728,14 @@
        ],
        "note": "النون ساكنة في «من» وجاء بعدها القاف، فتُخفى بغنّة.",
        "lead": true,
-       "trail": true
+       "trail": true,
+       "audio": {
+        "src": "https://cdn.islamic.network/quran/audio/128/ar.husary/32.mp3",
+        "dur": 66.27,
+        "start": 36.85,
+        "end": 41.11
+       },
+       "clipOnly": true
       },
       {
        "key": "2:23",
@@ -707,7 +774,14 @@
        ],
        "note": "النون ساكنة في «من» وجاء بعدها الدال، فتُخفى بغنّة.",
        "lead": true,
-       "trail": true
+       "trail": true,
+       "audio": {
+        "src": "https://cdn.islamic.network/quran/audio/128/ar.husary/30.mp3",
+        "dur": 52.19,
+        "start": 38.08,
+        "end": 42.16
+       },
+       "clipOnly": true
       },
       {
        "key": "2:9",
@@ -746,7 +820,14 @@
        ],
        "note": "النون ساكنة في «أنفسهم» وجاء بعدها الفاء، فتُخفى بغنّة.",
        "lead": true,
-       "trail": false
+       "trail": false,
+       "audio": {
+        "src": "https://cdn.islamic.network/quran/audio/128/ar.husary/16.mp3",
+        "dur": 19.8,
+        "start": 10.77,
+        "end": 15.94
+       },
+       "clipOnly": false
       }
      ],
      "links": [
@@ -760,6 +841,12 @@
        "who": "أيمن رشدي سويد",
        "what": "صفحة السلسلة كاملة: أحكام النون الساكنة والتنوين (خمس مواد)",
        "url": "https://midad.com/collection/54043",
+       "site": "مداد"
+      },
+      {
+       "who": "الشيخ أحمد عامر",
+       "what": "حكم الإخفاء · من السلسلة الميسرة لتعليم التجويد",
+       "url": "https://midad.com/lesson/142643",
        "site": "مداد"
       }
      ],
@@ -855,7 +942,14 @@
        ],
        "note": "الميم ساكنة في «ترميهم» وجاء بعدها الباء، فتُخفى بغنّة مع إطباق الشفتين.",
        "lead": false,
-       "trail": true
+       "trail": true,
+       "audio": {
+        "src": "https://cdn.islamic.network/quran/audio/128/ar.husary/6192.mp3",
+        "dur": 9.9,
+        "start": 0.0,
+        "end": 4.24
+       },
+       "clipOnly": false
       },
       {
        "key": "3:101",
@@ -894,7 +988,14 @@
        ],
        "note": "الميم ساكنة في «يعتصم» وجاء بعدها الباء، إخفاء شفوي.",
        "lead": true,
-       "trail": true
+       "trail": true,
+       "audio": {
+        "src": "https://cdn.islamic.network/quran/audio/128/ar.husary/394.mp3",
+        "dur": 27.59,
+        "start": 13.41,
+        "end": 18.29
+       },
+       "clipOnly": true
       },
       {
        "key": "23:59",
@@ -921,7 +1022,14 @@
        ],
        "note": "الميم ساكنة في «هم» وجاء بعدها الباء، فتُخفى بغنّة.",
        "lead": false,
-       "trail": true
+       "trail": true,
+       "audio": {
+        "src": "https://cdn.islamic.network/quran/audio/128/ar.husary/2732.mp3",
+        "dur": 8.7,
+        "start": 0.57,
+        "end": 4.54
+       },
+       "clipOnly": false
       }
      ],
      "links": [
@@ -936,6 +1044,12 @@
        "what": "شرح تحفة الأطفال · الحلقة ٤، وفيها أحكام الميم الساكنة",
        "url": "https://faqieh.com/ar/media/231709",
        "site": "فقيه"
+      },
+      {
+       "who": "الشيخ أحمد عامر",
+       "what": "أحكام الميم الساكنة · من السلسلة الميسرة لتعليم التجويد",
+       "url": "https://midad.com/lesson/142646",
+       "site": "مداد"
       }
      ],
      "quiz": [
@@ -1031,7 +1145,14 @@
        ],
        "note": "الميم ساكنة في «لهم» وجاء بعدها ميم، فصارت ميمًا واحدة مشدّدة بغنّة.",
        "lead": true,
-       "trail": true
+       "trail": true,
+       "audio": {
+        "src": "https://cdn.islamic.network/quran/audio/128/ar.husary/705.mp3",
+        "dur": 38.95,
+        "start": 5.59,
+        "end": 9.98
+       },
+       "clipOnly": true
       },
       {
        "key": "4:109",
@@ -1070,7 +1191,14 @@
        ],
        "note": "الميم ساكنة في «أم» وجاء بعدها ميم، إدغام بغنّة.",
        "lead": true,
-       "trail": true
+       "trail": true,
+       "audio": {
+        "src": "https://cdn.islamic.network/quran/audio/128/ar.husary/602.mp3",
+        "dur": 44.96,
+        "start": 34.97,
+        "end": 39.11
+       },
+       "clipOnly": true
       },
       {
        "key": "2:249",
@@ -1109,7 +1237,14 @@
        ],
        "note": "الميم ساكنة في «كم» وجاء بعدها ميم، فندغمها فيها بغنّة.",
        "lead": true,
-       "trail": true
+       "trail": true,
+       "audio": {
+        "src": "https://cdn.islamic.network/quran/audio/128/ar.husary/256.mp3",
+        "dur": 141.4,
+        "start": 114.88,
+        "end": 119.2
+       },
+       "clipOnly": true
       }
      ],
      "links": [
@@ -1124,6 +1259,12 @@
        "what": "شرح تحفة الأطفال · الحلقة ٤، وفيها أحكام الميم الساكنة",
        "url": "https://faqieh.com/ar/media/231709",
        "site": "فقيه"
+      },
+      {
+       "who": "الشيخ أحمد عامر",
+       "what": "أحكام الميم الساكنة · من السلسلة الميسرة لتعليم التجويد",
+       "url": "https://midad.com/lesson/142646",
+       "site": "مداد"
       }
      ],
      "quiz": [
@@ -1242,7 +1383,14 @@
        ],
        "note": "الميم ساكنة في «عليهم» وجاء بعدها الغين، فتُنطق واضحة.",
        "lead": false,
-       "trail": true
+       "trail": true,
+       "audio": {
+        "src": "https://cdn.islamic.network/quran/audio/128/ar.husary/7.mp3",
+        "dur": 15.02,
+        "start": 1.99,
+        "end": 6.05
+       },
+       "clipOnly": false
       },
       {
        "key": "1:7",
@@ -1281,7 +1429,14 @@
        ],
        "note": "الميم ساكنة في «عليهم» وجاء بعدها الواو، والإظهار هنا آكد.",
        "lead": true,
-       "trail": false
+       "trail": false,
+       "audio": {
+        "src": "https://cdn.islamic.network/quran/audio/128/ar.husary/7.mp3",
+        "dur": 15.02,
+        "start": 5.11,
+        "end": 9.26
+       },
+       "clipOnly": false
       },
       {
        "key": "4:57",
@@ -1320,7 +1475,14 @@
        ],
        "note": "الميم ساكنة في «لهم» وجاء بعدها الفاء، فتُظهر الميم واضحة.",
        "lead": true,
-       "trail": true
+       "trail": true,
+       "audio": {
+        "src": "https://cdn.islamic.network/quran/audio/128/ar.husary/550.mp3",
+        "dur": 37.59,
+        "start": 18.99,
+        "end": 25.37
+       },
+       "clipOnly": true
       }
      ],
      "links": [
@@ -1335,6 +1497,12 @@
        "what": "شرح تحفة الأطفال · الحلقة ٤، وفيها أحكام الميم الساكنة",
        "url": "https://faqieh.com/ar/media/231709",
        "site": "فقيه"
+      },
+      {
+       "who": "الشيخ أحمد عامر",
+       "what": "أحكام الميم الساكنة · من السلسلة الميسرة لتعليم التجويد",
+       "url": "https://midad.com/lesson/142646",
+       "site": "مداد"
       }
      ],
      "quiz": [
@@ -1439,7 +1607,14 @@
        ],
        "note": "الألف في «قال» حرف مد، ولا همز بعدها ولا سكون، فتُمدّ حركتين.",
        "lead": false,
-       "trail": true
+       "trail": true,
+       "audio": {
+        "src": "https://cdn.islamic.network/quran/audio/128/ar.husary/37.mp3",
+        "dur": 55.72,
+        "start": 1.49,
+        "end": 5.55
+       },
+       "clipOnly": true
       },
       {
        "key": "2:8",
@@ -1478,7 +1653,14 @@
        ],
        "note": "الواو في «يقول» حرف مد، فتُمدّ حركتين.",
        "lead": false,
-       "trail": true
+       "trail": true,
+       "audio": {
+        "src": "https://cdn.islamic.network/quran/audio/128/ar.husary/15.mp3",
+        "dur": 17.74,
+        "start": 2.8,
+        "end": 6.93
+       },
+       "clipOnly": false
       },
       {
        "key": "2:11",
@@ -1509,7 +1691,14 @@
        ],
        "note": "الياء في «قيل» حرف مد، فتُمدّ حركتين.",
        "lead": false,
-       "trail": true
+       "trail": true,
+       "audio": {
+        "src": "https://cdn.islamic.network/quran/audio/128/ar.husary/18.mp3",
+        "dur": 16.72,
+        "start": 0.91,
+        "end": 4.88
+       },
+       "clipOnly": false
       }
      ],
      "links": [
@@ -1524,6 +1713,12 @@
        "what": "شرح تحفة الأطفال · الحلقة ٦، وفيها المدود",
        "url": "https://faqieh.com/ar/media/231791",
        "site": "فقيه"
+      },
+      {
+       "who": "الشيخ أحمد عامر",
+       "what": "المد الطبيعي · من السلسلة الميسرة لتعليم التجويد",
+       "url": "https://midad.com/lesson/142647",
+       "site": "مداد"
       }
      ],
      "quiz": [
@@ -1625,7 +1820,14 @@
        ],
        "note": "الألف في «جاء» بعدها همزة في الكلمة نفسها، فتُمدّ وجوبًا.",
        "lead": true,
-       "trail": true
+       "trail": true,
+       "audio": {
+        "src": "https://cdn.islamic.network/quran/audio/128/ar.husary/536.mp3",
+        "dur": 76.96,
+        "start": 33.87,
+        "end": 38.65
+       },
+       "clipOnly": true
       },
       {
        "key": "2:20",
@@ -1668,7 +1870,14 @@
        ],
        "note": "الألف في «شاء» بعدها همزة في نفس الكلمة، مدّ متصل.",
        "lead": true,
-       "trail": true
+       "trail": true,
+       "audio": {
+        "src": "https://cdn.islamic.network/quran/audio/128/ar.husary/27.mp3",
+        "dur": 49.95,
+        "start": 23.76,
+        "end": 29.28
+       },
+       "clipOnly": true
       },
       {
        "key": "2:19",
@@ -1707,7 +1916,14 @@
        ],
        "note": "الألف في «السماء» بعدها همزة في نفس الكلمة، فتُمدّ وجوبًا.",
        "lead": false,
-       "trail": true
+       "trail": true,
+       "audio": {
+        "src": "https://cdn.islamic.network/quran/audio/128/ar.husary/26.mp3",
+        "dur": 39.76,
+        "start": 3.51,
+        "end": 9.23
+       },
+       "clipOnly": true
       }
      ],
      "links": [
@@ -1722,6 +1938,12 @@
        "what": "شرح تحفة الأطفال · الحلقة ٦، وفيها المدود",
        "url": "https://faqieh.com/ar/media/231791",
        "site": "فقيه"
+      },
+      {
+       "who": "الشيخ أحمد عامر",
+       "what": "المد المنفصل والمد المتصل · من السلسلة الميسرة لتعليم التجويد",
+       "url": "https://midad.com/lesson/142648",
+       "site": "مداد"
       }
      ],
      "quiz": [
@@ -1809,7 +2031,14 @@
        ],
        "note": "المد في آخر «بما» والهمز في أول «أنزل»، فالمد منفصل.",
        "lead": false,
-       "trail": true
+       "trail": true,
+       "audio": {
+        "src": "https://cdn.islamic.network/quran/audio/128/ar.husary/11.mp3",
+        "dur": 22.23,
+        "start": 2.85,
+        "end": 8.17
+       },
+       "clipOnly": false
       },
       {
        "key": "2:21",
@@ -1836,7 +2065,14 @@
        ],
        "note": "المد في آخر «يا» والهمز في «أيها»، مدّ منفصل.",
        "lead": false,
-       "trail": true
+       "trail": true,
+       "audio": {
+        "src": "https://cdn.islamic.network/quran/audio/128/ar.husary/28.mp3",
+        "dur": 21.81,
+        "start": 0.0,
+        "end": 5.67
+       },
+       "clipOnly": false
       },
       {
        "key": "108:1",
@@ -1859,7 +2095,14 @@
        ],
        "note": "المد في آخر «إنا» والهمز في «أعطيناك»، فالمد منفصل.",
        "lead": false,
-       "trail": false
+       "trail": false,
+       "audio": {
+        "src": "https://cdn.islamic.network/quran/audio/128/ar.husary/6205.mp3",
+        "dur": 9.01,
+        "start": 0.0,
+        "end": 4.82
+       },
+       "clipOnly": false
       }
      ],
      "links": [
@@ -1874,6 +2117,12 @@
        "what": "شرح تحفة الأطفال · الحلقة ٦، وفيها المدود",
        "url": "https://faqieh.com/ar/media/231791",
        "site": "فقيه"
+      },
+      {
+       "who": "الشيخ أحمد عامر",
+       "what": "المد المنفصل والمد المتصل · من السلسلة الميسرة لتعليم التجويد",
+       "url": "https://midad.com/lesson/142648",
+       "site": "مداد"
       }
      ],
      "quiz": [
@@ -1964,7 +2213,14 @@
        ],
        "note": "الألف في «الضالين» بعدها لام ساكنة سكونًا أصليًا، فتُمدّ ست حركات.",
        "lead": true,
-       "trail": false
+       "trail": false,
+       "audio": {
+        "src": "https://cdn.islamic.network/quran/audio/128/ar.husary/7.mp3",
+        "dur": 15.02,
+        "start": 6.58,
+        "end": 15.02
+       },
+       "clipOnly": false
       },
       {
        "key": "69:1",
@@ -1979,7 +2235,14 @@
        ],
        "note": "الألف في «الحاقة» بعدها قاف ساكنة، مدّ لازم كلمي مثقل.",
        "lead": false,
-       "trail": false
+       "trail": false,
+       "audio": {
+        "src": "https://cdn.islamic.network/quran/audio/128/ar.husary/5324.mp3",
+        "dur": 5.22,
+        "start": 0.0,
+        "end": 5.22
+       },
+       "clipOnly": false
       },
       {
        "key": "2:1",
@@ -1994,7 +2257,14 @@
        ],
        "note": "«الم»: مدّ لازم حرفي، لأن اللام حرف مدّ بعدها ميم ساكنة.",
        "lead": false,
-       "trail": false
+       "trail": false,
+       "audio": {
+        "src": "https://cdn.islamic.network/quran/audio/128/ar.husary/8.mp3",
+        "dur": 9.98,
+        "start": 0.0,
+        "end": 9.0
+       },
+       "clipOnly": false
       }
      ],
      "links": [
@@ -2009,6 +2279,12 @@
        "what": "شرح تحفة الأطفال · الحلقة ٦، وفيها المدود",
        "url": "https://faqieh.com/ar/media/231791",
        "site": "فقيه"
+      },
+      {
+       "who": "الشيخ أحمد عامر",
+       "what": "المد اللازم · من السلسلة الميسرة لتعليم التجويد",
+       "url": "https://midad.com/lesson/142649",
+       "site": "مداد"
       }
      ],
      "quiz": [
@@ -2125,7 +2401,14 @@
        ],
        "note": "القاف في «قد» ساكنة، فتُقلقل، والقلقلة تزيد عند الوقف.",
        "lead": true,
-       "trail": true
+       "trail": true,
+       "audio": {
+        "src": "https://cdn.islamic.network/quran/audio/128/ar.husary/67.mp3",
+        "dur": 42.89,
+        "start": 16.86,
+        "end": 22.58
+       },
+       "clipOnly": true
       },
       {
        "key": "3:176",
@@ -2168,7 +2451,14 @@
        ],
        "note": "الجيم في «يجعل» ساكنة في وسط الكلمة، فتُقلقل قلقة خفيفة.",
        "lead": true,
-       "trail": true
+       "trail": true,
+       "audio": {
+        "src": "https://cdn.islamic.network/quran/audio/128/ar.husary/469.mp3",
+        "dur": 36.68,
+        "start": 20.68,
+        "end": 24.89
+       },
+       "clipOnly": true
       },
       {
        "key": "17:14",
@@ -2195,7 +2485,14 @@
        ],
        "note": "القاف في «اقرأ» ساكنة، فتُقلقل، وهي في أول الكلمة.",
        "lead": false,
-       "trail": true
+       "trail": true,
+       "audio": {
+        "src": "https://cdn.islamic.network/quran/audio/128/ar.husary/2043.mp3",
+        "dur": 12.51,
+        "start": 0.0,
+        "end": 3.41
+       },
+       "clipOnly": false
       }
      ],
      "links": [
@@ -2203,6 +2500,12 @@
        "who": "أيمن رشدي سويد",
        "what": "القلقلة · من سلسلة صفات الحروف",
        "url": "https://midad.com/lesson/108021",
+       "site": "مداد"
+      },
+      {
+       "who": "الشيخ أحمد عامر",
+       "what": "حكم القلقلة · من السلسلة الميسرة لتعليم التجويد",
+       "url": "https://midad.com/lesson/142654",
        "site": "مداد"
       }
      ],
@@ -2320,7 +2623,14 @@
        ],
        "note": "الحاء والميم والدال حروف مستفلة، فتُنطق مرققة.",
        "lead": false,
-       "trail": false
+       "trail": false,
+       "audio": {
+        "src": "https://cdn.islamic.network/quran/audio/128/ar.husary/2.mp3",
+        "dur": 6.35,
+        "start": 0.0,
+        "end": 3.27
+       },
+       "clipOnly": false
       },
       {
        "key": "1:1",
@@ -2347,7 +2657,14 @@
        ],
        "note": "لام لفظ الجلالة جاء قبلها كسر، فتُرقّق.",
        "lead": false,
-       "trail": false
+       "trail": false,
+       "audio": {
+        "src": "https://cdn.islamic.network/quran/audio/128/ar.husary/1.mp3",
+        "dur": 5.22,
+        "start": 0.0,
+        "end": 3.15
+       },
+       "clipOnly": false
       },
       {
        "key": "3:195",
@@ -2390,7 +2707,14 @@
        ],
        "note": "الراء في «ذكر» ساكنة بعد كسر، فتُرقّق.",
        "lead": true,
-       "trail": true
+       "trail": true,
+       "audio": {
+        "src": "https://cdn.islamic.network/quran/audio/128/ar.husary/488.mp3",
+        "dur": 96.26,
+        "start": 16.41,
+        "end": 20.93
+       },
+       "clipOnly": true
       }
      ],
      "links": [
@@ -2507,7 +2831,14 @@
        ],
        "note": "الخاء حرف استعلاء، فتُفخّم.",
        "lead": false,
-       "trail": true
+       "trail": true,
+       "audio": {
+        "src": "https://cdn.islamic.network/quran/audio/128/ar.husary/36.mp3",
+        "dur": 33.41,
+        "start": 1.74,
+        "end": 5.73
+       },
+       "clipOnly": true
       },
       {
        "key": "4:40",
@@ -2546,7 +2877,14 @@
        ],
        "note": "الظاء حرف استعلاء وإطباق، فتفخيمها أقوى.",
        "lead": false,
-       "trail": true
+       "trail": true,
+       "audio": {
+        "src": "https://cdn.islamic.network/quran/audio/128/ar.husary/533.mp3",
+        "dur": 19.17,
+        "start": 1.42,
+        "end": 5.38
+       },
+       "clipOnly": false
       },
       {
        "key": "1:7",
@@ -2577,7 +2915,14 @@
        ],
        "note": "الضاد حرف استعلاء وإطباق، وهي من أقوى حروف التفخيم.",
        "lead": true,
-       "trail": false
+       "trail": false,
+       "audio": {
+        "src": "https://cdn.islamic.network/quran/audio/128/ar.husary/7.mp3",
+        "dur": 15.02,
+        "start": 6.58,
+        "end": 15.02
+       },
+       "clipOnly": false
       }
      ],
      "links": [
@@ -2688,7 +3033,14 @@
        ],
        "note": "الراء في «رب» مفتوحة، فتُفخّم.",
        "lead": false,
-       "trail": false
+       "trail": false,
+       "audio": {
+        "src": "https://cdn.islamic.network/quran/audio/128/ar.husary/2.mp3",
+        "dur": 6.35,
+        "start": 1.15,
+        "end": 4.71
+       },
+       "clipOnly": false
       },
       {
        "key": "2:49",
@@ -2731,7 +3083,14 @@
        ],
        "note": "الراء في «فرعون» ساكنة بعد كسر، فتُرقّق.",
        "lead": false,
-       "trail": true
+       "trail": true,
+       "audio": {
+        "src": "https://cdn.islamic.network/quran/audio/128/ar.husary/56.mp3",
+        "dur": 39.89,
+        "start": 5.0,
+        "end": 9.47
+       },
+       "clipOnly": true
       },
       {
        "key": "11:17",
@@ -2774,7 +3133,14 @@
        ],
        "note": "الراء في «مرية» مكسورة، فتُرقّق.",
        "lead": true,
-       "trail": true
+       "trail": true,
+       "audio": {
+        "src": "https://cdn.islamic.network/quran/audio/128/ar.husary/1490.mp3",
+        "dur": 49.08,
+        "start": 33.51,
+        "end": 38.05
+       },
+       "clipOnly": true
       }
      ],
      "links": [
@@ -2880,7 +3246,14 @@
        ],
        "note": "قبل لام الجلالة ضم في «هو»، فتُفخّم.",
        "lead": false,
-       "trail": true
+       "trail": true,
+       "audio": {
+        "src": "https://cdn.islamic.network/quran/audio/128/ar.husary/2178.mp3",
+        "dur": 15.46,
+        "start": 2.04,
+        "end": 6.73
+       },
+       "clipOnly": false
       },
       {
        "key": "19:30",
@@ -2919,7 +3292,14 @@
        ],
        "note": "قبل لام الجلالة ضم في «عبدُ»، فتُفخّم.",
        "lead": false,
-       "trail": true
+       "trail": true,
+       "audio": {
+        "src": "https://cdn.islamic.network/quran/audio/128/ar.husary/2280.mp3",
+        "dur": 12.77,
+        "start": 2.16,
+        "end": 6.11
+       },
+       "clipOnly": false
       },
       {
        "key": "1:1",
@@ -2946,7 +3326,14 @@
        ],
        "note": "قبل لام الجلالة كسر في «بسمِ»، فتُرقّق.",
        "lead": false,
-       "trail": false
+       "trail": false,
+       "audio": {
+        "src": "https://cdn.islamic.network/quran/audio/128/ar.husary/1.mp3",
+        "dur": 5.22,
+        "start": 0.0,
+        "end": 3.15
+       },
+       "clipOnly": false
       }
      ],
      "links": [
@@ -3051,7 +3438,14 @@
        ],
        "note": "الحاء حرف قمري، فننطق لام «ال» ظاهرة.",
        "lead": false,
-       "trail": false
+       "trail": false,
+       "audio": {
+        "src": "https://cdn.islamic.network/quran/audio/128/ar.husary/2.mp3",
+        "dur": 6.35,
+        "start": 0.0,
+        "end": 3.27
+       },
+       "clipOnly": false
       },
       {
        "key": "1:1",
@@ -3078,7 +3472,14 @@
        ],
        "note": "الراء حرف شمسي، فندغم اللام في الراء ولا ننطقها.",
        "lead": false,
-       "trail": false
+       "trail": false,
+       "audio": {
+        "src": "https://cdn.islamic.network/quran/audio/128/ar.husary/1.mp3",
+        "dur": 5.22,
+        "start": 0.15,
+        "end": 4.16
+       },
+       "clipOnly": false
       },
       {
        "key": "2:3",
@@ -3121,7 +3522,14 @@
        ],
        "note": "الصاد حرف شمسي، فتُدغم اللام فيه.",
        "lead": false,
-       "trail": false
+       "trail": false,
+       "audio": {
+        "src": "https://cdn.islamic.network/quran/audio/128/ar.husary/10.mp3",
+        "dur": 16.14,
+        "start": 5.93,
+        "end": 10.19
+       },
+       "clipOnly": false
       }
      ],
      "links": [
@@ -3129,6 +3537,12 @@
        "who": "أيمن رشدي سويد",
        "what": "لام التعريف: اللام الشمسية والقمرية · من سلسلة كيف تقرأ القرآن",
        "url": "https://midad.com/video/3674",
+       "site": "مداد"
+      },
+      {
+       "who": "الشيخ أحمد عامر",
+       "what": "حكم اللام الساكنة · من السلسلة الميسرة لتعليم التجويد",
+       "url": "https://midad.com/lesson/142656",
        "site": "مداد"
       }
      ],
