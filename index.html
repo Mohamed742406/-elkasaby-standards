@@ -1755,7 +1755,7 @@ function openSpecHelp() {
     src += '<div class="help-src"><span>دليل القصبي</span><em>' + (pages || 'الملف المرفوع') + '</em></div>';
     if (code === 'ASTM C173/C173M-16' || code === 'ASTM C231/C231M-17a') {
         var quizHref = (code === 'ASTM C173/C173M-16') ? 'quiz/c173.html' : 'quiz/c231.html';
-        src += '<a class="help-src" href="' + quizHref + '" style="text-decoration:none"><span>📝 اختبر نفسك</span><em>' + (code === 'ASTM C173/C173M-16' ? '٧٢ سؤال' : '٣٩ سؤال') + ' مربوطين بالبنود</em></a>';
+        src += '<a class="help-src" href="' + quizHref + '" style="text-decoration:none"><span>📝 اختبر نفسك</span><em>' + (code === 'ASTM C173/C173M-16' ? '٧٤ سؤال' : '٥٨ سؤال') + ' مربوطين بالبنود</em></a>';
     }
     if (hasSummary) {
         src += '<div class="help-src"><span>الملخص العربي</span><a href="' + summaryHref(stableId(code)) + '" target="_blank" rel="noopener">افتح PDF</a></div>';
@@ -2559,7 +2559,7 @@ function openDetail(file) {
     try{
         var isQ1=(file.code==='ASTM C173/C173M-16'), isQ2=(file.code==='ASTM C231/C231M-17a');
         var qh=isQ1?'quiz/c173.html':(isQ2?'quiz/c231.html':'#');
-        var qn=isQ1?'٧٢ سؤال':(isQ2?'٣٩ سؤال':'');
+        var qn=isQ1?'٧٤ سؤال':(isQ2?'٥٨ سؤال':'');
         var qf=document.getElementById('quizFab');
         if(qf){ qf.style.display=(isQ1||isQ2)?'inline-block':'none'; qf.href=qh; qf.textContent='📝 بنك الأسئلة'+(qn?' — '+qn:''); }
     }catch(e){}
@@ -2575,7 +2575,7 @@ function openDetail(file) {
         + '<h3 class="d-text" style="font-size:1.15rem;font-weight:700;margin-bottom:.875rem;">' + titleHtml(file.title) + '</h3>'
         + '<p class="d-text2" style="color:#6b7280;line-height:1.7;margin-bottom:1.25rem;">' + iso(file.desc) + '</p>'
         + editionPair(file.code)
-        + (INFOGRAPHICS[file.code] ? '<div style="margin-bottom:1.25rem;border-radius:.875rem;overflow:hidden;border:1px solid #e5e7eb;box-shadow:0 2px 8px rgba(0,0,0,.07)"><img src="'+INFOGRAPHICS[file.code]+'" alt="إنفوجرافيك '+file.code+'" style="width:100%;display:block;cursor:zoom-in;" onclick="this.style.transform=this.style.transform?\'\':\' scale(1.5)\';this.style.transition=\'transform .3s\';this.style.zIndex=\'10\';this.style.position=\'relative\'"/><div style="text-align:center;font-size:.7rem;color:#9ca3af;padding:.4rem;">📊 ملخص بصري للمواصفة — اضغط للتكبير</div></div>' : '')
+        + (INFOGRAPHICS[file.code] ? '<div style="margin-bottom:1.25rem;border-radius:.875rem;overflow:hidden;border:1px solid #e5e7eb;box-shadow:0 2px 8px rgba(0,0,0,.07)"><img src="'+INFOGRAPHICS[file.code]+'" alt="إنفوجرافيك '+file.code+'" loading="lazy" onerror="this.parentNode.style.display=\'none\'" style="width:100%;display:block;cursor:zoom-in;" onclick="this.style.transform=this.style.transform?\'\':\' scale(1.5)\';this.style.transition=\'transform .3s\';this.style.zIndex=\'10\';this.style.position=\'relative\'"/><div style="text-align:center;font-size:.7rem;color:#9ca3af;padding:.4rem;">📊 ملخص بصري للمواصفة — اضغط للتكبير</div></div>' : '')
         + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:.625rem;margin-bottom:1.25rem;">'
         + '<div class="d-inner-bg" style="background:#f9fafb;padding:.75rem;border-radius:.75rem;"><div style="font-size:.7rem;color:#9ca3af;margin-bottom:.2rem;">نوع الكود</div><div class="d-text" style="font-weight:700;">' + file.group + '</div></div>'
         + '<div class="d-inner-bg" style="background:#f9fafb;padding:.75rem;border-radius:.75rem;"><div style="font-size:.7rem;color:#9ca3af;margin-bottom:.2rem;">الموضوع</div><div class="d-text" style="font-weight:700;">' + icon + ' ' + file.topic + '</div></div>'
@@ -2585,7 +2585,7 @@ function openDetail(file) {
         + '<button class="btn-primary" onclick="openCommentModal(\'' + fn + '\',\'' + fc + '\',\'' + ft + '\');closeModal(\'detailModal\');" style="padding:.875rem;border-radius:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:.4rem;">⬇️ تحميل الملف</button>'
         + '<button class="d-action-btn" onclick="openShare(\'' + fc + '\',\'' + ft + '\',\'' + fn + '\');closeModal(\'detailModal\');" style="padding:.875rem;border-radius:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:.4rem;border:2px solid #d1d5db;background:transparent;color:#4b5563;cursor:pointer;">↗️ مشاركة</button>'
         + '</div>'
-        + ((file.code === 'ASTM C173/C173M-16' || file.code === 'ASTM C231/C231M-17a') ? '<a href="quiz/' + (file.code === 'ASTM C173/C173M-16' ? 'c173' : 'c231') + '.html" style="margin-bottom:.625rem;padding:.875rem;border-radius:.75rem;font-weight:800;display:flex;align-items:center;justify-content:center;gap:.4rem;text-decoration:none;border:2px solid #16a34a;color:#15803d;background:#f0fdf4;">📝 اختبر نفسك — ' + (file.code === 'ASTM C173/C173M-16' ? '٧٢' : '٣٩') + ' سؤال على المواصفة</a>' : '')
+        + ((file.code === 'ASTM C173/C173M-16' || file.code === 'ASTM C231/C231M-17a') ? '<a href="quiz/' + (file.code === 'ASTM C173/C173M-16' ? 'c173' : 'c231') + '.html" style="margin-bottom:.625rem;padding:.875rem;border-radius:.75rem;font-weight:800;display:flex;align-items:center;justify-content:center;gap:.4rem;text-decoration:none;border:2px solid #16a34a;color:#15803d;background:#f0fdf4;">📝 اختبر نفسك — ' + (file.code === 'ASTM C173/C173M-16' ? '٧٤' : '٥٨') + ' سؤال على المواصفة</a>' : '')
         + summarySlot(file.code)
         + (file.alsoFiles ? file.alsoFiles.map(function(v){
             var vfn = v.fileName.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
