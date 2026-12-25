@@ -1423,7 +1423,8 @@ function rptInit(){
   var note=document.getElementById('rptNote');
   if(note){
     note.classList.toggle('ok',any);
-    note.textContent=any?'بيطبع المعلَّم بس، وبيانات المشروع والعميل والعينة بتظهر مرة واحدة فوق.':'علّم على اختبار واحد على الأقل.';
+    var ready=false; try{ ready=(s.g&&stepHasData('gradation'))||(s.a&&stepHasData('atterberg'))||(s.p&&stepHasData('proctor')); }catch(e){ ready=true; }
+    note.textContent=!any?'علّم على اختبار واحد على الأقل.':(ready?'بيطبع تقرير كل تبويب كامل بنمطه، ورا بعض في مستند واحد، وبيانات المشروع والعينة مرة واحدة فوق.':'لسه مفيش نتايج محسوبة — احسب النتايج في التبويبات الأول، وبعدها اطبع التقرير.');
   }
 }
 if(document.readyState!=='loading') setTimeout(rptInit,0); else document.addEventListener('DOMContentLoaded',rptInit);
