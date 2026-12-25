@@ -2143,7 +2143,7 @@ function displayFiles(list, q) {
         var card = document.createElement('div');
         card.className = 'file-card d-card fade-in' + (badge ? ' has-ribbon' : '');
         card.style.animationDelay = (i * 0.035) + 's';
-        card.innerHTML = badge + (CARD_THUMBS[file.code] ? '<a href="'+CARD_THUMBS[file.code]+'" target="_blank" rel="noopener" title="إنفوجرافيك '+file.code+'" style="display:block;margin:0 0 .8rem;border-radius:.75rem;overflow:hidden;border:1px solid #e5e7eb;background:#f8fafc;"><img src="'+CARD_THUMBS[file.code]+'" alt="إنفوجرافيك '+file.code+'" loading="lazy" style="width:100%;height:190px;object-fit:cover;object-position:top center;display:block;"></a>' : '')
+        card.innerHTML = badge + (CARD_THUMBS[file.code] ? '<a href="'+CARD_THUMBS[file.code]+'" target="_blank" rel="noopener" title="إنفوجرافيك '+file.code+'" style="display:block;margin:0 0 .8rem;border-radius:.75rem;overflow:hidden;border:1px solid #e5e7eb;background:#f8fafc;"><img src="'+CARD_THUMBS[file.code]+'" alt="إنفوجرافيك '+file.code+'" loading="lazy" style="width:100%;aspect-ratio:3/4;height:auto;object-fit:cover;display:block;"></a>' : '')
             + '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.75rem;">'
             + '<span class="code-chip" dir="ltr" style="background:#eff6ff;color:#1E3A8A;padding:.2rem .6rem;border-radius:.5rem;font-weight:700;font-family:monospace;font-size:.78rem;border:1px solid #bfdbfe;">' + chipText(file.code) + '</span>'
             + ''
