@@ -1470,14 +1470,144 @@ function rptSection(t,title){
   return head+rptKV(kv)+note+'</section>';
 }
 
+function _b64(str){ return btoa(unescape(encodeURIComponent(str))); }
+function _esc(str){ return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function platReport(t){
+  var f=document.getElementById('f-'+t); if(!f||!f.contentDocument) return null;
+  var w=f.contentWindow, d=f.contentDocument, node=null;
+  try{ if(!(t==='gradation' && w.__cap && w.__cap.length>800)) _prepPlatform(t); }catch(e){}
+  if(t==='gradation' && w.__cap && w.__cap.length>800){
+    var cap=w.__cap;
+    var mm=cap.match(/<body[^>]*>([\s\S]*)<\/body>/i);
+    var sty=''; var re=/<style[^>]*>([\s\S]*?)<\/style>/gi, m2;
+    while((m2=re.exec(cap))){ sty+=m2[1]+'\n'; }
+    var body0=mm?mm[1]:cap;
+    var sg=Math.min(718/794, 950/1060), Hg=Math.ceil(1060*sg)+6;
+    var html0='<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>'+sty+'</style>'
+      +'<style>html,body{margin:0;background:#fff}body{width:718px;overflow:hidden}'
+      +'.__w{width:794px;height:1060px;transform-origin:top right;transform:scale('+sg+')}</style></head>'
+      +'<body><div class="__w">'+body0+'</div></body></html>';
+    return {html:html0, h:Hg, w:794, s:sg};
+  }
+  if(t==='gradation') node=d.getElementById('a4Report');
+  else if(t==='atterberg') node=d.getElementById('reportWrapper');
+  else if(t==='proctor') node=d.getElementById('reportOverlay1557')||d.getElementById('reportOverlay698');
+  if(!node) return null;
+  var st=node.style, prev=[st.display, st.visibility, st.position, st.left, st.top], forced=false;
+  if(!node.offsetHeight || w.getComputedStyle(node).display==='none'){
+    st.display='block'; st.visibility='hidden'; st.position='absolute'; st.left='-12000px'; st.top='0'; forced=true;
+  }
+  var W=node.scrollWidth||node.offsetWidth||794;
+  var H=node.scrollHeight||node.offsetHeight||1000;
+  var clone=node.cloneNode(true);
+  if(forced){ clone.style.display='block'; clone.style.visibility='visible'; clone.style.position='static'; clone.style.left='auto'; clone.style.top='auto'; }
+  var si=node.querySelectorAll('input,select,textarea'), di=clone.querySelectorAll('input,select,textarea');
+  for(var i=0;i<di.length;i++){
+    var src=si[i], el=di[i], v=src?(src.value||''):'';
+    var sp=d.createElement('span'); sp.textContent=v; sp.style.cssText='font:inherit;color:inherit';
+    if(el.parentNode) el.parentNode.replaceChild(sp, el);
+  }
+  Array.prototype.forEach.call(clone.querySelectorAll('button,.btn,.btn-calc,.no-print'), function(b){ if(b.parentNode) b.parentNode.removeChild(b); });
+  if(t==='atterberg' && w.__png){
+    var pmap={'flowChartReport':w.__png.flow2||w.__png.flow,'plasticityChartReport':w.__png.plast2||w.__png.plast};
+    Array.prototype.forEach.call(clone.querySelectorAll('canvas'), function(cv){
+      var u=pmap[cv.id]; if(u){ var im2=d.createElement('img'); im2.src=u; im2.style.cssText='max-width:100%;height:auto'; if(cv.parentNode) cv.parentNode.replaceChild(im2, cv); }
+    });
+  }
+  var sc=node.querySelectorAll('canvas'), dc=clone.querySelectorAll('canvas');
+  for(var j=0;j<dc.length;j++){
+    try{ var u=sc[j].toDataURL('image/png'); if(u && u.length>4000){ var img=d.createElement('img'); img.src=u; img.style.cssText='max-width:100%;height:auto'; if(dc[j].parentNode) dc[j].parentNode.replaceChild(img, dc[j]); } }catch(e){}
+  }
+  st.display=prev[0]; st.visibility=prev[1]; st.position=prev[2]; st.left=prev[3]; st.top=prev[4];
+  try{ if(t==='proctor' && typeof w.closeReport1557==='function' && !prev[0]) w.closeReport1557(); }catch(e){}
+  var css='';
+  Array.prototype.forEach.call(d.querySelectorAll('style'), function(x){ css+=x.textContent+'\n'; });
+  var TW=718, S=Math.min(1, TW/W), H2=Math.ceil(H*S)+8;
+  if(H2>880){ S=Math.min(S, 870/H); H2=Math.ceil(H*S)+6; }
+  var html='<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>'+css+'</style>'
+    +'<style>html,body{margin:0;background:#fff}body{height:'+H2+'px;overflow:hidden}'
+    +'.__w{width:'+W+'px;height:'+H+'px;transform-origin:top right;transform:scale('+S+')}</style></head>'
+    +'<body><div class="__w">'+clone.outerHTML+'</div></body></html>';
+  return {html:html, h:H2, w:W, s:S};
+}
+function rptFull(t,title){
+  var r=platReport(t);
+  if(!r) return '<section class="rp-sec"><div class="rp-h"><span class="rp-n">'+title.n+'</span><h2>'+title.t+'</h2><span class="rp-code">'+title.c+'</span></div>'
+    +'<div class="rp-miss">التقرير مش جاهز — احسب النتايج في التبويب الأول.</div></section>';
+  return '<section class="pgwrap"><div class="pgcap">تقرير '+title.n+' — '+title.t+'</div>'
+    +'<iframe class="pgf" style="height:'+r.h+'px" srcdoc="'+_esc(r.html)+'"></iframe></section>';
+}
+
+function _snap(w,cv){
+  try{ if(!cv) return '';
+    if(w.Chart && w.Chart.getChart){ var ch=w.Chart.getChart(cv); if(ch){ try{ ch.options.animation=false; ch.resize(); ch.update('none'); if(ch.render) ch.render(); }catch(e){} } }
+    var u=cv.toDataURL('image/png'); return (u&&u.length>4000)?u:'';
+  }catch(e){ return ''; }
+}
+function _prepPlatform(t){
+  var f=document.getElementById('f-'+t); if(!f||!f.contentWindow) return;
+  var w=f.contentWindow;
+  if(t!=='gradation' && w.__prepped) return;
+  if(t!=='gradation') w.__prepped=1;
+  try{
+    var el=f;
+    while(el && el!==document.body){
+      var cs=window.getComputedStyle(el);
+      if(cs && (cs.display==='none'||cs.visibility==='hidden')){
+        el.style.setProperty('display','block','important');
+        el.style.setProperty('visibility','visible','important');
+      }
+      el=el.parentElement;
+    }
+  }catch(e){}
+  try{ if(!w.__printHooked){ w.__printHooked=1; w.print=function(){}; } }catch(e){}
+  try{
+    if(t==='gradation'){
+      w.__cap='';
+      w.open=function(){ return {document:{open:function(){},write:function(h){ w.__cap+=h; },close:function(){}}, focus:function(){}, print:function(){}, closed:false}; };
+      if(typeof w.printReport==='function') w.printReport();
+    } else if(t==='atterberg'){
+      w.__png={};
+      try{ w.switchTab(3); }catch(e){}
+      setTimeout(function(){
+        try{ w.__png.flow=_snap(w, w.document.getElementById('flowChartTab3')); }catch(e){}
+        try{ w.switchTab(4); }catch(e){}
+        setTimeout(function(){
+          try{ w.__png.plast=_snap(w, w.document.getElementById('plasticityTab4')); }catch(e){}
+          try{ w.switchTab(5); }catch(e){}
+          setTimeout(function(){
+            try{ w.__png.flow2=_snap(w, w.document.getElementById('flowChartReport')); }catch(e){}
+            try{ w.__png.plast2=_snap(w, w.document.getElementById('plasticityChartReport')); }catch(e){}
+          }, 600);
+        }, 600);
+      }, 600);
+    } else if(t==='proctor'){
+      if(typeof w.buildReport1557==='function') w.buildReport1557();
+      if(typeof w.forceChartRender==='function') w.forceChartRender('1557');
+      setTimeout(function(){
+        var u=_snap(w, w.document.getElementById('proctorChart1557'));
+        w.__pngP=u||'';
+        var im=w.document.getElementById('rp-chartImg');
+        if(u&&im){ try{ im.src=u; }catch(e){} }
+      }, 700);
+    }
+  }catch(e){}
+}
 function openCombinedReport(){
+  var s=rptSel();
+  if(s.g) _prepPlatform('gradation');
+  if(s.a) _prepPlatform('atterberg');
+  if(s.p) _prepPlatform('proctor');
+  setTimeout(_buildCombinedReport, 3200);
+}
+function _buildCombinedReport(){
   var s=rptSel();
   if(!(s.g||s.a||s.p)){ flash('علّم على اختبار واحد على الأقل'); return; }
   try{ refreshResults(); }catch(e){}
   var secs='';
-  if(s.g) secs+=rptSection('gradation',{n:'1',t:'التدرج الحبيبي — D6913',c:'D6913'});
-  if(s.a) secs+=rptSection('atterberg',{n:'2',t:'حدود أتربيرج — D4318',c:'D4318'});
-  if(s.p) secs+=rptSection('proctor',{n:'3',t:'البروكتور — D1557 / D698',c:'D1557'});
+  if(s.g) secs+=rptFull('gradation',{n:'1',t:'التدرج الحبيبي — D6913',c:'D6913'});
+  if(s.a) secs+=rptFull('atterberg',{n:'2',t:'حدود أتربيرج — D4318',c:'D4318'});
+  if(s.p) secs+=rptFull('proctor',{n:'3',t:'البروكتور — D1557 / D698',c:'D1557'});
   var meta=[
     ST.code?['كود العينة',ST.code]:null,
     ST.project?['المشروع',ST.project]:null,
@@ -1489,6 +1619,12 @@ function openCombinedReport(){
     +'<table class="rp-meta"><tbody>'
     + meta.map(function(m){ return '<tr><th>'+m[0]+'</th><td>'+m[1]+'</td></tr>'; }).join('')
     +'</tbody></table>';
+  var cover='<section class="pgcover"><div class="cov-band"><div class="rp-logo">منصة القصبي<span>دليل الأكواد الهندسية</span></div>'
+    +'<div class="cov-t"><h1>تقرير اختبارات التربة</h1><p>تقرير مجمّع — '+meta.length+' بيان</p></div></div>'
+    +'<table class="rp-meta"><tbody>'
+    + meta.map(function(m){ return '<tr><th>'+m[0]+'</th><td>'+m[1]+'</td></tr>'; }).join('')
+    +'</tbody></table>'
+    +'<div class="cov-list">'+[s.g?'١ — التدرج الحبيبي (D6913)':null,s.a?'٢ — حدود أتربيرج (D4318)':null,s.p?'٣ — البروكتور (D1557 / D698)':null].filter(Boolean).map(function(x){return '<div>'+x+'</div>';}).join('')+'</div></section>';
   var sign='<div class="rp-sign"><div><span>الفني</span><i></i></div><div><span>مراجع الجودة</span><i></i></div><div><span>خاتم المعمل</span><i></i></div></div>';
   var doc='<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
     +'<title>'+(ST.code||'تقرير مجمّع')+'</title>'
@@ -1504,6 +1640,7 @@ function openCombinedReport(){
     +'.rp-meta{width:100%;border-collapse:collapse;margin-bottom:8px}'
     +'.rp-meta th{background:#f3f4f6;text-align:right;font-size:10px;padding:4px 6px;border:1px solid #e5e7eb;width:18%;color:#374151}'
     +'.rp-meta td{font-size:10px;padding:4px 6px;border:1px solid #e5e7eb;font-weight:700}'
++'.pgcover{page-break-after:always;padding-top:24mm}.cov-band{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #1E3A8A;padding-bottom:8px;margin-bottom:12px}.cov-t{text-align:left}.cov-t h1{font-size:22px;margin:0;color:#111827}.cov-t p{margin:2px 0 0;font-size:10px;color:#6b7280}.cov-list{margin-top:14px;display:grid;gap:6px;font-size:11px;font-weight:700;color:#1E3A8A}.cov-list div{background:#eef2ff;border:1px solid #dbeafe;border-radius:6px;padding:6px 10px}'+'.pgwrap{page-break-inside:auto;margin:0 0 6px}'+'.pgwrap+.pgwrap{page-break-before:always}'+'.pgcap{font-size:9px;font-weight:800;color:#1E3A8A;background:#eef2ff;padding:3px 6px;border-radius:4px;margin-bottom:3px}'+'.pgf{width:100%;border:0;display:block;background:#fff}'
     +'.rp-sec{page-break-inside:auto;margin-bottom:10px}'
     +'.rp-sec+.rp-sec{page-break-before:always}'
     +'.rp-h{display:flex;align-items:center;gap:6px;background:#1E3A8A;color:#fff;border-radius:6px;padding:4px 8px;margin-bottom:6px}'
@@ -1521,12 +1658,12 @@ function openCombinedReport(){
   +'.rp-k span{display:block;font-size:8.5px;color:#6b7280;font-weight:700;margin-bottom:2px}'
   +'.rp-k b{font-size:12px;color:#1E3A8A;font-weight:900}'
   +'.rp-note{font-size:9px;color:#374151;background:#eff6ff;border:1px solid #dbeafe;border-radius:6px;padding:5px 8px;margin-top:4px}'
-    +'.rp-sign{display:flex;gap:10px;margin-top:12px;page-break-inside:avoid}'
+    +'.rp-sign{display:flex;gap:10px;margin-top:6px;page-break-inside:avoid}'
     +'.rp-sign div{flex:1;border:1px solid #e5e7eb;border-radius:6px;padding:6px;text-align:center}'
     +'.rp-sign span{font-size:9px;color:#6b7280;font-weight:700}'
-    +'.rp-sign i{display:block;height:26px;border-bottom:1px dashed #d1d5db;margin-top:4px}'
+    +'.rp-sign i{display:block;height:18px;border-bottom:1px dashed #d1d5db;margin-top:2px}'
     +'@media print{.rp-sec+.rp-sec{page-break-before:always}}'
-    +'</style></head><body>'+head+secs+sign+'</body></html>';
+    +'</style></head><body>'+cover+secs+sign+'</body></html>';
 
   __REPORTED=true; updateStepper();
   try{ window.__rptDoc=doc; }catch(e){}
