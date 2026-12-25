@@ -1055,7 +1055,7 @@ body.dark .pages-chip { background:rgba(34,197,94,.12); color:#86efac; border-co
             </div>
             <select id="sortSelect" onchange="searchFiles()" class="d-input"
                 style="padding:.875rem 1rem;border:2px solid #e5e7eb;border-radius:.75rem;font-size:.875rem;outline:none;background:#fff;font-weight:700;min-width:160px;cursor:pointer;">
-                <option value="default">📋 الترتيب الافتراضي</option>
+                <option value="default">📋 الترتيب الافتراضي (الأحدث أولاً)</option>
                 <option value="newest">🆕 الأحدث أولاً</option>
                 <option value="mostDownloaded">🔥 الأكثر تحميلاً</option>
                 <option value="alpha">🔤 أبجدي</option>
@@ -1337,9 +1337,9 @@ body.dark .pages-chip { background:rgba(34,197,94,.12); color:#86efac; border-co
 <!-- ══ JS ══ -->
 <script>
 var files = [
-    {code:"ASTM C805",title:"اختبار رقم الارتداد للخرسانة المتصلدة بمطرقة الارتداد — الشميدت هامر (Rebound Number of Hardened Concrete)",desc:"دليل ASTM C805/C805M-25 بيشرح اختبار رقم الارتداد (الشميدت هامر) خطوة بخطوة: تجهيز السطح بالحجر الساحج، عشر قراءات في كل منطقة اختبار بمسافات لا تقل عن 25 مم بين النقاط و50 مم من الحواف، حساب المتوسط واستبعاد القراءة اللي بتفرق أكتر من 6.0 وحدة، معامل تصحيح اتجاه الجهاز، وتقرير النتائج، وإزاي تبني علاقة ارتباط بين رقم الارتداد ومقاومة الضغط من الكورات. الاختبار غير متلف والرقم الناتج مؤشر مقارن مش مقاومة مباشرة.",group:"ASTM",topic:"خرسانة",fileName:"ASTM C805-Mo.elkasaby.pdf",pages:19,dateAdded:"2026-12",strip:"🆕 اختبار غير متلف — 19 صفحة شرح + ملخص عربي + إنفوجرافيك"},
     {code:"ASTM C173/C173M-16",title:"نسبة الهواء في الخرسانة الطازجة — الطريقة الحجمية (Volumetric Air Content)",desc:"دليل ASTM C173/C173M-16 بيشرح قياس نسبة الهواء في الخرسانة الطازجة بالطريقة الحجمية خطوة بخطوة: وعاء القياس والجزء العلوي بالعنق المدرج والغطاء المحكم وقضيب الدمك وقضيب التسوية والشاكوش والكحول، ومعايرة الوعاء والجزء العلوي، وأخذ العينة والنخل الرطب على منخل 25 مم، والدمك والتسوية والقلب والرج، وقراية قاع الهلال وتصحيح الكحول وعدد الأكواب المعايرة، والحساب والتقرير والدقة والانحياز. ومعاه مخطط انسيابي متعاد رسمه بالعربي في الملخص.",group:"ASTM",topic:"خرسانة",fileName:"ASTM C173-C173M-16-Mo.elkasaby.pdf",isNew:true,pages:34,dateAdded:"2026-12",strip:"💨 اختبار الهواء بالحجم — 34 صفحة شرح + ملخص عربي 13 صفحة"},
     {code:"ASTM C231/C231M-17a",title:"نسبة الهواء في الخرسانة الطازجة — طريقة الضغط (Pressure Method)",desc:"دليل ASTM C231/C231M-17a بيشرح قياس نسبة الهواء في الخرسانة الطازجة بطريقة الضغط خطوة بخطوة: جهاز النوع A (عنق مدرج ونزول مية) وجهاز النوع B (غرفة هوا وعداد مدرج)، والمعايرة وضغوط التشغيل، ومعامل تصحيح الركام وطريقة تعيينه، وأخذ العينة وتجهيزها، وخطوات الاختبار للنوعين، والحساب والتقرير والدقة والانحياز.",group:"ASTM",topic:"خرسانة",fileName:"ASTM C231-C231M-17a-Mo.elkasaby.pdf",isNew:true,pages:42,dateAdded:"2026-12",strip:"💨 اختبار الهواء بالضغط — 42 صفحة شرح + ملخص عربي 10 صفحات"},
+    {code:"ASTM C805",title:"اختبار رقم الارتداد للخرسانة المتصلدة بمطرقة الارتداد — الشميدت هامر (Rebound Number of Hardened Concrete)",desc:"دليل ASTM C805/C805M-25 بيشرح اختبار رقم الارتداد (الشميدت هامر) خطوة بخطوة: تجهيز السطح بالحجر الساحج، عشر قراءات في كل منطقة اختبار بمسافات لا تقل عن 25 مم بين النقاط و50 مم من الحواف، حساب المتوسط واستبعاد القراءة اللي بتفرق أكتر من 6.0 وحدة، معامل تصحيح اتجاه الجهاز، وتقرير النتائج، وإزاي تبني علاقة ارتباط بين رقم الارتداد ومقاومة الضغط من الكورات. الاختبار غير متلف والرقم الناتج مؤشر مقارن مش مقاومة مباشرة.",group:"ASTM",topic:"خرسانة",fileName:"ASTM C805-Mo.elkasaby.pdf",pages:19,dateAdded:"2026-12",strip:"🆕 اختبار غير متلف — 19 صفحة شرح + ملخص عربي + إنفوجرافيك"},
     {code:"BS 7263-1",title:"البلاطات والبردورات والقنوات والحواف والأرباع الخرسانية سابقة الصب (Precast Concrete Flags, Kerbs, Channels, Edgings and Quadrants - Part 1: Specification)",desc:"مواصفة BS 7263-1:1990 هي مرجع البلاطات والبردورات والقنوات والحواف والأرباع الخرسانية سابقة الصب: المقاسات والتفاوتات المسموحة، ومواد الخلطة ونسبة الهواء المحبوس، ومقاومة الانحناء والامتصاص، وإزاي تستلم الشحنة في المصنع أو الموقع وترفض اللي مش مطابق.",group:"BS",topic:"خرسانة",fileName:"BS 7263-1-1990.Mo.elkasaby.pdf",isNew:true,pages:67,dateAdded:"2026-12"},
     {code:"ASTM C109/C109M-23",title:"اختبار مقاومة الضغط لمونة الأسمنت الهيدروليكي باستخدام مكعبات 50 مم (Compressive Strength of Hydraulic Cement Mortars - 2-in. or 50-mm Cube Specimens)",desc:"دليل ASTM C109/C109M-23 بيشرح إزاي تختبر مقاومة الضغط لمونة الأسمنت الهيدروليكي على مكعبات 50 مم، من تحضير العينات لحد الكسر وحساب النتيجة، بشرح خطوة خطوة تمشي عليه في المعمل.",group:"ASTM",topic:"أسمنت",fileName:"ASTM_C109-Mo.elkasaby.pdf",pages:80,dateAdded:"2026-12",strip:"🤝 أُضيفت بناءً على طلب الزملاء — 80 صفحة"},
     {code:"ASTM D4541-22",title:"اختبار قوة الاقتلاع لالتصاق الطلاءات باستخدام أجهزة الالتصاق المحمولة (Pull-Off Strength of Coatings Using Portable Adhesion Testers)",desc:"دليل ASTM D4541-22 (يوليو 2022) بيشرح إزاي تقيس قوة التصاق نظام الطلاء بالأسطح المعدنية بطريقة الاقتلاع بجهاز محمول، خطوة بخطوة من تجهيز السطح لحد قراءة النتيجة.",group:"ASTM",topic:"طلاءات",fileName:"ASTM_D4541-Mo.elkasaby.pdf",pages:76,dateAdded:"2026-12",strip:"🤝 أُضيفت بناءً على طلب الزملاء — 76 صفحة"},
@@ -2143,7 +2143,7 @@ function displayFiles(list, q) {
         var card = document.createElement('div');
         card.className = 'file-card d-card fade-in' + (badge ? ' has-ribbon' : '');
         card.style.animationDelay = (i * 0.035) + 's';
-        card.innerHTML = badge + (CARD_THUMBS[file.code] ? '<a href="'+CARD_THUMBS[file.code]+'" target="_blank" rel="noopener" title="إنفوجرافيك '+file.code+'" style="display:block;margin:0 0 .8rem;border-radius:.75rem;overflow:hidden;border:1px solid #e5e7eb;background:#f8fafc;"><img src="'+CARD_THUMBS[file.code]+'" alt="إنفوجرافيك '+file.code+'" loading="lazy" style="width:100%;aspect-ratio:3/4;height:auto;object-fit:cover;display:block;"></a>' : '')
+        card.innerHTML = badge
             + '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.75rem;">'
             + '<span class="code-chip" dir="ltr" style="background:#eff6ff;color:#1E3A8A;padding:.2rem .6rem;border-radius:.5rem;font-weight:700;font-family:monospace;font-size:.78rem;border:1px solid #bfdbfe;">' + chipText(file.code) + '</span>'
             + ''
@@ -2183,6 +2183,8 @@ function filterTopic(topic) {
     searchFiles();
 }
  
+function byDateAdded(a,b){ var da=a.dateAdded||'', db=b.dateAdded||''; if (db!==da) return db<da?-1:1; return 0; }
+
 function searchFiles() {
     var q    = document.getElementById('searchInput').value.toLowerCase().trim();
     var sort = document.getElementById('sortSelect').value;
@@ -2200,7 +2202,7 @@ function searchFiles() {
     if (sort==='newest')         filtered.sort(function(a,b){ var da=a.dateAdded||'', db=b.dateAdded||''; if (db!==da) return db<da?-1:1; return Number(!!b.isNew && editionOf(b.code).status !== 'withdrawn') - Number(!!a.isNew && editionOf(a.code).status !== 'withdrawn'); });
     else if (sort==='mostDownloaded') filtered.sort(function(a,b){ return (b.isHot?1:0)-(a.isHot?1:0); });
     else if (sort==='alpha')     filtered.sort(function(a,b){ return a.code.localeCompare(b.code); });
-    else { filtered.sort(function(a,b){ return (b.pinned?1:0)-(a.pinned?1:0); }); }
+    else { filtered.sort(byDateAdded); }
  
     var labels = [];
     if (currentCategory!=='all') labels.push(currentCategory);
@@ -2228,10 +2230,6 @@ function resetFilters() {
 }
  
 // ── Detail Modal ───────────────────────
-var CARD_THUMBS = {
-    'ASTM C173/C173M-16': 'images/ASTM C173_infographic.webp',
-    'ASTM C231/C231M-17a': 'images/ASTM C231_infographic.webp'
-};
 var INFOGRAPHICS = {
     'ASTM C173/C173M-16': 'images/ASTM C173_infographic.webp',
     'ASTM C231/C231M-17a': 'images/ASTM C231_infographic.webp',
@@ -2589,7 +2587,7 @@ window.addEventListener('DOMContentLoaded', function(){
         if (searchEl) { searchEl.value = urlQ; }
         searchFiles();
     } else {
-        displayFiles(files);
+        displayFiles(files.slice().sort(byDateAdded));
     }
     renderSummariesSection();
     // Deep link: open modal directly
