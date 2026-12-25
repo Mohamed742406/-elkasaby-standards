@@ -320,6 +320,35 @@ body.dark .pages-chip { background:rgba(34,197,94,.12); color:#86efac; border-co
   #searchInput { font-size:.85rem !important; text-overflow:ellipsis; }
   #scrollTopBtn { width:44px !important; height:44px !important; font-size:1rem !important; }
 }
+
+/* ══ SPEC HELP SHEET ══ */
+.help-wrap{position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(2px);z-index:1200;display:none;align-items:flex-end;justify-content:center;}
+.help-wrap.open{display:flex;}
+.help-sheet{background:#fff;width:100%;max-width:32rem;max-height:88vh;overflow-y:auto;border-radius:1.25rem 1.25rem 0 0;
+  box-shadow:0 -12px 40px rgba(15,23,42,.35);padding:.6rem 1.1rem 1.1rem;animation:helpUp .22s ease;}
+@keyframes helpUp{from{transform:translateY(24px);opacity:.6}to{transform:translateY(0);opacity:1}}
+@media(min-width:640px){.help-wrap{align-items:center;}.help-sheet{border-radius:1.25rem;max-height:82vh;padding:1rem 1.4rem 1.2rem;}}
+.help-grab{width:2.6rem;height:4px;border-radius:99px;background:#d1d5db;margin:.15rem auto .55rem;}
+@media(min-width:640px){.help-grab{display:none;}}
+.help-head{display:flex;align-items:center;gap:.55rem;margin-bottom:.8rem;}
+.help-q{width:1.65rem;height:1.65rem;border-radius:50%;background:#1E3A8A;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.95rem;}
+.help-title{flex:1;font-size:.92rem;font-weight:800;color:#1f2937;}
+.help-x{background:none;border:none;color:#9ca3af;font-size:1rem;cursor:pointer;padding:.2rem .3rem;}
+.help-sec{margin-bottom:.75rem;}
+.help-sec-t{font-size:.84rem;font-weight:800;color:#1E3A8A;display:flex;align-items:center;gap:.4rem;margin-bottom:.45rem;}
+.help-step{display:flex;gap:.5rem;margin-bottom:.35rem;font-size:.78rem;color:#374151;line-height:1.65;}
+.help-step b{flex:0 0 1.15rem;height:1.15rem;border-radius:50%;background:#eff6ff;color:#1E3A8A;font-size:.68rem;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:.15rem;}
+.help-src{display:flex;justify-content:space-between;align-items:center;gap:.6rem;background:#f8fafc;border:1px solid #e5e7eb;border-radius:.6rem;padding:.42rem .6rem;margin-bottom:.3rem;}
+.help-src span{font-size:.76rem;font-weight:700;color:#1f2937;}
+.help-src em{font-style:normal;font-size:.68rem;color:#6b7280;text-align:left;}
+.help-src a{font-size:.68rem;font-weight:800;color:#1E3A8A;text-decoration:none;border:1px solid #bfdbfe;border-radius:.4rem;padding:.1rem .4rem;}
+.help-warn{background:#fffbeb;border:1px solid #fde68a;border-radius:.65rem;padding:.55rem .7rem;font-size:.72rem;color:#92400e;line-height:1.7;}
+.help-warn b{color:#b45309;}
+body.dark .help-sheet{background:#1f2937;}
+body.dark .help-title{color:#f3f4f6;}
+body.dark .help-step{color:#d1d5db;}
+body.dark .help-src{background:#111827;border-color:#374151;}
+body.dark .help-src span{color:#f3f4f6;}
 </style>
 
     <!-- ── PWA Manifest ── -->
@@ -1293,10 +1322,34 @@ body.dark .pages-chip { background:rgba(34,197,94,.12); color:#86efac; border-co
     </div>
 </footer>
  
+<!-- ══ SHEET: مساعدة المواصفة ══ -->
+<div id="helpSheet" class="help-wrap" onclick="if(event.target===this)closeSpecHelp()">
+  <div class="help-sheet" role="dialog" aria-modal="true" aria-label="مساعدة المواصفة">
+    <div class="help-grab"></div>
+    <div class="help-head">
+      <span class="help-q">؟</span>
+      <span class="help-title" id="helpTitle">مساعدة</span>
+      <button class="help-x" onclick="closeSpecHelp()" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="help-body">
+      <div class="help-sec">
+        <div class="help-sec-t">🧭 طريقة الاستخدام</div>
+        <div id="helpSteps"></div>
+      </div>
+      <div class="help-sec">
+        <div class="help-sec-t">📚 المصادر والمراجع</div>
+        <div id="helpSources"></div>
+      </div>
+      <div class="help-warn"><b>⚠️ تنبيه</b> — المرجع الرسمي والملزم هو نص الكود الإنجليزي، والترجمة والشرح مجهود شخصي للتيسير التعليمي.</div>
+    </div>
+  </div>
+</div>
+
 <!-- ══ MODAL: Detail ══ -->
 <div id="detailModal" class="modal-wrap" onclick="if(event.target===this)closeModal('detailModal')">
     <div class="d-modal" style="background:#fff;border-radius:1rem;max-width:32rem;width:100%;padding:2rem;box-shadow:0 20px 60px rgba(0,0,0,.3);position:relative;max-height:90vh;overflow-y:auto;">
         <button onclick="closeModal('detailModal')" style="position:absolute;top:1rem;left:1rem;background:none;border:none;color:#9ca3af;font-size:1.2rem;cursor:pointer;width:2rem;height:2rem;">✕</button>
+        <button onclick="openSpecHelp()" id="helpFab" title="مساعدة ومصادر" style="position:absolute;top:.95rem;left:3.1rem;background:#eff6ff;border:1px solid #bfdbfe;color:#1E3A8A;font-weight:800;font-size:.78rem;cursor:pointer;border-radius:.6rem;padding:.32rem .6rem;font-family:inherit;">؟ مساعدة</button>
         <div id="modalContent"></div>
     </div>
 </div>
@@ -1521,6 +1574,45 @@ function copyDeepLink(code) {
         document.body.removeChild(ta);
     }
 }
+
+
+// ══ SPEC HELP SHEET (طريقة الاستخدام + المصادر + تنبيه) ══
+function openSpecHelp() {
+    var f = window.__curFile;
+    if (!f) return;
+    var code = f.code;
+    var pub = (typeof editionOf === 'function') ? editionOf(code) : {};
+    var publisher = pub.designation || (pub.status === 'withdrawn' ? code : '');
+    var hasSummary = !!(typeof SUMMARY_IDS !== 'undefined' && SUMMARY_IDS[stableId(code)]);
+    var hasInfo = !!(typeof INFOGRAPHICS !== 'undefined' && INFOGRAPHICS[code]);
+    setEl('helpTitle', 'مساعدة — ' + code);
+    var pages = f.pages ? (f.pages + ' صفحة') : '';
+    var steps = ''
+        + '<div class="help-step"><b>١</b><span>افتح «معاينة الملف» أو نزّل الدليل' + (pages ? ' (' + pages + ')' : '') + '، وابدأ من فهرس الملف في أوله للوصول للبند اللي محتاجه.</span></div>'
+        + '<div class="help-step"><b>٢</b><span>كل بند فيه أربع حاجات: النص الإنجليزي، والترجمة، والشرح بالعامية، ومثال عملي — وخلاصة آخر البند.</span></div>'
+        + '<div class="help-step"><b>٣</b><span>' + (hasSummary ? 'نزّل «الملخص العربي» للمراجعة السريعة، والمخطط الانسيابي في آخر الملخص.' : (hasInfo ? 'شوف الإنفوجرافيك في صفحة المواصفة لملخص بصري سريع.' : 'استخدم فهرس الملف للتنقل بين البنود.')) + '</span></div>';
+    document.getElementById('helpSteps').innerHTML = steps;
+    var src = '<div class="help-src"><span><bdi dir="ltr">' + code + '</bdi></span><em>النص الأصلي — الإصدار اللي عندنا</em></div>';
+    if (publisher && publisher !== code) {
+        src += '<div class="help-src"><span><bdi dir="ltr">' + publisher + '</bdi></span><em>الأحدث عند الناشر</em></div>';
+    }
+    src += '<div class="help-src"><span>دليل القصبي</span><em>' + (pages || 'الملف المرفوع') + '</em></div>';
+    if (hasSummary) {
+        src += '<div class="help-src"><span>الملخص العربي</span><a href="' + summaryHref(stableId(code)) + '" target="_blank" rel="noopener">افتح PDF</a></div>';
+    }
+    if (hasInfo) {
+        src += '<div class="help-src"><span>إنفوجرافيك المواصفة</span><a href="' + INFOGRAPHICS[code] + '" target="_blank" rel="noopener">افتح الصورة</a></div>';
+    }
+    document.getElementById('helpSources').innerHTML = src;
+    document.getElementById('helpSheet').classList.add('open');
+}
+function closeSpecHelp() {
+    var el = document.getElementById('helpSheet');
+    if (el) el.classList.remove('open');
+}
+document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') closeSpecHelp();
+});
 
 // ─── Related Files ────────────────────────────
 var RELATED = {
@@ -2303,6 +2395,7 @@ var INFOGRAPHICS = {
 };
 
 function openDetail(file) {
+    window.__curFile = file;
     if(typeof addToRecent==="function") addToRecent(file.code);
     var icon = TOPIC_ICONS[file.topic] || '📄';
     var fn = file.fileName.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
