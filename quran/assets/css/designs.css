@@ -1,0 +1,158 @@
+/* ============ أربعة تصاميم لصفحة القراءة ============ */
+
+/* ---------- 1) صفحة المصحف الورقي ---------- */
+html[data-design="1"] body{background:#e3d8bd}
+html[data-design="1"] .topbar,
+html[data-design="1"] .subbar,
+html[data-design="1"] .progress,
+html[data-design="1"] .toolbar{display:none !important}
+html[data-design="1"] .app{height:100dvh}
+html[data-design="1"] .stage{padding:0 !important;background:#e3d8bd}
+html[data-design="1"] .mushaf{
+  width:100% !important;height:100% !important;border-radius:0 !important;
+  background:
+    radial-gradient(circle at 18% 12%,rgba(255,255,255,.55),transparent 45%),
+    radial-gradient(circle at 82% 88%,rgba(210,190,150,.35),transparent 50%),
+    #f8f0db;
+  box-shadow:none !important;
+  border:9px solid #e3d8bd;
+}
+html[data-design="1"] .mushaf::before{
+  inset:0;border:2px solid #a9853d;border-radius:0;opacity:.85;
+}
+html[data-design="1"] .mushaf::after{
+  inset:5px;border:1px solid #a9853d;opacity:.5;border-radius:0;
+}
+html[data-design="1"] .mushaf-band{
+  height:34px;padding:0 26px;font-size:10.5px;color:#8a6a2f;
+  border-bottom:1px solid rgba(169,133,61,.35);
+  margin:9px 9px 0;
+}
+html[data-design="1"] .band-surah{
+  font-family:'Amiri Quran',serif;font-size:14px;color:#7a5c26;letter-spacing:.02em;
+  padding:2px 14px;border:1px solid rgba(169,133,61,.5);border-radius:999px;background:rgba(255,252,240,.6);
+}
+html[data-design="1"] .mushaf-inner{top:52px;bottom:40px;left:26px;right:26px;line-height:2.05}
+html[data-design="1"] .mushaf-foot{bottom:14px;font-size:11px;color:#7a5c26;gap:10px}
+html[data-design="1"] .pg-orn{width:22px;background:rgba(169,133,61,.55)}
+html[data-design="1"] .anum{border-color:rgba(169,133,61,.6);color:#8a6a2f}
+html[data-design="1"] .hdr{color:#8a6a2f}
+html[data-design="1"] .wd.hl,html[data-design="1"] .anum.hl{background:rgba(169,133,61,.14);box-shadow:none}
+
+/* ---------- 2) أبيض حديث بخط كبير ---------- */
+html[data-design="2"]{--bg:#ffffff;--paper:#ffffff;--surface:#ffffff;--ink:#111418;--ink2:#8b9299;--line:#eceef0;--accent:#111418;--accent-soft:rgba(17,20,24,.06)}
+html[data-design="2"] body{background:#fff}
+html[data-design="2"] .topbar{
+  background:#fff;border-bottom:none;box-shadow:none;padding:calc(10px + env(safe-area-inset-top)) 16px 2px;
+}
+html[data-design="2"] .topbar .icon-btn{color:#9aa0a6}
+html[data-design="2"] .surah-btn{font-size:14px;font-weight:600;color:#111418;justify-content:flex-start}
+html[data-design="2"] .surah-btn svg{display:none}
+html[data-design="2"] .subbar{background:#fff;border-bottom:none;font-size:10px;color:#a6acb2;padding:0 16px 6px}
+html[data-design="2"] .stage{padding:4px 18px 0;overflow:auto;place-items:start stretch}
+html[data-design="2"] .mushaf{
+  width:100% !important;height:auto !important;min-height:100%;
+  background:#fff;box-shadow:none !important;border-radius:0;
+}
+html[data-design="2"] .mushaf::before,html[data-design="2"] .mushaf::after{display:none}
+html[data-design="2"] .mushaf-band{display:none}
+html[data-design="2"] .mushaf-inner{
+  position:static !important;display:block !important;padding:10px 0 96px;
+  font-family:'Hafs','Amiri Quran',serif;font-size:25px;line-height:2.15;
+  overflow:visible;
+}
+html[data-design="2"] .ln{
+  white-space:normal !important;text-align:right !important;text-align-last:right !important;
+  margin:0 0 14px;direction:rtl;
+}
+html[data-design="2"] .ln.short{text-align:right !important;text-align-last:right !important}
+html[data-design="2"] .ln.flow{display:block;width:100%}
+html[data-design="2"] .ln.flow .anum{white-space:nowrap}
+html[data-design="2"] .mushaf-foot{display:none}
+html[data-design="2"] .progress{display:none}
+html[data-design="2"] .toolbar{
+  position:fixed;inset-inline:18px;bottom:calc(14px + env(safe-area-inset-bottom));
+  background:rgba(255,255,255,.92);backdrop-filter:blur(10px);
+  border:1px solid #eef0f2;border-radius:18px;padding:6px 10px;
+  box-shadow:0 12px 30px -18px rgba(0,0,0,.35);
+}
+html[data-design="2"] .tool{color:#7b8288;font-size:10px;min-width:64px}
+html[data-design="2"] .tool.play{background:#111418;width:46px;height:46px;min-width:46px;box-shadow:none}
+html[data-design="2"] .anum{
+  border:1px solid #dfe3e7;color:#8b9299;background:#fafbfc;
+  width:24px;height:24px;font-size:11px;margin:0 2px 0 6px;
+  vertical-align:middle;display:inline-flex;
+}
+
+/* ---------- 3) غامق للقراءة بالليل ---------- */
+html[data-design="3"]{--bg:#0a0e12;--paper:#0e141a;--surface:#0e141a;--ink:#e9e3d4;--ink2:#8d949c;--line:#1c242c;--gold:#d4af6a;--gold-soft:rgba(212,175,106,.28);--accent:#d4af6a;--accent-soft:rgba(212,175,106,.14)}
+html[data-design="3"] body{background:#0a0e12}
+html[data-design="3"] .topbar{background:#0a0e12;border-bottom:none;box-shadow:none;padding:calc(10px + env(safe-area-inset-top)) 14px 4px}
+html[data-design="3"] .topbar .icon-btn{color:#8d949c}
+html[data-design="3"] .surah-btn{color:#e9e3d4;font-size:15px}
+html[data-design="3"] .subbar{background:#0a0e12;border-bottom:none;color:#7c848c;font-size:10px}
+html[data-design="3"] .stage{padding:6px 12px 0}
+html[data-design="3"] .mushaf{
+  background:#0e141a;border-radius:6px;
+  box-shadow:0 0 0 1px rgba(212,175,106,.35),0 0 40px -18px rgba(212,175,106,.25) !important;
+}
+html[data-design="3"] .mushaf::before{inset:4px;border:1px solid rgba(212,175,106,.30);border-radius:3px}
+html[data-design="3"] .mushaf::after{inset:7px;border:1px solid rgba(212,175,106,.12);border-radius:2px}
+html[data-design="3"] .mushaf-band{color:#8d949c}
+html[data-design="3"] .band-surah{color:#d4af6a}
+html[data-design="3"] .mushaf-foot{color:#a98f5c}
+html[data-design="3"] .pg-orn{background:rgba(212,175,106,.4)}
+html[data-design="3"] .anum{border-color:rgba(212,175,106,.5);color:#d4af6a}
+html[data-design="3"] .hdr{color:#d4af6a}
+html[data-design="3"] .progress{background:#141b22}
+html[data-design="3"] .progress span{background:#d4af6a}
+html[data-design="3"] .toolbar{background:#0a0e12;border-top:1px solid #161d24;box-shadow:none}
+html[data-design="3"] .tool{color:#7c848c}
+html[data-design="3"] .tool.play{background:#d4af6a;color:#0a0e12;box-shadow:none}
+html[data-design="3"] .wd.hl,html[data-design="3"] .anum.hl{background:rgba(212,175,106,.18);box-shadow:none}
+
+/* ---------- 4) ألوان منصته: كحلي وأخضر ---------- */
+html[data-design="4"]{--bg:#eef2f6;--paper:#ffffff;--surface:#ffffff;--ink:#0f172a;--ink2:#64748b;--line:#dbe3ec;--accent:#0f766e;--accent-soft:rgba(15,118,110,.10)}
+html[data-design="4"] body{background:#eef2f6}
+html[data-design="4"] .topbar{
+  background:#0b1220;border-bottom:none;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;
+  box-shadow:0 2px 10px rgba(11,18,32,.25);
+}
+html[data-design="4"] .topbar .icon-btn{color:#cbd5e1}
+html[data-design="4"] .surah-btn{color:#fff;font-size:15px;font-weight:700}
+html[data-design="4"] .surah-btn svg{color:#7dd3c0}
+html[data-design="4"] .logo-mini{
+  width:30px;height:30px;border-radius:8px;object-fit:contain;background:rgba(255,255,255,.08);padding:2px;flex:none;
+}
+html[data-design="4"] .subbar{background:#0f1e3d;border-bottom:none;color:#93a4bd;font-size:10px;padding:4px 16px 7px}
+html[data-design="4"] .subbar span:last-child{color:#7dd3c0;opacity:1}
+html[data-design="4"] .stage{padding:10px 12px 6px}
+html[data-design="4"] .mushaf{
+  background:#fff;border-radius:10px;
+  box-shadow:0 0 0 2px #0b1220,0 0 0 4px rgba(15,118,110,.35),0 14px 30px -18px rgba(11,18,32,.5) !important;
+}
+html[data-design="4"] .mushaf::before{inset:5px;border:1px solid rgba(15,118,110,.35);border-radius:6px}
+html[data-design="4"] .mushaf::after{display:none}
+html[data-design="4"] .mushaf-band{
+  height:30px;margin:5px 6px 0;border-radius:6px;background:#0b1220;color:#cbd5e1;padding:0 12px;
+}
+html[data-design="4"] .band-surah{color:#7dd3c0;font-weight:700;letter-spacing:.02em}
+html[data-design="4"] .band-juz{color:#93a4bd}
+html[data-design="4"] .mushaf-inner{top:44px;bottom:30px;left:14px;right:14px;line-height:1.95}
+html[data-design="4"] .mushaf-foot{color:#0f766e;font-weight:700}
+html[data-design="4"] .pg-orn{background:rgba(15,118,110,.4)}
+html[data-design="4"] .anum{border-color:rgba(15,118,110,.45);color:#0f766e}
+html[data-design="4"] .hdr{color:#0f766e}
+html[data-design="4"] .hdr::before,html[data-design="4"] .hdr::after{background:linear-gradient(to left,rgba(15,118,110,.35),transparent)}
+html[data-design="4"] .progress{background:#dbe3ec}
+html[data-design="4"] .progress span{background:#0f766e}
+html[data-design="4"] .toolbar{
+  background:#0b1220;border:none;border-radius:14px 14px 0 0;margin:0;
+  padding:8px 16px calc(10px + env(safe-area-inset-bottom));
+}
+html[data-design="4"] .tool{color:#93a4bd}
+html[data-design="4"] .tool.play{background:#0f766e;color:#fff;box-shadow:0 6px 16px -8px rgba(15,118,110,.9)}
+html[data-design="4"] .wd.hl,html[data-design="4"] .anum.hl{background:rgba(15,118,110,.14);box-shadow:none}
+
+.logo-mini{display:none}
+html[data-design="4"] .logo-mini{display:block}
