@@ -1475,7 +1475,7 @@ function _b64(str){ return btoa(unescape(encodeURIComponent(str))); }
 function _esc(str){ return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 var RPT_W={gradation:794,atterberg:900,proctor:900};
 function _stripBrand(root){
-  var bad=['منصة القصبي','دليل الأكواد','mohamedsd-lab'];
+  var bad=['منصة القصبي','دليل الأكواد','mohamedsd-lab','MATERIALS AND DESIGN'];
   var els=root.querySelectorAll('*');
   for(var i=els.length-1;i>=0;i--){
     var el=els[i]; if(el.children.length>2) continue;
@@ -1511,6 +1511,7 @@ function platReport(t){
     while((m2=re.exec(cap))){ css+=m2[1]+'\n'; }
     body=(mm?mm[1]:cap).replace(/Page\s*\d+\s*of\s*\d+/gi,'');
     body=body.replace(/<([a-z]+)[^>]*>[^<]*(?:mohamedsd-lab|Platform\s*:)[^<]*<\/\1>/gi,'');
+    body=body.replace(/MATERIALS AND DESIGN/gi,'');
   } else {
     if(t==='gradation') node=d.getElementById('a4Report');
     else if(t==='atterberg') node=d.getElementById('reportWrapper');
@@ -1742,7 +1743,7 @@ function _buildCombinedReport(){
     +'.pgcap{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#eef2ff;border-radius:4px;padding:4px 8px;margin-bottom:4px}'
     +'.pgcap b{font-size:10px;font-weight:800;color:#1E3A8A}'
     +'.pgcap span{font-size:8.5px;color:#6b7280;font-weight:700}'
-    +'.lh{margin:0 0 5px}.lh img{width:100%;height:auto;display:block}'
+    +'.lh{margin:0 0 5px}.lh img{width:100%;max-width:100%;height:auto;display:block}'
     +'.pgsc{position:relative;overflow:hidden;margin:0 auto}'
     +'.pgf{border:0;display:block;position:absolute;top:0;right:0;background:#fff}'
     +'.pgno{font-size:9px;color:#6b7280;text-align:center;margin-top:4px;border-top:1px solid #f3f4f6;padding-top:3px}'
