@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>اختبر نفسك — ASTM C478M | منصة القصبي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#f8fafc;color:#1f2937;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+.wrap{max-width:32rem;margin:0 auto;padding:1rem}
+.top{display:flex;align-items:center;gap:.6rem;padding:.9rem 0 .6rem}
+.top a{color:#1E3A8A;text-decoration:none;font-weight:800;font-size:.82rem}
+.badge{background:#eff6ff;color:#1E3A8A;font-size:.68rem;font-weight:800;padding:.2rem .55rem;border-radius:.5rem;margin-right:auto;font-family:monospace;direction:ltr}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:1rem;padding:1.1rem;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:1rem}
+h1{font-size:1.15rem;font-weight:900;color:#111827;line-height:1.5;margin-bottom:.35rem}
+.sub{font-size:.8rem;color:#6b7280;line-height:1.7}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:1rem 0}
+.stat{background:#f9fafb;border:1px solid #eef2f7;border-radius:.75rem;padding:.6rem .4rem;text-align:center}
+.stat b{display:block;font-size:1.1rem;color:#1E3A8A;font-weight:900}
+.stat span{font-size:.66rem;color:#6b7280}
+.btn{display:block;width:100%;background:#1E3A8A;color:#fff;border:0;border-radius:.8rem;padding:.9rem;font-family:inherit;font-weight:800;font-size:.95rem;cursor:pointer}
+.btn.ghost{background:transparent;color:#1E3A8A;border:2px solid #1E3A8A;margin-top:.6rem}
+.btn.small{padding:.6rem;font-size:.85rem}
+.sec-list{display:flex;flex-direction:column;gap:.4rem;margin-top:.9rem}
+.sec-row{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;padding:.45rem .6rem;background:#f9fafb;border-radius:.6rem}
+.sec-row b{color:#1E3A8A}
+/* question screen */
+.prog{height:.45rem;background:#e5e7eb;border-radius:9999px;overflow:hidden;margin:.2rem 0 .9rem}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#1E3A8A,#3b82f6);border-radius:9999px;transition:width .25s}
+.qmeta{display:flex;justify-content:space-between;font-size:.7rem;color:#6b7280;margin-bottom:.7rem}
+.qmeta .chip{background:#eff6ff;color:#1E3A8A;font-weight:800;padding:.15rem .55rem;border-radius:.45rem}
+.qtext{font-size:1rem;font-weight:800;line-height:1.8;color:#111827;margin-bottom:1rem}
+.opt{display:flex;align-items:flex-start;gap:.6rem;width:100%;text-align:right;background:#fff;border:2px solid #e5e7eb;border-radius:.8rem;padding:.8rem .9rem;margin-bottom:.6rem;font-family:inherit;font-size:.88rem;font-weight:600;color:#374151;cursor:pointer;line-height:1.7;transition:.15s}
+.opt .k{flex-shrink:0;width:1.5rem;height:1.5rem;border-radius:50%;background:#f3f4f6;color:#6b7280;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800}
+.opt.sel{border-color:#1E3A8A;background:#eff6ff}
+.opt.sel .k{background:#1E3A8A;color:#fff}
+.opt.ok{border-color:#16a34a;background:#f0fdf4}
+.opt.ok .k{background:#16a34a;color:#fff}
+.opt.bad{border-color:#dc2626;background:#fef2f2}
+.opt.bad .k{background:#dc2626;color:#fff}
+.num-in{width:100%;border:2px solid #e5e7eb;border-radius:.8rem;padding:.85rem;font-family:inherit;font-size:1rem;font-weight:800;text-align:center;outline:none;margin-bottom:.6rem}
+.num-in:focus{border-color:#1E3A8A}
+.feedback{margin-top:.4rem;border-radius:.8rem;padding:.8rem .9rem;font-size:.8rem;line-height:1.8;display:none}
+.feedback.show{display:block}
+.feedback.good{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534}
+.feedback.bad{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
+.feedback .src,.rev .meta a{display:inline-flex;align-items:center;gap:.25rem;margin-top:.4rem;font-size:.72rem;font-weight:800;color:#1E3A8A;text-decoration:none;background:#eff6ff;border:1px solid #bfdbfe;border-radius:.45rem;padding:.2rem .55rem}
+.feedback .src:active,.rev .meta a:active{background:#dbeafe}
+/* result */
+.score{text-align:center;padding:.6rem 0 .4rem}
+.score b{display:block;font-size:2.6rem;font-weight:900;color:#1E3A8A;line-height:1.2}
+.score span{font-size:.8rem;color:#6b7280}
+.bar{height:.6rem;background:#e5e7eb;border-radius:9999px;overflow:hidden;margin:.8rem 0}
+.bar i{display:block;height:100%;background:#16a34a}
+.rev{border-top:1px solid #f3f4f6;padding:.8rem 0;font-size:.82rem;line-height:1.8}
+.rev .qn{font-weight:900;color:#dc2626;font-size:.72rem}
+.rev .qt{font-weight:700;margin:.2rem 0 .35rem}
+.rev .ya{color:#dc2626}
+.rev .ca{color:#16a34a;font-weight:800}
+.rev .meta{font-size:.7rem;color:#6b7280;margin-top:.25rem}
+.rev .ex{font-size:.74rem;color:#4b5563;margin-top:.2rem}
+.hide{display:none!important}
+
+/* ===== ثيم موحّد: سؤال بنمط A (كروت واضحة) + نتيجة بنمط B (شريط كحلي + عمودين) ===== */
+body{background:#f1f5f9}
+.wrap{max-width:34rem}
+.card{border-radius:1.25rem;border:1px solid #dbe3ee;box-shadow:0 6px 24px rgba(30,58,138,.08)}
+.qtext{font-size:1.22rem;line-height:1.9;font-weight:900;color:#0f172a}
+.opt{border-width:2px;border-radius:1rem;padding:1rem 1.05rem;font-size:.98rem;font-weight:700;border-color:#e2e8f0;background:#fff}
+.opt .k{width:1.9rem;height:1.9rem;font-size:.85rem;background:#eef2ff;color:#1E3A8A}
+.opt.ok{background:#dcfce7;border-color:#16a34a;color:#14532d;box-shadow:0 0 0 3px rgba(22,163,74,.15)}
+.opt.ok .k{background:#16a34a;color:#fff}
+.opt.bad{background:#fee2e2;border-color:#dc2626;color:#7f1d1d;box-shadow:0 0 0 3px rgba(220,38,38,.15)}
+.opt.bad .k{background:#dc2626;color:#fff}
+.feedback{border-radius:1rem;font-size:.92rem;line-height:1.9;padding:1rem}
+.feedback.bad{background:#fef2f2;border:1.5px solid #fecaca;color:#7f1d1d}
+.feedback.good{background:#f0fdf4;border:1.5px solid #bbf7d0;color:#14532d}
+.feedback .src{font-size:.8rem;padding:.3rem .7rem}
+.rev{border-inline-start:5px solid #dc2626;border-radius:.9rem;background:#fff;padding:1rem;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+.rev .qn{font-size:.8rem;color:#b91c1c}
+.rev .ca{color:#15803d;font-weight:800}
+.rev .ya{color:#b91c1c;font-weight:700}
+#resultView .card{border:1px solid #cbd5e1;border-inline-start:6px solid #1E3A8A;border-radius:.85rem;box-shadow:none}
+#resultView .score{background:#1E3A8A;color:#fff;border-radius:.8rem;padding:1.1rem;margin:-1.1rem -1.1rem 1rem;display:flex;align-items:baseline;gap:.6rem;justify-content:center}
+#resultView .score b{color:#fff;font-size:3.4rem;line-height:1}
+#resultView .score span{color:#dbeafe;font-size:.85rem}
+#resultView .bar{background:#e2e8f0}
+#resultView .bar i{background:#22c55e}
+#secScore{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+#secScore .sec-row{background:#f8fafc;border:1px solid #e2e8f0;border-inline-start:4px solid #1E3A8A}
+
+
+.mt-hint{font-size:.74rem;color:#6b7280;margin-bottom:.7rem;line-height:1.6}
+.mt-row{display:flex;align-items:center;gap:.5rem;margin-bottom:.55rem}
+.mt-l{flex:1;font-size:.82rem;font-weight:700;color:#1f2937;line-height:1.6}
+.mt-s{flex:1;min-width:0;font-family:inherit;font-size:.78rem;font-weight:700;color:#1f2937;background:#fff;
+      border:2px solid #e5e7eb;border-radius:.6rem;padding:.55rem .45rem;outline:none}
+.mt-s:focus{border-color:#1E3A8A}
+.mt-s.ok{border-color:#16a34a;background:#f0fdf4;color:#166534}
+.mt-s.bad{border-color:#dc2626;background:#fef2f2;color:#991b1b}
+
+/* ── السؤال بعرض الشاشة على الفون ── */
+#quizView{display:flex;flex-direction:column}
+#quizView .card{display:flex;flex-direction:column}
+@media (max-width:520px){
+  .wrap{padding:.7rem .8rem 1.1rem}
+  #quizView{min-height:calc(100vh - 122px);justify-content:center;gap:.5rem}
+  #quizView .card{min-height:80vh;width:100%;padding:1.05rem 1rem 1.15rem;margin-bottom:0;justify-content:flex-start}
+  #fb:not(:empty){margin-bottom:3.4rem}
+  .qtext{font-size:1.16rem;line-height:1.95;margin-bottom:1.05rem}
+  .opt{padding:1.05rem .9rem;margin-bottom:.35rem;font-size:.97rem;line-height:1.75;gap:.7rem;align-items:center}
+  .opt .k{width:1.95rem;height:1.95rem;font-size:.92rem}
+  #qBody{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-evenly;gap:.15rem}
+  #nextBtn,.btn.small{padding:1rem;font-size:1rem;min-height:3.3rem}
+  #quizView #nextBtn{position:sticky;bottom:.5rem;box-shadow:0 8px 20px rgba(30,58,138,.28);z-index:6}
+  .btn{min-height:3.3rem;font-size:1rem;padding:1rem}
+  .mt-row{margin-bottom:.7rem}
+  .mt-l{font-size:.92rem}
+  .mt-s{padding:.75rem .5rem;font-size:.9rem}
+  .num-in{padding:1rem;font-size:1.1rem}
+}
+
+.feedback .src{display:flex!important;width:fit-content;margin-top:.5rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="../index.html">← المنصة</a>
+    <span class="badge">ASTM C478M</span>
+  </div>
+
+  <!-- START -->
+  <div id="startView">
+    <div class="card">
+      <h1>اختبر نفسك — غرف تفتيش خرسانية مسلحة سابقة الصب</h1>
+      <p class="sub">٦٧ سؤال على كل بنود دليل ASTM C478M (٩٤ صفحة). كل سؤال مربوط ببنده ورقم صفحته، وكل إجابة معاها شرح سطر واحد من النص.</p>
+      <div class="stats">
+        <div class="stat"><b id="stTotal">39</b><span>سؤال</span></div>
+        <div class="stat"><b id="stClauses">0</b><span>بند</span></div>
+        <div class="stat"><b>٩٤</b><span>صفحة</span></div>
+      </div>
+      <button class="btn" onclick="startQuiz()">ابدأ الأسئلة</button>
+      <div class="sec-list" id="secList"></div>
+    </div>
+  </div>
+
+  <!-- QUESTION -->
+  <div id="quizView" class="hide">
+    <div class="prog"><i id="progBar" style="width:0%"></i></div>
+    <div class="qmeta"><span id="qCounter">سؤال 1 من 39</span><span class="chip" id="qType">اختيار</span></div>
+    <div class="card">
+      <div class="qtext" id="qText"></div>
+      <div id="qBody"></div>
+      <div class="feedback" id="fb"></div>
+      <button class="btn small" id="nextBtn" style="margin-top:.8rem;display:none" onclick="nextQ()">السؤال اللي بعده</button>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="resultView" class="hide">
+    <div class="card">
+      <div class="score"><b id="scorePct">0%</b><span id="scoreLine"></span></div>
+      <div class="bar"><i id="scoreBar" style="width:0%"></i></div>
+      <div class="sec-list" id="secScore"></div>
+      <button class="btn" style="margin-top:1rem" onclick="reviewWrong()" id="revBtn">راجع أخطاءك</button>
+      <button class="btn ghost" onclick="retryWrong()" id="retryBtn">أعد الأسئلة الغلط بس</button>
+      <button class="btn ghost" onclick="restartAll()">من الأول</button>
+    </div>
+    <div id="reviewBox" class="card hide"></div>
+  </div>
+</div>
+
+<script>
+var DATA = [{"sec": "النطاق", "type": "اختيار", "q": "مواصفة C478M بتغطي إيه؟", "opts": ["الأسفلت", "متطلبات تصنيع وشراء منتجات تجميع وبناء غرف تفتيش خرسانية مسلحة سابقة الصب دائرية ورأسية ومنشآت الصرف والصرف الصحي والأعمال المائية", "المواسير الخرسانية", "الركام"], "ans": 1, "clause": "1.1", "page": 4, "ex": "البند 1.1: المواصفة بتغطي متطلبات تصنيع وشراء المنتجات المستخدمة في تجميع وبناء غرف تفتيش خرسانية مسلحة سابقة الصب دائرية ورأسية، والمنشآت المستخدمة في الصرف والصرف الصحي والأعمال المائية.", "n": 1}, {"sec": "النطاق", "type": "اختيار", "q": "الجزء الأول (Part I) من المواصفة بيغطي إيه؟", "opts": ["المتطلبات الخاصة بكل منتج", "المتطلبات العامة والمشتركة لكل منتج خرساني سابق الصب مشمول بالمواصفة (الأقسام 1 إلى 11)", "اختبارات الموقع", "التركيب"], "ans": 1, "clause": "1.2", "page": 4, "ex": "البند 1.2: الجزء الأول (الأقسام 1 إلى 11) يعرض المتطلبات العامة والمشتركة لكل منتج خرساني سابق الصب مشمول بالمواصفة.", "n": 2}, {"sec": "النطاق", "type": "اختيار", "q": "الجزء التاني (Part II) من المواصفة بيغطي إيه؟", "opts": ["المتطلبات العامة", "المتطلبات الخاصة بكل منتج من منتجات غرف التفتيش في أقسام منفصلة", "المواد", "العلامات"], "ans": 1, "clause": "1.3", "page": 5, "ex": "البند 1.3: الجزء التاني يعرض المتطلبات الخاصة بكل منتج من منتجات غرف التفتيش في أقسام منفصلة.", "n": 3}, {"sec": "النطاق", "type": "اختيار", "q": "المواصفة بتشمل متطلبات الردم أو علاقة حمل الموقع بمتطلبات مقاومة المنتجات؟", "opts": ["آه", "لا، هي مواصفة تصنيع وشراء بس، ومش شاملة متطلبات الردم ولا علاقة ظروف الحمل الميداني بمتطلبات مقاومة منتجات غرفة التفتيش وملحقاتها", "آه في الملاحق", "آه للقواعد بس"], "ans": 1, "clause": "NOTE 2", "page": 6, "ex": "ملاحظة 2: المواصفة مواصفة تصنيع وشراء فقط، ومش شاملة متطلبات الردم ولا العلاقة بين ظروف الحمل الميداني ومتطلبات مقاومة منتجات غرفة التفتيش وملحقاتها.", "n": 4}, {"sec": "المراجع", "type": "اختيار", "q": "كود البناء ومتطلبات الخرسانة المسلحة المرجعي في المواصفة هو؟", "opts": ["C497M", "ACI 318", "ACI 211", "AASHTO T 30"], "ans": 1, "clause": "2.2", "page": 9, "ex": "البند 2.2: المعيار المرجعي هو ACI 318 (كود البناء ومتطلبات الخرسانة المسلحة)، وهو الكود الأمريكي للخرسانة.", "n": 5}, {"sec": "المراجع", "type": "اختيار", "q": "طرق اختبار المواسير الخرسانية ومقاطع غرف التفتيش والبلاط هي؟", "opts": ["C494/C494M", "C497M", "C39/C39M", "C309"], "ans": 1, "clause": "المراجع", "page": 7, "ex": "قائمة المراجع ذكرت C497M كطرق اختبار المواسير الخرسانية ومقاطع غرف التفتيش أو البلاط (متري).", "n": 6}, {"sec": "المراجع", "type": "اختيار", "q": "مواصفة مركبات تكوين الأغشية السائلة لمعالجة الخرسانة هي؟", "opts": ["C618", "C309", "C494/C494M", "C595/C595M"], "ans": 1, "clause": "7.2.3", "page": 25, "ex": "البند 7.2.3: طبقة الإحكام تطابق مواصفة C309 (مركبات تكوين الأغشية السائلة لمعالجة الخرسانة).", "n": 7}, {"sec": "المواد", "type": "اختيار", "q": "الأسمنت لازم يطابق؟", "opts": ["A615/A615M", "C150/C150M للأسمنت البورتلاندي أو C595/C595M لأسمنت الخبث أو البورتلاندي الجيري أو البورتلاندي البوزولاني", "C33/C33M", "C618"], "ans": 1, "clause": "4.1.2.1", "page": 11, "ex": "البند 4.1.2.1: الأسمنت يطابق متطلبات الأسمنت البورتلاندي في C150/C150M، أو يكون أسمنت خبث أفران أو بورتلاندي جيري أو بورتلاندي بوزولاني مطابق لـ C595/C595M.", "n": 8}, {"sec": "المواد", "type": "اختيار", "q": "الرماد المتطاير يطابق؟", "opts": ["C33/C33M", "الفئة F أو C من C618", "الفئة N من C618", "C989/C989M"], "ans": 1, "clause": "4.1.2.2", "page": 11, "ex": "البند 4.1.2.2: الرماد المتطاير يطابق متطلبات الفئة F أو الفئة C من مواصفة C618.", "n": 9}, {"sec": "المواد", "type": "اختيار", "q": "أسمنت الخبث يطابق أي درجة؟", "opts": ["80 أو 100", "100 أو 120 من C989/C989M", "120 أو 140", "أي درجة"], "ans": 1, "clause": "4.1.2.3", "page": 12, "ex": "البند 4.1.2.3: أسمنت الخبث يطابق متطلبات الدرجة 100 أو 120 من مواصفة C989/C989M.", "n": 10}, {"sec": "المواد", "type": "اختيار", "q": "الركام يطابق مواصفة C33/C33M باستثناء؟", "opts": ["متطلبات المقاس الأقصى", "متطلبات التدرج مش مطبقة", "متطلبات المتانة", "متطلبات الشوائب"], "ans": 1, "clause": "4.1.4", "page": 14, "ex": "البند 4.1.4: الركام يطابق مواصفة C33/C33M، إلا إن متطلبات التدرج مش مطبقة.", "n": 11}, {"sec": "المواد", "type": "اختيار", "q": "الإضافات المسموحة تشمل إضافة حبس الهواء المطابقة لـ؟", "opts": ["C309", "C260/C260M", "C494/C494M", "C1017/C1017M"], "ans": 1, "clause": "4.1.5.1", "page": 14, "ex": "البند 4.1.5.1: إضافة حبس الهواء المطابقة لمواصفة C260/C260M مسموحة.", "n": 12}, {"sec": "المواد", "type": "اختيار", "q": "التسليح يتكون من سلك وشبكة سلك ملحومة مطابقة لـ؟", "opts": ["C150", "A1064/A1064M، أو قضبان مطابقة لـ A615/A615M درجة 280 أو 420 أو A706/A706M درجة 420", "C33/C33M", "A36/A36M بس"], "ans": 1, "clause": "4.1.6", "page": 15, "ex": "البند 4.1.6: التسليح يتكون من سلك وشبكة سلك ملحومة مطابقة لـ A1064/A1064M، أو قضبان مطابقة لـ A615/A615M درجة 280 أو 420 أو A706/A706M درجة 420.", "n": 13}, {"sec": "المواد", "type": "اختيار", "q": "الألياف في غرف التفتيش مسموحة إزاي؟", "opts": ["ممنوعة", "باختيار المُصنّع كمادة تصنيع غير إنشائية (صناعية نوع II وIII وغير صناعية نوع 1) مصممة خصيصًا للخرسانة", "بموافقة المالك إجباريًا", "في القواعد بس"], "ans": 1, "clause": "4.1.8", "page": 16, "ex": "البند 4.1.8: الألياف الصناعية وغير الصناعية مسموح بها باختيار المُصنّع في غرف التفتيش الخرسانية كمادة تصنيع غير إنشائية، والألياف الصناعية (النوع II وIII) وغير الصناعية (النوع 1) المصممة والمصنعة خصيصًا للخرسانة مسموحة.", "n": 14}, {"sec": "التصميم", "type": "اختيار", "q": "أقل مقاومة ضغط لخرسانة منتجات غرف التفتيش؟", "opts": ["25 ميجاباسكال", "27.6 ميجاباسكال إلا لو محدد غير كده في الجزء التاني", "35 ميجاباسكال", "20 ميجاباسكال"], "ans": 1, "clause": "5.1.1", "page": 17, "ex": "البند 5.1.1: أقل مقاومة ضغط لخرسانة منتجات غرف التفتيش المشمولة بالمواصفة تكون 27.6 ميجاباسكال إلا لو محدد غير كده في الجزء التاني.", "n": 15}, {"sec": "التصميم", "type": "اختيار", "q": "التصميمات المعدلة أو الخاصة تحتاج إيه؟", "opts": ["إخطار المالك بس", "موافقة المالك قبل التصنيع، والمنتج يحقق كل الاختبارات ومتطلبات الأداء اللي يحددها المالك", "موافقة المُصنّع بس", "لا تحتاج موافقة"], "ans": 1, "clause": "5.2.1", "page": 18, "ex": "البند 5.2.1: المُصنّع مسموح له يقدم للمالك للموافقة قبل التصنيع تصميمات غير المحددة في القسم الخاص بالمنتج، ولو الموافقة اتحصلت، المنتج يحقق كل الاختبارات ومتطلبات الأداء اللي يحددها المالك.", "n": 16}, {"sec": "التصميم", "type": "اختيار", "q": "المُصنّع ممكن يطلب موافقة على تصميمات مقاطع خاصة زي؟", "opts": ["الأغطية", "الوصلات بس", "المخفضات (reducers) والتيهات (tees) والقواعد", "المواسير"], "ans": 2, "clause": "5.2.2", "page": 19, "ex": "البند 5.2.2: لو المالك سمح، المُصنّع ممكن يطلب موافقة على تصميمات مقاطع خاصة زي المخفضات والتيهات والقواعد.", "n": 17}, {"sec": "التسليح", "type": "اختيار", "q": "ظهور أطراف التسليح أو الكانات أو المباعدات المستخدمة لتثبيت التسليح أثناء الصب؟", "opts": ["يحتاج موافقة", "سبب للرفض", "مش سبب للرفض", "سبب للرفض لو أكتر من 10 مم"], "ans": 2, "clause": "6.2", "page": 19, "ex": "البند 6.2: ظهور أطراف التسليح أو الكانات أو المباعدات المستخدمة لتثبيت التسليح أثناء صب الخرسانة مش سبب للرفض.", "n": 18}, {"sec": "التسليح", "type": "اختيار", "q": "استمرارية التسليح المحيطي أثناء تصنيع المنتج؟", "opts": ["اختياري", "مش مهمة", "ما تتدمرش، إلا لما تُعمل فتحات رفع أو فتحات مواسير في المنتج", "ممكن تتقطع عادي"], "ans": 2, "clause": "6.3", "page": 20, "ex": "البند 6.3: استمرارية التسليح المحيطي ما تتدمرش أثناء تصنيع المنتج، إلا لما تُعمل فتحات رفع أو فتحات مواسير في المنتج.", "n": 19}, {"sec": "التسليح", "type": "اختيار", "q": "لو الوصلات مش ملحومة، طول التراكب؟", "opts": ["50 مم للكل", "30 قطر للكل", "20 قطر للقضبان المشكلة و40 قطر للقضبان العادية والسلك المسحوب على البارد", "10 أقطار للكل"], "ans": 2, "clause": "6.4.1", "page": 20, "ex": "البند 6.4.1: لو الوصلات مش ملحومة، التسليح يتراكب مش أقل من 20 قطر للقضبان المشكلة و40 قطر للقضبان العادية والسلك المسحوب على البارد، ولو الأقفاص المتراكبة من شبكة سلك ملحومة تُستخدم بدون لحام، التراكب يحتوي على سلك طولي.", "n": 20}, {"sec": "التسليح", "type": "اختيار", "q": "لو الوصلات ملحومة ومش متراكبة للحد الأدنى، أقل تراكب وشرط اللحام؟", "opts": ["100 مم", "25 مم", "50 مم مع لحام بطول كافي يجعل اختبارات الشد على عينات ممثلة تحقق 50% على الأقل من أقل مقاومة شد محددة للصلب", "75 مم"], "ans": 2, "clause": "6.4.2", "page": 21, "ex": "البند 6.4.2: لما الوصلات ملحومة ومش متراكبة للحد الأدنى في 6.4.1، لازم تراكب لا يقل عن 50 مم ولحام بطول كافي يجعل اختبارات الشد على عينات ممثلة تحقق 50% على الأقل من أقل مقاومة شد محددة للصلب.", "n": 21}, {"sec": "الخلطة والمعالجة", "type": "اختيار", "q": "المعالجة بالبخار: المنتجات تُوضع في حجرة معالجة؟", "opts": ["في الماء المغلي", "في الشمس", "خالية من التيارات الخارجية، وتُعالج في جو رطب بحقن البخار للمدة والحرارة اللازمة لتحقيق متطلبات المقاومة", "مفتوحة للهواء"], "ans": 2, "clause": "7.2.1", "page": 24, "ex": "البند 7.2.1: المنتجات تُوضع في حجرة معالجة خالية من التيارات الخارجية وتُعالج في جو رطب يُحفظ بحقن البخار للمدة والحرارة اللازمة لتحقيق متطلبات المقاومة.", "n": 22}, {"sec": "الخلطة والمعالجة", "type": "اختيار", "q": "لو استُخدمت طبقة إحكام وفق C309، الخرسانة عند التطبيق تكون في حدود؟", "opts": ["20°م", "2°م", "6°م من حرارة الجو", "10°م"], "ans": 2, "clause": "7.2.3", "page": 25, "ex": "البند 7.2.3: طبقة الإحكام وفق C309 تُطبق وتُترك سليمة لحد تحقيق متطلبات مقاومة الخرسانة، والخرسانة عند التطبيق تكون في حدود 6°م من حرارة الجو، وكل الأسطح تُحفظ رطبة قبل التطبيق.", "n": 23}, {"sec": "الخلطة والمعالجة", "type": "اختيار", "q": "المُصنّع ممكن يجمع بين طرق المعالجة (بخار وماء وطبقة إحكام)؟", "opts": ["آه للقواعد بس", "لا", "آه، بشرط تحقيق مقاومة الضغط المطلوبة للخرسانة", "آه بموافقة المالك بس"], "ans": 2, "clause": "7.2.4", "page": 25, "ex": "البند 7.2.4: المُصنّع مسموح له يجمع الطرق في 7.2.1 إلى 7.2.3 بشرط تحقيق مقاومة الضغط المطلوبة للخرسانة.", "n": 24}, {"sec": "القبول والاختبار", "type": "اختيار", "q": "إجراءات القبول للمنتجات ممكن تتكون من إيه؟", "opts": ["شهادة المُصنّع", "اختبار الموقع", "اختبارات مواد (مقاومة ضغط الخرسانة والامتصاص) و/أو تفتيش المنتج النهائي (كمية وموضع التسليح وخلوه من العيوب)", "التفتيش البصري بس"], "ans": 2, "clause": "8.1.1", "page": 26, "ex": "البند 8.1.1: إجراءات القبول ممكن تتكون من اختبارات مواد بما فيها مقاومة ضغط الخرسانة والامتصاص، و/أو تفتيش المنتج النهائي بما فيه كمية وموضع التسليح للتأكد من مطابقة التصميم والخلو من العيوب.", "n": 25}, {"sec": "القبول والاختبار", "type": "اختيار", "q": "اختبار مقاومة الضغط يتم على؟", "opts": ["المنتج كامل بس", "عينات ركام", "أسطوانات خرسانية، أو باختيار المُصنّع على قلوب مقطوعة من منتج غرفة التفتيش", "مكعبات بس"], "ans": 2, "clause": "8.2.1.1", "page": 27, "ex": "البند 8.2.1.1: اختبارات الضغط لتحقيق أقل مقاومة محددة تُعمل على أسطوانات خرسانية أو، باختيار المُصنّع، على قلوب مقطوعة من منتج غرفة التفتيش الخرساني.", "n": 26}, {"sec": "القبول والاختبار", "type": "اختيار", "q": "الأسطوانات تُصنع وتُختبر وفق؟", "opts": ["C497M بس", "ACI 318", "تُصنع وفق C497M وتُختبر وفق C39/C39M", "C39 بس"], "ans": 2, "clause": "8.2.1.2", "page": 28, "ex": "البند 8.2.1.2: الأسطوانات تُصنع وفق طرق الاختبار C497M وتُختبر وفق طريقة C39/C39M.", "n": 27}, {"sec": "القبول والاختبار", "type": "اختيار", "q": "القلوب تُقطع من المنتج وتُختبر وفق C497M باستثناء؟", "opts": ["متطلبات التحميل", "متطلبات الترميز", "متطلبات المعالجة الرطوبية مش مطبقة", "متطلبات الأبعاد"], "ans": 2, "clause": "8.2.1.3", "page": 28, "ex": "البند 8.2.1.3: القلوب تُقطع من منتج غرفة التفتيش وتُختبر وفق C497M، إلا إن متطلبات المعالجة الرطوبية مش مطبقة، ويُؤخذ قلب واحد من منتج يُختار عشوائيًا من كل إنتاج يومي لمقاومة خرسانة واحدة.", "n": 28}, {"sec": "القبول والاختبار", "type": "اختيار", "q": "لو مقاومة القلب الجديد (recore) أكبر من أو تساوي كام من المقاومة المحددة تُقبل مقاومة التشغيلة؟", "opts": ["100%", "70%", "80% من المقاومة المحددة للخرسانة", "90%"], "ans": 2, "clause": "8.2.1.4", "page": 29, "ex": "البند 8.2.1.4: لو مقاومة ضغط الخرسانة للقلب الجديد أكبر من أو تساوي 80% من المقاومة المحددة للخرسانة، تُقبل مقاومة الخرسانة للتشغيلة؛ ولو مش محققة، المنتج يُرفض ويُختار منتجين من باقي التشغيلة عشوائيًا.", "n": 29}, {"sec": "القبول والاختبار", "type": "اختيار", "q": "امتصاص العينة وفق إجراء الاختبار A ما يزيدش عن؟", "opts": ["12%", "8.5% من الكتلة الجافة", "9% من الكتلة الجافة", "5%"], "ans": 2, "clause": "8.2.2.1", "page": 31, "ex": "البند 8.2.2.1: امتصاص عينة من منتج خرساني، كما تحدده طرق C497M، ما يزيدش عن 9% من الكتلة الجافة لإجراء الاختبار A أو 8.5% لإجراء الاختبار B، وكل العينات تكون خالية من الشروخ الظاهرة وتمثل السُمك الكامل للمنتج.", "n": 30}, {"sec": "القبول والاختبار", "type": "اختيار", "q": "امتصاص العينة وفق إجراء الاختبار B ما يزيدش عن؟", "opts": ["10%", "9%", "8.5%", "7%"], "ans": 2, "clause": "8.2.2.1", "page": 31, "ex": "البند 8.2.2.1: 8.5% من الكتلة الجافة لإجراء الاختبار B.", "n": 31}, {"sec": "القبول والاختبار", "type": "اختيار", "q": "أقل كتلة لعينة الاختبار A؟", "opts": ["5.0 كجم", "0.5 كجم", "1.0 كجم", "2.0 كجم"], "ans": 2, "clause": "8.2.2.3", "page": 32, "ex": "البند 8.2.2.3: كل عينة تُختبر بإجراء الاختبار A لازم تكون كتلتها 1.0 كجم على الأقل.", "n": 32}, {"sec": "القبول والاختبار", "type": "اختيار", "q": "لو عينة الامتصاص الأولى فشلت، يُعمل إيه؟", "opts": ["يُعمل اختبار امتصاص على عينة تانية من نفس المنتج وتُستبدل نتيجتها بالنتيجة الأصلية", "يُعاد الاختبار بعد شهر", "تُقبل النتيجة", "يُرفض المنتج فورًا"], "ans": 0, "clause": "8.2.2.4", "page": 32, "ex": "البند 8.2.2.4: لما عينة الامتصاص الأولى من منتج خرساني مش مطابقة، يُعمل اختبار الامتصاص على عينة تانية من نفس المنتج وتُستبدل نتيجته بالنتيجة الأصلية.", "n": 33}, {"sec": "القبول والاختبار", "type": "اختيار", "q": "العلامات على كل منتج خرساني سابق الصب تكون؟", "opts": ["محفورة في الخرسانة أو مرسومة بدهان مقاوم للماء", "ملصق ورقي", "اختيارية", "مكتوبة بالماركر"], "ans": 0, "clause": "11.2", "page": 36, "ex": "البند 11.2: العلامات تكون محفورة في الخرسانة أو مرسومة عليها بدهان مقاوم للماء.", "n": 34}, {"sec": "حلقات الضبط", "type": "اختيار", "q": "حلقات الضبط (grade rings) بتُستخدم في إيه؟", "opts": ["الضبط النهائي لغرف التفتيش على المنسوب", "تغطية الغرفة", "تسليح القاعدة", "تصريف المياه"], "ans": 0, "clause": "12.1", "page": 36, "ex": "البند 12.1: القسم ده بيغطي حلقات الضبط الخرسانية المسلحة سابقة الصب المستخدمة في الضبط النهائي لغرف التفتيش على المنسوب.", "n": 35}, {"sec": "حلقات الضبط", "type": "اختيار", "q": "أقل سُمك جدار لحلقة الضبط؟", "opts": ["سُدس القطر الداخلي أو 100 مم أيهما أكبر", "عُشر القطر الداخلي", "50 مم", "200 مم"], "ans": 0, "clause": "12.3", "page": 37, "ex": "البند 12.3: أقل سُمك جدار يكون سُدس (1/12) القطر الداخلي للحلقة أو 100 مم أيهما أكبر.", "n": 36}, {"sec": "حلقات الضبط", "type": "اختيار", "q": "حلقات الضبط لازم يكون ليها وصلة بأطراف ذكر وأنثى؟", "opts": ["لا، مش مطلوب إن الوصلة تكون بأطراف ذكر وأنثى", "آه للأقطار الكبيرة", "آه لو مُسلحة", "آه إجباري"], "ans": 0, "clause": "12.3.1", "page": 38, "ex": "البند 12.3.1: حلقات الضبط مش مطلوب إن الوصلة تكون بأطراف ذكر وأنثى.", "n": 37}, {"sec": "حلقات الضبط", "type": "اختيار", "q": "مساحة التسليح المحيطي المكافئة في حلقة الضبط؟", "opts": ["مش أقل من 150 مم²/م رأسي، ومش أقل من 15 مم² في أي حلقة واحدة", "مش أقل من 250 مم²/م رأسي", "مش أقل من 50 مم²/م", "مش أقل من 100 مم²/م رأسي"], "ans": 0, "clause": "12.4.1", "page": 38, "ex": "البند 12.4.1: التسليح المحيطي لازم تكون مساحته المكافئة مش أقل من 150 مم²/م رأسي، ومش أقل من 15 مم² في أي حلقة ضبط واحدة.", "n": 38}, {"sec": "حلقات الضبط", "type": "اختيار", "q": "موضع التسليح المحيطي في حلقة الضبط؟", "opts": ["خط واحد في التلت الأوسط من جدار الحلقة", "خطين في التلت الأوسط", "خط واحد عند السطح الداخلي", "خط واحد عند السطح الخارجي"], "ans": 0, "clause": "12.4.2", "page": 38, "ex": "البند 12.4.2: التسليح المحيطي يكون خط واحد في التلت الأوسط من جدار حلقة الضبط.", "n": 39}, {"sec": "حلقات الضبط", "type": "اختيار", "q": "تفاوت القطر الداخلي لحلقات الضبط؟", "opts": ["±1%", "±5%", "±10 مم", "±2 مم"], "ans": 0, "clause": "12.5.1", "page": 39, "ex": "البند 12.5.1: القطر الداخلي لحلقات الضبط ما يتفاوتش بأكتر من ±1%.", "n": 40}, {"sec": "حلقات الضبط", "type": "اختيار", "q": "تفاوت سُمك جدار حلقة الضبط؟", "opts": ["مش أقل من المحدد في التصميم بأكتر من 5% أو 5 مم أيهما أكبر، وسُمك أكبر من المطلوب مش سبب للرفض", "±10%", "±20 مم", "±2 مم"], "ans": 0, "clause": "12.5.2", "page": 39, "ex": "البند 12.5.2: سُمك جدار حلقات الضبط مش أقل من المحدد في التصميم بأكتر من 5% أو 5 مم أيهما أكبر، وسُمك أكبر من المحدد في التصميم مش سبب للرفض.", "n": 41}, {"sec": "حلقات الضبط", "type": "اختيار", "q": "تفاوت ارتفاع الضلعين المتقابلين في حلقة الضبط؟", "opts": ["مش أكتر من 6 مم", "مش أكتر من 10 مم", "مش أكتر من 16 مم", "مش أكتر من 3 مم"], "ans": 0, "clause": "12.5.3", "page": 40, "ex": "البند 12.5.3: تفاوت ارتفاعات التركيب للضلعين المتقابلين في حلقات الضبط مش أكتر من 6 مم.", "n": 42}, {"sec": "حلقات الضبط", "type": "اختيار", "q": "أقصى تفاوت في موضع التسليح المحيطي لحلقة بسُمك جدار 100 مم؟", "opts": ["±10% من سُمك الجدار أو ±6 مم أيهما أكبر", "±5 مم", "±13 مم", "±20 مم"], "ans": 0, "clause": "12.5.5", "page": 40, "ex": "البند 12.5.5: لحلقات بسُمك جدار 100 مم، أقصى تفاوت في موضع التسليح المحيطي عن الموصوف في 12.4.1 يكون ±10% من سُمك الجدار أو ±6 مم أيهما أكبر، ولحلقات بسُمك أكبر من 100 مم يكون ±10% من سُمك الجدار أو ±13 مم أيهما أكبر.", "n": 43}, {"sec": "حلقات الضبط", "type": "اختيار", "q": "مساحات التسليح الأقل من المطلوب في التصميم بـ 10 مم²/م طولي؟", "opts": ["تُعتبر محققة لمساحة التسليح المطلوبة", "تحتاج موافقة المالك", "تُعاد المعالجة", "تُرفض"], "ans": 0, "clause": "12.5.6", "page": 41, "ex": "البند 12.5.6: مساحات التسليح الأقل من المطلوب في التصميم بـ 10 مم²/م طولي تُعتبر محققة لمساحة التسليح المطلوبة.", "n": 44}, {"sec": "حلقات الضبط", "type": "اختيار", "q": "من أسباب رفض حلقة الضبط: شرخ مستمر عرضه السطحي؟", "opts": ["0.3 مم أو أكتر بطول 300 مم أو أكتر بغض النظر عن موضعه في الجدار", "0.5 مم أو أكتر بطول 100 مم", "أي شرخ", "0.2 مم أو أكتر بطول 200 مم"], "ans": 0, "clause": "12.6.1.5", "page": 43, "ex": "البند 12.6.1.5: أي شرخ مستمر عرضه السطحي 0.3 مم أو أكتر وطوله 300 مم أو أكتر، بغض النظر عن موضعه في الجدار، سبب لرفض حلقة الضبط.", "n": 45}, {"sec": "الأسقف المسطحة", "type": "اختيار", "q": "الأسقف المسطحة (flat slab tops) بتُستخدم في إيه؟", "opts": ["إنشاء غرف التفتيش لأعمال الصرف والصرف الصحي والأعمال المائية", "تسليح القاعدة", "حلقات الضبط", "الردم"], "ans": 0, "clause": "13.1", "page": 44, "ex": "البند 13.1: القسم ده بيغطي الأسقف المسطحة الخرسانية المسلحة سابقة الصب المستخدمة في إنشاء غرف التفتيش لأعمال الصرف والصرف الصحي والأعمال المائية.", "n": 46}, {"sec": "الأسقف المسطحة", "type": "اختيار", "q": "طرق قبول تصميمات الأسقف المسطحة (بالإضافة لاختبارات المواد والتفتيش)؟", "opts": ["طريقتين منفصلتين وبديلتين: اختبار إثبات التصميم، أو التصميم العقلاني", "تلات طرق", "أربع طرق", "طريقة واحدة"], "ans": 0, "clause": "13.2.2", "page": 45, "ex": "البند 13.2.2: إلا لو المالك حدد غير كده، طريقتين منفصلتين وبديلتين للقبول مسموحتين لتصميمات المُصنّع: القبول على أساس اختبار إثبات التصميم (13.5) بدلًا من حسابات التصميم والرسومات التفصيلية، أو القبول على أساس حسابات تصميم بطريقة عقلانية ورسومات تفصيلية.", "n": 47}, {"sec": "الأسقف المسطحة", "type": "اختيار", "q": "أساس تصميم الأسقف المسطحة هو؟", "opts": ["الأقسام المناسبة من أحدث إصدار من ACI 318", "ACI 211", "C497M", "C33/C33M"], "ans": 0, "clause": "13.3.1", "page": 46, "ex": "البند 13.3.1: أساس تصميم الأسقف المسطحة هو الأقسام المناسبة من أحدث إصدار من ACI 318.", "n": 48}, {"sec": "الأسقف المسطحة", "type": "اختيار", "q": "أقل سُمك للسقف المسطح للـ risers بقطر لحد 1200 مم؟", "opts": ["250 مم", "300 مم", "100 مم", "150 مم (و200 مم للأقطار الأكبر)"], "ans": 3, "clause": "13.3.2", "page": 46, "ex": "البند 13.3.2: السقف المسطح أقل سُمك 150 مم للـ risers بقطر لحد 1200 مم، و200 مم للأقطار الأكبر.", "n": 49}, {"sec": "الأسقف المسطحة", "type": "اختيار", "q": "فتحة الدخول في السقف المسطح أقل قطر؟", "opts": ["800 مم", "400 مم", "500 مم", "600 مم"], "ans": 3, "clause": "13.3.3", "page": 46, "ex": "البند 13.3.3: فتحة الدخول في السقف المسطح تكون 600 مم قطر على الأقل.", "n": 50}, {"sec": "الأسقف المسطحة", "type": "اختيار", "q": "الوصلة في السقف المسطح مُصممة لتعمل تحت؟", "opts": ["شد", "انحناء", "قص", "ضغط محوري، فمش مطلوب اختبار قص أو حمل للوصلة"], "ans": 3, "clause": "13.3.4.1", "page": 47, "ex": "البند 13.3.4.1: الوصلات مُصممة لتعمل في الضغط المحوري، فمش مطلوب اختبار قص أو حمل للوصلة.", "n": 51}, {"sec": "الأسقف المسطحة", "type": "اختيار", "q": "سقف مسطح مُصنّع بوصلة أو بعلامة تدل على الوش العلوي أو السفلي، التسليح يكون؟", "opts": ["طبقتين", "بدون تسليح", "ثلاث طبقات", "طبقة واحدة قريبة من السطح السفلي بغطاء 25 مم"], "ans": 3, "clause": "13.4.1", "page": 47, "ex": "البند 13.4.1: السقف المسطح المُصنّع بوصلة أو بعلامة تانية تدل على الوش العلوي أو السفلي، يُصنع بطبقة واحدة من التسليح قريبة من السطح السفلي بحيث الغطاء الحامي 25 مم.", "n": 52}, {"sec": "الأسقف المسطحة", "type": "اختيار", "q": "سقف مسطح من غير وصلة أو علامة تدل على الوش، التسليح يكون؟", "opts": ["تلات طبقات", "بدون تسليح", "طبقة واحدة", "طبقتين: واحدة قريبة من السطح السفلي وواحدة من السطح العلوي، والغطاء الحامي لكل طبقة 25 مم"], "ans": 3, "clause": "13.4.2", "page": 48, "ex": "البند 13.4.2: السقف المسطح المُصنّع بدون وصلة أو علامة تدل على الوش العلوي أو السفلي، يُصنع بطبقتين من التسليح، واحدة قريبة من السطح السفلي وواحدة من السطح العلوي، بحيث الغطاء الحامي لكل طبقة 25 مم.", "n": 53}, {"sec": "الأسقف المسطحة", "type": "اختيار", "q": "أقل مساحة لطبقة التسليح؟", "opts": ["100 مم²/م", "500 مم²/م", "150 مم²/م طولي في الاتجاهين", "250 مم²/م طولي في الاتجاهين"], "ans": 3, "clause": "13.4.3", "page": 48, "ex": "البند 13.4.3: طبقة التسليح أقل مساحة 250 مم²/م طولي في الاتجاهين.", "n": 54}, {"sec": "الأسقف المسطحة", "type": "اختيار", "q": "الفتحات في الأسقف المسطحة تُسلّح إضافيًا بـ؟", "opts": ["100 مم² بس", "250 مم²", "بدون تسليح إضافي", "مش أقل من مكافئ 130 مم² من الصلب بزاوية 90°، والقضبان المستقيمة المستخدمة لتسليح الفتحات طولها مش أقل من قطر الفتحة + 50 مم"], "ans": 3, "clause": "13.4.4", "page": 48, "ex": "البند 13.4.4: الفتحات في الأسقف المسطحة تُسلّح إضافيًا بمش أقل من مكافئ 130 مم² من الصلب بزاوية 90°، والقضبان المستقيمة المستخدمة لتسليح الفتحات طولها مش أقل من قطر الفتحة + 50 مم.", "n": 55}, {"sec": "الأسقف المسطحة", "type": "اختيار", "q": "في اختبار إثبات التصميم، الحمل الاختباري الأقصى يكون؟", "opts": ["100% من الحمل الحي بس", "150% من الحمل الميت بس", "200% من الحمل الكلي", "130% من الحمل الميت + 217% من الحمل الحي مع الصدم"], "ans": 3, "clause": "13.5.1.3", "page": 50, "ex": "البند 13.5.1.3: الحمل الاختباري الأقصى هو مجموع 130% على الأقل من الحمل الميت على السقف + 217% على الأقل من الحمل الحي مع الصدم، والحمل الميت هو كتلة عمود التربة فوق السقف + كتلة الـ riser المدعوم، والحمل الحي هو أقصى حمل عجلة متوقع.", "n": 56}, {"sec": "الأسقف المسطحة", "type": "اختيار", "q": "السقف يُقبل في اختبار إثبات التصميم إمتى؟", "opts": ["لو اتشرخ", "لو انحنى", "لو حمل 80% من الحمل المطلوب", "لو حمل الحمل الاختباري الأقصى المطلوب من غير فشل؛ والفشل هو عدم قدرة السقف على مقاومة زيادة في الحمل المطبق"], "ans": 3, "clause": "13.5.1.4", "page": 50, "ex": "البند 13.5.1.4: السقف المسطح يُقبل لو حمل الحمل الاختباري الأقصى المطلوب من غير فشل، وفشل المقاومة القصوى معرّف بعدم قدرة السقف على مقاومة زيادة في الحمل المطبق.", "n": 57}, {"sec": "الأسقف المسطحة", "type": "اختيار", "q": "ممكن يُقبل السقف بناءً على نتائج اختبارات على أسقف مطابقة بدلًا من اختبارات جديدة؟", "opts": ["آه من غير أي شرط", "آه لو المُصنّع قرر", "لا", "آه، بالاتفاق بين المالك والمُصنّع وبناءً على نسخ معتمدة من نتائج الاختبارات"], "ans": 3, "clause": "13.5.1.5", "page": 51, "ex": "البند 13.5.1.5: بالاتفاق بين المالك والمُصنّع، السقف ممكن يُقبل بناءً على نسخ معتمدة من نتائج اختبارات أُجريت على أسقف مطابقة بدلًا من طلب اختبارات قبول إثبات تصميم جديدة.", "n": 58}, {"sec": "الأسقف المسطحة", "type": "اختيار", "q": "تفاوت القطر الداخلي لفتحة دخول السقف المسطح؟", "opts": ["±2%", "±5%", "±10 مم", "±1%"], "ans": 3, "clause": "13.6.1", "page": 51, "ex": "البند 13.6.1: القطر الداخلي لفتحة دخول السقف المسطح ما يتفاوتش بأكتر من ±1%.", "n": 59}, {"sec": "الأسقف المسطحة", "type": "اختيار", "q": "تفاوت سُمك السقف المسطح؟", "opts": ["±10%", "±20 مم", "±3 مم", "مش أقل من المحدد في التصميم بأكتر من 5% أو 5 مم أيهما أكبر، وسُمك أكبر مش سبب للرفض"], "ans": 3, "clause": "13.6.2", "page": 52, "ex": "البند 13.6.2: سُمك الأسقف المسطحة مش أقل من المحدد في التصميم بأكتر من 5% أو 5 مم أيهما أكبر، وسُمك أكبر من المحدد في التصميم مش سبب للرفض.", "n": 60}, {"sec": "الأسقف المسطحة", "type": "اختيار", "q": "تفاوت طول الضلعين المتقابلين في السقف المسطح؟", "opts": ["مش أكتر من 10 مم", "مش أكتر من 16 مم", "مش أكتر من 20 مم", "مش أكتر من 6 مم"], "ans": 3, "clause": "13.6.3", "page": 52, "ex": "البند 13.6.3: تفاوت أطوال الضلعين المتقابلين في الأسقف المسطحة مش أكتر من 6 مم.", "n": 61}, {"sec": "الأسقف المسطحة", "type": "اختيار", "q": "النقص في طول السقف المسطح؟", "opts": ["مش أكتر من 13 مم", "ممنوع", "مش أكتر من 10 مم/م", "مش أكتر من 20 مم/م من الطول"], "ans": 3, "clause": "13.6.4", "page": 52, "ex": "البند 13.6.4: النقص في طول السقف المسطح مش أكتر من 20 مم/م من الطول.", "n": 62}, {"sec": "الأسقف المسطحة", "type": "اختيار", "q": "مساحات التسليح الأقل من المطلوب في التصميم بـ 10 مم²/م طولي في السقف المسطح؟", "opts": ["تحتاج موافقة", "تُعاد المعالجة", "تُرفض", "تُعتبر محققة لمساحة التسليح المطلوبة"], "ans": 3, "clause": "13.6.6", "page": 53, "ex": "البند 13.6.6: مساحات التسليح الأقل من المطلوب في التصميم بـ 10 مم²/م طولي تُعتبر محققة لمساحة التسليح المطلوبة.", "n": 63}, {"sec": "القبول والاختبار", "type": "اختيار", "q": "من أسباب رفض السقف المسطح: شروخ بتعدي الجدار باستثناء؟", "opts": ["شرخ طولي", "شرخ سطحي", "أي شرخ مهما كان", "شرخ طرفي واحد ما يزيدش عن عمق الوصلة"], "ans": 3, "clause": "13.7.1.1", "page": 54, "ex": "البند 13.7.1.1: الشروخ أو الفواصل اللي بتعدي الجدار سبب للرفض، باستثناء شرخ طرفي واحد ما يزيدش عن عمق الوصلة.", "n": 64}, {"sec": "النطاق", "type": "صح/خطأ", "q": "المواصفة بتشمل متطلبات الردم وعلاقة حمل الموقع بالمقاومة.", "opts": ["صح", "خطأ"], "ans": 1, "clause": "NOTE 2", "page": 6, "ex": "ملاحظة 2: المواصفة تصنيع وشراء بس، ومش شاملة متطلبات الردم ولا علاقة ظروف الحمل الميداني بمتطلبات المقاومة.", "n": 65}, {"sec": "حلقات الضبط", "type": "صح/خطأ", "q": "أقل سُمك جدار لحلقة الضبط سُدس القطر الداخلي أو 100 مم أيهما أكبر.", "opts": ["صح", "خطأ"], "ans": 0, "clause": "12.3", "page": 37, "ex": "البند 12.3: أقل سُمك جدار سُدس القطر الداخلي أو 100 مم أيهما أكبر.", "n": 66}, {"sec": "الأسقف المسطحة", "type": "صح/خطأ", "q": "فتحة دخول السقف المسطح ممكن تكون 400 مم قطر.", "opts": ["صح", "خطأ"], "ans": 1, "clause": "13.3.3", "page": 46, "ex": "البند 13.3.3: أقل قطر للفتحة 600 مم.", "n": 67}];
+var SECTIONS = ["النطاق", "المراجع", "المواد", "التصميم", "التسليح", "الخلطة والمعالجة", "القبول والاختبار", "حلقات الضبط", "الأسقف المسطحة"];
+var CL = (function(){ var s={}; DATA.forEach(function(q){ s[q.clause]=1; }); return Object.keys(s).length; })();
+document.getElementById('stTotal').textContent = DATA.length;
+document.getElementById('stClauses').textContent = CL;
+document.getElementById('secList').innerHTML = SECTIONS.map(function(sec){
+  var n = DATA.filter(function(q){return q.sec===sec;}).length;
+  return '<div class="sec-row"><span>'+sec+'</span><b>'+n+' سؤال</b></div>';
+}).join('');
+
+var list = [], idx = 0, answers = [], order = [];
+
+function startQuiz(pool){
+  list = pool && pool.length ? pool.slice() : DATA.slice();
+  idx = 0; answers = list.map(function(){ return null; });
+  document.getElementById('startView').classList.add('hide');
+  document.getElementById('resultView').classList.add('hide');
+  document.getElementById('reviewBox').classList.add('hide');
+  document.getElementById('quizView').classList.remove('hide');
+  window.scrollTo(0,0);
+  renderQ();
+}
+
+function renderQ(){
+  var q = list[idx];
+  document.getElementById('progBar').style.width = Math.round((idx/list.length)*100) + '%';
+  document.getElementById('qCounter').textContent = 'سؤال ' + (idx+1) + ' من ' + list.length;
+  document.getElementById('qType').textContent = q.type;
+  document.getElementById('qText').textContent = q.q;
+  var body = document.getElementById('qBody');
+  var fb = document.getElementById('fb');
+  fb.className = 'feedback'; fb.innerHTML = '';
+  var nb = document.getElementById('nextBtn');
+  nb.style.display = 'none';
+  nb.textContent = (idx === list.length-1) ? 'اعرض النتيجة' : 'السؤال اللي بعده';
+  if (q.type === 'توصيل') {
+    body.innerHTML = '<div class="mt-hint">اختار من القايمة اللي جنب كل بند الإجابة اللي تناسبه</div>'
+      + q.pairs.map(function(p, i){
+          return '<div class="mt-row"><span class="mt-l">' + p[0] + '</span>'
+            + '<select class="mt-s" data-i="' + i + '"><option value="">اختار…</option>'
+            + q.rights.map(function(r, k){ return '<option value="' + k + '">' + r + '</option>'; }).join('')
+            + '</select></div>';
+        }).join('')
+      + '<button class="btn small" id="confBtn" onclick="submitMatch()">تأكيد الإجابة</button>';
+  } else if (q.type === 'إكمال رقم') {
+    body.innerHTML = '<input class="num-in" id="numIn" type="text" inputmode="decimal" placeholder="اكتب الرقم" autocomplete="off">'
+      + '<button class="btn small" id="confBtn" onclick="submitNum()">تأكيد</button>';
+    var el = document.getElementById('numIn');
+    el.addEventListener('keydown', function(e){ if(e.key === 'Enter') submitNum(); });
+  } else {
+    body.innerHTML = q.opts.map(function(op, i){
+      return '<button class="opt" data-i="'+i+'" onclick="choose('+i+')"><span class="k">'+ (i+1) +'</span><span>'+op+'</span></button>';
+    }).join('');
+  }
+  window.scrollTo(0,0);
+}
+
+function numEq(a, b){
+  var x = parseFloat(String(a).replace(/[٠-٩]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).replace(/[^0-9.]/g,''));
+  var y = parseFloat(String(b).replace(/[^0-9.]/g,''));
+  if (isNaN(x) || isNaN(y)) return String(a).trim() === String(b).trim();
+  return Math.abs(x - y) < 0.0001;
+}
+
+function submitNum(){
+  var v = document.getElementById('numIn').value;
+  if (!v.trim()) return;
+  answers[idx] = {given: v, ok: numEq(v, list[idx].ans)};
+  reveal();
+}
+
+function choose(i){
+  if (answers[idx]) return;
+  answers[idx] = {given: i, ok: (i === list[idx].ans)};
+  document.querySelectorAll('.opt').forEach(function(b, k){
+    b.disabled = true;
+    if (k === list[idx].ans) b.classList.add('ok');
+    else if (k === i) b.classList.add('bad');
+  });
+  reveal();
+}
+
+var PDF='../C478M%20-Mo.elkasaby.pdf';
+function srcLink(q){
+  return '<a class="src" href="'+PDF+'#page='+q.page+'" target="_blank" rel="noopener" title="افتح المواصفة عند صفحة '+q.page+'"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-inline-end:.25rem"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>البند '+q.clause+' · صفحة '+q.page+'</a>';
+}
+function reveal(){
+  var q = list[idx], a = answers[idx];
+  var fb = document.getElementById('fb');
+  var right = (q.type === 'إكمال رقم') ? q.ans
+    : (q.type === 'توصيل' ? q.pairs.map(function(p){ return p[0] + ' ← ' + p[1]; }).join(' · ')
+    : q.opts[q.ans]);
+  fb.className = 'feedback show ' + (a.ok ? 'good' : 'bad');
+  fb.innerHTML = (a.ok ? '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-inline-end:.25rem"><path d="M20 6L9 17l-5-5"/></svg>صح. ' : '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-inline-end:.25rem"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>الإجابة الصح: <b>' + right + '</b>. ')
+    + q.ex
+    + srcLink(q);
+  var nb = document.getElementById('nextBtn');
+  nb.style.display = 'block';
+  if (window.matchMedia('(max-width:520px)').matches){
+    setTimeout(function(){
+      var bar = nb.getBoundingClientRect().height + 18;
+      var r = fb.getBoundingClientRect();
+      var over = r.bottom - (window.innerHeight - bar);
+      if (over > 0) window.scrollBy(0, over);
+    }, 80);
+  }
+}
+
+
+function submitMatch(){
+  var q = list[idx];
+  var sels = document.querySelectorAll('.mt-s');
+  var given = [];
+  for (var i = 0; i < sels.length; i++){
+    if (sels[i].value === '') return;
+    given.push(parseInt(sels[i].value, 10));
+  }
+  var ok = true;
+  for (var j = 0; j < given.length; j++){ if (given[j] !== q.key[j]) ok = false; }
+  answers[idx] = {given: given, ok: ok};
+  for (var k = 0; k < sels.length; k++){
+    sels[k].disabled = true;
+    sels[k].classList.add(given[k] === q.key[k] ? 'ok' : 'bad');
+  }
+  reveal();
+}
+
+function nextQ(){
+  if (idx < list.length - 1) { idx++; renderQ(); }
+  else showResult();
+}
+
+function showResult(){
+  document.getElementById('quizView').classList.add('hide');
+  document.getElementById('resultView').classList.remove('hide');
+  var right = answers.filter(function(a){ return a && a.ok; }).length;
+  var pct = Math.round((right / list.length) * 100);
+  document.getElementById('scorePct').textContent = pct + '%';
+  document.getElementById('scoreLine').textContent = right + ' صح من ' + list.length + ' سؤال';
+  document.getElementById('scoreBar').style.width = pct + '%';
+  var wrong = answers.filter(function(a){ return a && !a.ok; }).length;
+  document.getElementById('revBtn').style.display = wrong ? 'block' : 'none';
+  document.getElementById('retryBtn').style.display = wrong ? 'block' : 'none';
+  document.getElementById('secScore').innerHTML = SECTIONS.map(function(sec){
+    var qs = list.map(function(q,i){ return {q:q, a:answers[i]}; }).filter(function(o){ return o.q.sec === sec; });
+    if (!qs.length) return '';
+    var ok = qs.filter(function(o){ return o.a && o.a.ok; }).length;
+    return '<div class="sec-row"><span>' + sec + '</span><b>' + ok + '/' + qs.length + '</b></div>';
+  }).join('');
+  window.scrollTo(0,0);
+}
+
+function reviewWrong(){
+  var box = document.getElementById('reviewBox');
+  var rows = list.map(function(q,i){ return {q:q, a:answers[i]}; }).filter(function(o){ return o.a && !o.a.ok; });
+  box.innerHTML = '<h3 style="font-size:.95rem;font-weight:900;margin-bottom:.5rem">مراجعة الأخطاء (' + rows.length + ')</h3>'
+    + rows.map(function(o){
+        var q = o.q;
+        var right = (q.type === 'إكمال رقم') ? q.ans
+          : (q.type === 'توصيل' ? q.pairs.map(function(p){ return p[0] + ' ← ' + p[1]; }).join(' · ')
+          : q.opts[q.ans]);
+        var mine = (q.type === 'إكمال رقم') ? o.a.given
+          : (q.type === 'توصيل' ? o.a.given.map(function(g, i){ return q.pairs[i][0] + ' ← ' + (q.rights[g] || '—'); }).join(' · ')
+          : (q.opts[o.a.given] || '—'));
+        return '<div class="rev"><div class="qn">سؤال ' + q.n + ' · ' + q.sec + '</div>'
+          + '<div class="qt">' + q.q + '</div>'
+          + '<div class="ya">إجابتك: ' + mine + '</div>'
+          + '<div class="ca">الصح: ' + right + '</div>'
+          + '<div class="meta">' + srcLink(q) + '</div>'
+          + '<div class="ex">' + q.ex + '</div></div>';
+      }).join('');
+  box.classList.remove('hide');
+  box.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function retryWrong(){
+  var pool = list.filter(function(q,i){ return answers[i] && !answers[i].ok; });
+  if (pool.length) startQuiz(pool);
+}
+
+function restartAll(){ startQuiz(null); }
+
+window.__quiz = {startQuiz:startQuiz, choose:choose, nextQ:nextQ, submitNum:submitNum, list:function(){return list;}, answers:function(){return answers;}};
+</script>
+</body>
+</html>

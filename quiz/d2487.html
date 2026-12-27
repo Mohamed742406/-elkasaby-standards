@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>اختبر نفسك — ASTM D2487-25 | منصة القصبي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#f8fafc;color:#1f2937;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+.wrap{max-width:32rem;margin:0 auto;padding:1rem}
+.top{display:flex;align-items:center;gap:.6rem;padding:.9rem 0 .6rem}
+.top a{color:#1E3A8A;text-decoration:none;font-weight:800;font-size:.82rem}
+.badge{background:#eff6ff;color:#1E3A8A;font-size:.68rem;font-weight:800;padding:.2rem .55rem;border-radius:.5rem;margin-right:auto;font-family:monospace;direction:ltr}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:1rem;padding:1.1rem;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:1rem}
+h1{font-size:1.15rem;font-weight:900;color:#111827;line-height:1.5;margin-bottom:.35rem}
+.sub{font-size:.8rem;color:#6b7280;line-height:1.7}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:1rem 0}
+.stat{background:#f9fafb;border:1px solid #eef2f7;border-radius:.75rem;padding:.6rem .4rem;text-align:center}
+.stat b{display:block;font-size:1.1rem;color:#1E3A8A;font-weight:900}
+.stat span{font-size:.66rem;color:#6b7280}
+.btn{display:block;width:100%;background:#1E3A8A;color:#fff;border:0;border-radius:.8rem;padding:.9rem;font-family:inherit;font-weight:800;font-size:.95rem;cursor:pointer}
+.btn.ghost{background:transparent;color:#1E3A8A;border:2px solid #1E3A8A;margin-top:.6rem}
+.btn.small{padding:.6rem;font-size:.85rem}
+.sec-list{display:flex;flex-direction:column;gap:.4rem;margin-top:.9rem}
+.sec-row{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;padding:.45rem .6rem;background:#f9fafb;border-radius:.6rem}
+.sec-row b{color:#1E3A8A}
+/* question screen */
+.prog{height:.45rem;background:#e5e7eb;border-radius:9999px;overflow:hidden;margin:.2rem 0 .9rem}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#1E3A8A,#3b82f6);border-radius:9999px;transition:width .25s}
+.qmeta{display:flex;justify-content:space-between;font-size:.7rem;color:#6b7280;margin-bottom:.7rem}
+.qmeta .chip{background:#eff6ff;color:#1E3A8A;font-weight:800;padding:.15rem .55rem;border-radius:.45rem}
+.qtext{font-size:1rem;font-weight:800;line-height:1.8;color:#111827;margin-bottom:1rem}
+.opt{display:flex;align-items:flex-start;gap:.6rem;width:100%;text-align:right;background:#fff;border:2px solid #e5e7eb;border-radius:.8rem;padding:.8rem .9rem;margin-bottom:.6rem;font-family:inherit;font-size:.88rem;font-weight:600;color:#374151;cursor:pointer;line-height:1.7;transition:.15s}
+.opt .k{flex-shrink:0;width:1.5rem;height:1.5rem;border-radius:50%;background:#f3f4f6;color:#6b7280;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800}
+.opt.sel{border-color:#1E3A8A;background:#eff6ff}
+.opt.sel .k{background:#1E3A8A;color:#fff}
+.opt.ok{border-color:#16a34a;background:#f0fdf4}
+.opt.ok .k{background:#16a34a;color:#fff}
+.opt.bad{border-color:#dc2626;background:#fef2f2}
+.opt.bad .k{background:#dc2626;color:#fff}
+.num-in{width:100%;border:2px solid #e5e7eb;border-radius:.8rem;padding:.85rem;font-family:inherit;font-size:1rem;font-weight:800;text-align:center;outline:none;margin-bottom:.6rem}
+.num-in:focus{border-color:#1E3A8A}
+.feedback{margin-top:.4rem;border-radius:.8rem;padding:.8rem .9rem;font-size:.8rem;line-height:1.8;display:none}
+.feedback.show{display:block}
+.feedback.good{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534}
+.feedback.bad{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
+.feedback .src,.rev .meta a{display:inline-flex;align-items:center;gap:.25rem;margin-top:.4rem;font-size:.72rem;font-weight:800;color:#1E3A8A;text-decoration:none;background:#eff6ff;border:1px solid #bfdbfe;border-radius:.45rem;padding:.2rem .55rem}
+.feedback .src:active,.rev .meta a:active{background:#dbeafe}
+/* result */
+.score{text-align:center;padding:.6rem 0 .4rem}
+.score b{display:block;font-size:2.6rem;font-weight:900;color:#1E3A8A;line-height:1.2}
+.score span{font-size:.8rem;color:#6b7280}
+.bar{height:.6rem;background:#e5e7eb;border-radius:9999px;overflow:hidden;margin:.8rem 0}
+.bar i{display:block;height:100%;background:#16a34a}
+.rev{border-top:1px solid #f3f4f6;padding:.8rem 0;font-size:.82rem;line-height:1.8}
+.rev .qn{font-weight:900;color:#dc2626;font-size:.72rem}
+.rev .qt{font-weight:700;margin:.2rem 0 .35rem}
+.rev .ya{color:#dc2626}
+.rev .ca{color:#16a34a;font-weight:800}
+.rev .meta{font-size:.7rem;color:#6b7280;margin-top:.25rem}
+.rev .ex{font-size:.74rem;color:#4b5563;margin-top:.2rem}
+.hide{display:none!important}
+
+/* ===== ثيم موحّد: سؤال بنمط A (كروت واضحة) + نتيجة بنمط B (شريط كحلي + عمودين) ===== */
+body{background:#f1f5f9}
+.wrap{max-width:34rem}
+.card{border-radius:1.25rem;border:1px solid #dbe3ee;box-shadow:0 6px 24px rgba(30,58,138,.08)}
+.qtext{font-size:1.22rem;line-height:1.9;font-weight:900;color:#0f172a}
+.opt{border-width:2px;border-radius:1rem;padding:1rem 1.05rem;font-size:.98rem;font-weight:700;border-color:#e2e8f0;background:#fff}
+.opt .k{width:1.9rem;height:1.9rem;font-size:.85rem;background:#eef2ff;color:#1E3A8A}
+.opt.ok{background:#dcfce7;border-color:#16a34a;color:#14532d;box-shadow:0 0 0 3px rgba(22,163,74,.15)}
+.opt.ok .k{background:#16a34a;color:#fff}
+.opt.bad{background:#fee2e2;border-color:#dc2626;color:#7f1d1d;box-shadow:0 0 0 3px rgba(220,38,38,.15)}
+.opt.bad .k{background:#dc2626;color:#fff}
+.feedback{border-radius:1rem;font-size:.92rem;line-height:1.9;padding:1rem}
+.feedback.bad{background:#fef2f2;border:1.5px solid #fecaca;color:#7f1d1d}
+.feedback.good{background:#f0fdf4;border:1.5px solid #bbf7d0;color:#14532d}
+.feedback .src{font-size:.8rem;padding:.3rem .7rem}
+.rev{border-inline-start:5px solid #dc2626;border-radius:.9rem;background:#fff;padding:1rem;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+.rev .qn{font-size:.8rem;color:#b91c1c}
+.rev .ca{color:#15803d;font-weight:800}
+.rev .ya{color:#b91c1c;font-weight:700}
+#resultView .card{border:1px solid #cbd5e1;border-inline-start:6px solid #1E3A8A;border-radius:.85rem;box-shadow:none}
+#resultView .score{background:#1E3A8A;color:#fff;border-radius:.8rem;padding:1.1rem;margin:-1.1rem -1.1rem 1rem;display:flex;align-items:baseline;gap:.6rem;justify-content:center}
+#resultView .score b{color:#fff;font-size:3.4rem;line-height:1}
+#resultView .score span{color:#dbeafe;font-size:.85rem}
+#resultView .bar{background:#e2e8f0}
+#resultView .bar i{background:#22c55e}
+#secScore{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+#secScore .sec-row{background:#f8fafc;border:1px solid #e2e8f0;border-inline-start:4px solid #1E3A8A}
+
+
+.mt-hint{font-size:.74rem;color:#6b7280;margin-bottom:.7rem;line-height:1.6}
+.mt-row{display:flex;align-items:center;gap:.5rem;margin-bottom:.55rem}
+.mt-l{flex:1;font-size:.82rem;font-weight:700;color:#1f2937;line-height:1.6}
+.mt-s{flex:1;min-width:0;font-family:inherit;font-size:.78rem;font-weight:700;color:#1f2937;background:#fff;
+      border:2px solid #e5e7eb;border-radius:.6rem;padding:.55rem .45rem;outline:none}
+.mt-s:focus{border-color:#1E3A8A}
+.mt-s.ok{border-color:#16a34a;background:#f0fdf4;color:#166534}
+.mt-s.bad{border-color:#dc2626;background:#fef2f2;color:#991b1b}
+
+/* ── السؤال بعرض الشاشة على الفون ── */
+#quizView{display:flex;flex-direction:column}
+#quizView .card{display:flex;flex-direction:column}
+@media (max-width:520px){
+  .wrap{padding:.7rem .8rem 1.1rem}
+  #quizView{min-height:calc(100vh - 122px);justify-content:center;gap:.5rem}
+  #quizView .card{min-height:80vh;width:100%;padding:1.05rem 1rem 1.15rem;margin-bottom:0;justify-content:flex-start}
+  #fb:not(:empty){margin-bottom:3.4rem}
+  .qtext{font-size:1.16rem;line-height:1.95;margin-bottom:1.05rem}
+  .opt{padding:1.05rem .9rem;margin-bottom:.35rem;font-size:.97rem;line-height:1.75;gap:.7rem;align-items:center}
+  .opt .k{width:1.95rem;height:1.95rem;font-size:.92rem}
+  #qBody{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-evenly;gap:.15rem}
+  #nextBtn,.btn.small{padding:1rem;font-size:1rem;min-height:3.3rem}
+  #quizView #nextBtn{position:sticky;bottom:.5rem;box-shadow:0 8px 20px rgba(30,58,138,.28);z-index:6}
+  .btn{min-height:3.3rem;font-size:1rem;padding:1rem}
+  .mt-row{margin-bottom:.7rem}
+  .mt-l{font-size:.92rem}
+  .mt-s{padding:.75rem .5rem;font-size:.9rem}
+  .num-in{padding:1rem;font-size:1.1rem}
+}
+
+.feedback .src{display:flex!important;width:fit-content;margin-top:.5rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="../index.html">← المنصة</a>
+    <span class="badge">ASTM D2487-25</span>
+  </div>
+
+  <!-- START -->
+  <div id="startView">
+    <div class="card">
+      <h1>اختبر نفسك — تصنيف التربة للأغراض الهندسية (النظام الموحد USCS)</h1>
+      <p class="sub">٤١ سؤال على كل بنود دليل ASTM D2487-25 (٤٥ صفحة). كل سؤال مربوط ببنده ورقم صفحته، وكل إجابة معاها شرح سطر واحد من النص.</p>
+      <div class="stats">
+        <div class="stat"><b id="stTotal">39</b><span>سؤال</span></div>
+        <div class="stat"><b id="stClauses">0</b><span>بند</span></div>
+        <div class="stat"><b>٤٥</b><span>صفحة</span></div>
+      </div>
+      <button class="btn" onclick="startQuiz()">ابدأ الأسئلة</button>
+      <div class="sec-list" id="secList"></div>
+    </div>
+  </div>
+
+  <!-- QUESTION -->
+  <div id="quizView" class="hide">
+    <div class="prog"><i id="progBar" style="width:0%"></i></div>
+    <div class="qmeta"><span id="qCounter">سؤال 1 من 39</span><span class="chip" id="qType">اختيار</span></div>
+    <div class="card">
+      <div class="qtext" id="qText"></div>
+      <div id="qBody"></div>
+      <div class="feedback" id="fb"></div>
+      <button class="btn small" id="nextBtn" style="margin-top:.8rem;display:none" onclick="nextQ()">السؤال اللي بعده</button>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="resultView" class="hide">
+    <div class="card">
+      <div class="score"><b id="scorePct">0%</b><span id="scoreLine"></span></div>
+      <div class="bar"><i id="scoreBar" style="width:0%"></i></div>
+      <div class="sec-list" id="secScore"></div>
+      <button class="btn" style="margin-top:1rem" onclick="reviewWrong()" id="revBtn">راجع أخطاءك</button>
+      <button class="btn ghost" onclick="retryWrong()" id="retryBtn">أعد الأسئلة الغلط بس</button>
+      <button class="btn ghost" onclick="restartAll()">من الأول</button>
+    </div>
+    <div id="reviewBox" class="card hide"></div>
+  </div>
+</div>
+
+<script>
+var DATA = [{"n": 1, "sec": "النطاق والتعريفات", "type": "اختيار", "q": "التصنيف في الممارسة دي مبني على إيه؟", "opts": ["اللون والرائحة", "تحديد معملية لتوزيع حجوم الحبيبات وحد السيولة ودليل اللدونة", "الفحص البصري بس", "مقاومة الاختراق"], "ans": 1, "clause": "1.1", "page": 3, "ex": "بند 1.1: تصنيف التربة المعدنية والعضوية المعدنية للأغراض الهندسية بناءً على توزيع الحبيبات وحد السيولة ودليل اللدونة."}, {"n": 2, "sec": "النطاق والتعريفات", "type": "اختيار", "q": "رمز المجموعة بيتحدد على أساس الجزء المار من أي منخل؟", "opts": ["0.075 مم", "75 مم (3 بوصة)", "19 مم", "4.75 مم"], "ans": 1, "clause": "1.2", "page": 4, "ex": "بند 1.2: جزء رمز المجموعة مبني على اختبارات الجزء المار من منخل 75 مم (3 بوصة)."}, {"n": 3, "sec": "النطاق والتعريفات", "type": "صح/خطأ", "q": "النظام ده يصلح لتصنيف أي مادة، حتى التربة المصنعة أو المخلفات.", "opts": ["صح", "خطأ"], "ans": 1, "clause": "1.3", "page": 4, "ex": "بند 1.3: النظام مقصور على التربة الطبيعية (naturally occurring soils)."}, {"n": 4, "sec": "النطاق والتعريفات", "type": "اختيار", "q": "المواصفة دي نسخة ASTM من أي نظام تصنيف؟", "opts": ["نظام DIN", "النظام الموحد لتصنيف التربة USCS", "نظام آشتو AASHTO", "نظام MIT"], "ans": 1, "clause": "1.5", "page": 5, "ex": "بند 1.5: المواصفة هي نسخة ASTM من النظام الموحد لتصنيف التربة USCS."}, {"n": 5, "sec": "النطاق والتعريفات", "type": "اختيار", "q": "نظام التصنيف الموحد أصله بيرجع لأي نظام؟", "opts": ["نظام DIN الألماني", "نظام تصنيف المطارات اللي عمله كازاجراند في الأربعينيات", "نظام آشتو", "نظام بريتون وودز"], "ans": 1, "clause": "1.5", "page": 5, "ex": "بند 1.5: أساس النظام هو نظام تصنيف المطارات (Airfield Classification) اللي عمله A. Casagrande في أوائل الأربعينيات."}, {"n": 6, "sec": "النطاق والتعريفات", "type": "اختيار", "q": "الحصى الخشن (coarse gravel) بيمر ويتحجز بين أي منخلين؟", "opts": ["2.00 مم و0.425 مم", "75 مم و19 مم", "19 مم و4.75 مم", "4.75 مم و2.00 مم"], "ans": 1, "clause": "3.1.3.1", "page": 7, "ex": "بند 3.1.3.1: الحصى الخشن يمر من 75 مم ويتحجز على 19 مم (3/4 بوصة)."}, {"n": 7, "sec": "النطاق والتعريفات", "type": "اختيار", "q": "الحصى الناعم بيمر ويتحجز بين أي منخلين؟", "opts": ["75 مم و19 مم", "19 مم و4.75 مم", "4.75 مم و2.00 مم", "2.00 مم و0.425 مم"], "ans": 1, "clause": "3.1.3.2", "page": 7, "ex": "بند 3.1.3.2: الحصى الناعم يمر من 19 مم ويتحجز على منخل رقم 4 (4.75 مم)."}, {"n": 8, "sec": "النطاق والتعريفات", "type": "اختيار", "q": "الرمل المتوسط بيمر ويتحجز بين أي منخلين؟", "opts": ["4.75 و2.00 مم", "2.00 مم و0.425 مم", "0.425 مم و0.075 مم", "19 مم و4.75 مم"], "ans": 1, "clause": "3.1.7.2", "page": 9, "ex": "بند 3.1.7.2: الرمل المتوسط يمر من رقم 10 (2.00 مم) ويتحجز على رقم 40 (0.425 مم)."}, {"n": 9, "sec": "النطاق والتعريفات", "type": "اختيار", "q": "الطين العضوي بيتعرف إزاي معمليًا؟", "opts": ["اللون غامق بس", "حد السيولة بعد التجفيف في الفرن أقل من 75% من قيمته قبل التجفيف", "حد السيولة أعلى من 50", "دليل اللدونة أكبر من 20"], "ans": 1, "clause": "3.1.4", "page": 7, "ex": "بند 3.1.4: الطين العضوي حد سيولته بعد التجفيف في الفرن أقل من 75% من حد السيولة قبل التجفيف."}, {"n": 10, "sec": "النطاق والتعريفات", "type": "اختيار", "q": "الخث (Peat) بيتكون أساسًا من إيه؟", "opts": ["سلت غير لدن", "أنسجة نباتية في مراحل تحلل مختلفة برائحة عضوية ولون بني غامق لأسود وقوام إسفنجي", "حصى ورمل", "طين لدن"], "ans": 1, "clause": "3.1.6", "page": 8, "ex": "بند 3.1.6: الخث أنسجة نباتية في مراحل تحلل مختلفة، رائحة عضوية، لون بني غامق لأسود، قوام إسفنجي."}, {"n": 11, "sec": "النطاق والتعريفات", "type": "اختيار", "q": "معامل الانحناء Cc بيتحسب إزاي؟", "opts": ["D30 ÷ D60", "(D30)² ÷ (D10 × D60)", "D60 ÷ D10", "D10 ÷ D60"], "ans": 1, "clause": "3.2.1", "page": 9, "ex": "بند 3.2.1: Cc = (D30)² / (D10 × D60)."}, {"n": 12, "sec": "النطاق والتعريفات", "type": "اختيار", "q": "معامل الانتظام Cu بيتحسب إزاي؟", "opts": ["(D30)² ÷ (D10×D60)", "D30 ÷ D10", "D60 ÷ D10", "D10 ÷ D60"], "ans": 2, "clause": "3.2.2", "page": 10, "ex": "بند 3.2.2: Cu = D60 / D10."}, {"n": 13, "sec": "متطلبات الاختبار", "type": "اختيار", "q": "عينة أساسها أنسجة نباتية بلون غامق ورائحة عضوية بتتصنف إيه؟", "opts": ["SM", "GP", "PT وتتعامل كخث بدون إجراءات التصنيف التالية", "CL"], "ans": 2, "clause": "7.1", "page": 20, "ex": "بند 7.1: تُصنف خث PT ولا تخضع لإجراءات التصنيف التالية."}, {"n": 14, "sec": "متطلبات الاختبار", "type": "اختيار", "q": "نسبة المادة المتحجزة على منخل 75 مم بتتعامل إزاي؟", "opts": ["تضاف للنواعم", "مش مهمة", "تتحسب وتُبلغ كمعلومة مساعدة مع أقصى مقاس حبيبة", "تتشال من العينة"], "ans": 2, "clause": "8.3", "page": 21, "ex": "بند 8.3: النسبة بالوزن الجاف للمتحجز على 75 مم وأقصى مقاس حبيبة يُبلغ عنهم كمعلومة مساعدة."}, {"n": 15, "sec": "متطلبات الاختبار", "type": "اختيار", "q": "لو النواعم أقل من 5%، الاختبار المطلوب إيه؟", "opts": ["مفيش اختبار", "تحليل كيميائي", "منحنى توزيع حجوم الحبيبات للجزء الأخشن من منخل 200", "حد السيولة واللدونة بس"], "ans": 2, "clause": "8.4.1", "page": 21, "ex": "بند 8.4.1: منحنى توزيع حجوم الحبيبات للجزء الأخشن من منخل 75 ميكرومتر."}, {"n": 16, "sec": "متطلبات الاختبار", "type": "اختيار", "q": "لو النواعم من 5 لـ15%، المطلوب إيه؟", "opts": ["حد السيولة بس", "مفيش", "منحنى التوزيع + حد السيولة ودليل اللدونة", "منحنى التوزيع بس"], "ans": 2, "clause": "8.4.2", "page": 21, "ex": "بند 8.4.2: منحنى توزيع الحبيبات مع حد السيولة ودليل اللدونة حسب D4318."}, {"n": 17, "sec": "متطلبات الاختبار", "type": "اختيار", "q": "لو النواعم 15% أو أكثر، المطلوب إيه؟", "opts": ["الكثافة الجافة", "تحليل منخلي للجزء الخشن بس", "نسب النواعم والرمل والحصى مع حد السيولة ودليل اللدونة", "منحنى التوزيع بس"], "ans": 2, "clause": "8.4.3", "page": 22, "ex": "بند 8.4.3: تحديد نسب النواعم والرمل والحصى مع حد السيولة ودليل اللدونة."}, {"n": 18, "sec": "التصنيف الناعم", "type": "اختيار", "q": "التربة بتتصنف ناعمة الحبيبات إمتى؟", "opts": ["لما أكثر من 50% تتحجز على منخل 200", "لما كل العينة تمر من منخل 4", "لما 50% أو أكثر من الكتلة الجافة تمر من منخل 200", "لما 35% أو أكثر تمر"], "ans": 2, "clause": "9.1", "page": 25, "ex": "بند 9.1: ناعمة الحبيبات لو 50% أو أكثر بالكتلة الجافة يمر من منخل 75 ميكرومتر (رقم 200)."}, {"n": 19, "sec": "التصنيف الناعم", "type": "اختيار", "q": "الطين الهزيل CL بيتحدد إمتى؟", "opts": ["دليل اللدونة أكبر من 20", "اللون فاتح", "حد السيولة أقل من 50", "حد السيولة 50 أو أكثر"], "ans": 2, "clause": "10.1.1", "page": 26, "ex": "بند 10.1.1: CL لو حد السيولة أقل من 50."}, {"n": 20, "sec": "التصنيف الناعم", "type": "اختيار", "q": "الطين السمين CH بيتحدد إمتى؟", "opts": ["نسبة النواعم 15%", "حد السيولة أقل من 50", "حد السيولة 50 أو أكثر", "دليل اللدونة أقل من 4"], "ans": 2, "clause": "10.1.2", "page": 26, "ex": "بند 10.1.2: CH لو حد السيولة 50 أو أكثر."}, {"n": 21, "sec": "التصنيف الناعم", "type": "اختيار", "q": "الطين السليتي CL-ML بيتحدد إمتى؟", "opts": ["حد السيولة 50 أو أكثر", "التربة عضوية", "النقطة على أو فوق خط A ودليل اللدونة من 4 لـ7", "دليل اللدونة أكبر من 7"], "ans": 2, "clause": "10.1.3", "page": 26, "ex": "بند 10.1.3: CL-ML لو النقطة على أو فوق خط A ودليل اللدونة بين 4 و7."}, {"n": 22, "sec": "التصنيف الناعم", "type": "اختيار", "q": "اختبار حد السيولة الثاني للتربة العضوية بيتعمل على عينة مجففة عند درجة حرارة كام؟", "opts": ["110 ± 5 °م", "60 °م", "200 °م", "23 °م"], "ans": 0, "clause": "10.3.1", "page": 28, "ex": "بند 10.3.1: تجفيف في فرن عند 110 ± 5 °م لكتلة ثابتة ثم إعادة اختبار حد السيولة."}, {"n": 23, "sec": "التصنيف الناعم", "type": "إكمال رقم", "q": "التربة تبقى عضوية لو حد السيولة بعد التجفيف أقل من كام ٪ من حد السيولة الأصلي؟", "opts": [], "ans": "75", "clause": "10.3.2", "page": 28, "ex": "بند 10.3.2: عضوية لو حد السيولة بعد التجفيف أقل من 75% من حد السيولة قبل التجفيف."}, {"n": 24, "sec": "التصنيف الناعم", "type": "اختيار", "q": "التربة الناعمة اللي بيتحجز منها 15% لـ29% على منخل 200، بتضاف لكلام اسمها إيه؟", "opts": ["with sand أو with gravel", "sandy أو gravelly", "with cobbles", "مفيش إضافة"], "ans": 0, "clause": "10.4", "page": 30, "ex": "بند 10.4: لو المحتجز على منخل 200 من 15% لأقل من 30%، تضاف with sand أو with gravel (الأغلب)."}, {"n": 25, "sec": "التصنيف الناعم", "type": "اختيار", "q": "لو 30% أو أكثر من العينة محتجز على منخل 200، بتضاف إيه للاسم؟", "opts": ["sandy أو gravelly", "with sand أو with gravel", "with cobbles", "مفيش"], "ans": 0, "clause": "10.5", "page": 30, "ex": "بند 10.5: لو 30% أو أكثر محتجز على منخل 200، تضاف sandy أو gravelly حسب نوع الجزء الخشن."}, {"n": 26, "sec": "التصنيف الخشن", "type": "اختيار", "q": "التربة بتتصنف حصى إمتى؟", "opts": ["أكثر من 50% من الجزء الخشن محتجز على منخل رقم 4", "50% أو أكثر من الجزء الخشن يمر من رقم 4", "أكثر من 50% من العينة يمر من منخل 200", "نسبة النواعم أقل من 5%"], "ans": 0, "clause": "11.1", "page": 31, "ex": "بند 11.1: حصى لو أكثر من 50% من الجزء الخشن (المحتجز على 200) محتجز على منخل رقم 4 (4.75 مم)."}, {"n": 27, "sec": "التصنيف الخشن", "type": "اختيار", "q": "التربة بتتصنف رمل إمتى؟", "opts": ["50% أو أكثر من الجزء الخشن يمر من منخل رقم 4", "أكثر من 50% محتجز على رقم 4", "أكثر من 50% يمر من رقم 200", "فيها نواعم 12%"], "ans": 0, "clause": "11.2", "page": 31, "ex": "بند 11.2: رمل لو 50% أو أكثر من الجزء الخشن يمر من منخل رقم 4."}, {"n": 28, "sec": "التصنيف الخشن", "type": "اختيار", "q": "معاملات الانتظام والانحناء بتتحسب إمتى؟", "opts": ["لو 12% أو أقل من العينة يمر من منخل 200", "لو 15% أو أكثر يمر", "لو 5% أو أكثر يمر", "دايمًا"], "ans": 0, "clause": "11.3", "page": 32, "ex": "بند 11.3: لو 12% أو أقل يمر من منخل 75 ميكرومتر، يُرسم منحنى التوزيع ويُحسب Cu وCc."}, {"n": 29, "sec": "التصنيف الخشن", "type": "اختيار", "q": "شرط GW للحصى جيد التدرج؟", "opts": ["Cu ≥ 4.0 و Cc بين 1.0 و3.0", "Cu ≥ 6.0 و Cc بين 1.0 و3.0", "Cu ≥ 4.0 و Cc أي قيمة", "Cc بين 1 و3 بس"], "ans": 0, "clause": "11.3.1", "page": 32, "ex": "بند 11.3.1: GW لو Cu ≥ 4.0 وCc بين 1.0 و3.0 (وللرمل SW: Cu ≥ 6.0 وCc بين 1.0 و3.0)."}, {"n": 30, "sec": "التصنيف الخشن", "type": "اختيار", "q": "شرط SW للرمل جيد التدرج؟", "opts": ["Cu ≥ 6.0 و Cc بين 1.0 و3.0", "Cu ≥ 10", "Cc أكبر من 3", "Cu ≥ 4.0"], "ans": 0, "clause": "11.3.1", "page": 32, "ex": "بند 11.3.1: للرمل SW يشترط Cu ≥ 6.0 وCc بين 1.0 و3.0."}, {"n": 31, "sec": "التصنيف الخشن", "type": "اختيار", "q": "لو شرط التدرج الجيد مش متحقق، التصنيف يبقى إيه؟", "opts": ["GP أو SP رديء التدرج", "GW أو SW", "GC أو SC", "CL أو ML"], "ans": 0, "clause": "11.3.2", "page": 33, "ex": "بند 11.3.2: لو Cu أو Cc مش محققين، يُصنف GP أو SP رديء التدرج."}, {"n": 32, "sec": "التصنيف الخشن", "type": "اختيار", "q": "الطيني GC أو SC بيتحدد إمتى؟", "opts": ["النقطة على أو فوق خط A ودليل اللدونة أكبر من 7", "دليل اللدونة أقل من 4", "النقطة تحت خط A", "دليل اللدونة من 4 لـ7"], "ans": 0, "clause": "11.4.1", "page": 34, "ex": "بند 11.4.1: GC أو SC لو النواعم طينية: النقطة على أو فوق خط A ودليل اللدونة أكبر من 7."}, {"n": 33, "sec": "التصنيف الخشن", "type": "اختيار", "q": "السليتي GM أو SM بيتحدد إمتى؟", "opts": ["دليل اللدونة أكبر من 7", "النقطة على خط A", "حد السيولة 50 أو أكثر", "النقطة تحت خط A أو دليل اللدونة أقل من 4"], "ans": 3, "clause": "11.4.2", "page": 35, "ex": "بند 11.4.2: GM أو SM لو النواعم سلتية: تحت خط A أو دليل اللدونة أقل من 4."}, {"n": 34, "sec": "التصنيف الخشن", "type": "اختيار", "q": "لو النواعم واقعة في منطقة CL-ML، التصنيف يبقى إيه؟", "opts": ["GM بس", "SM بس", "CL", "GC-GM للحصى أو SC-SM للرمل"], "ans": 3, "clause": "11.4.3", "page": 35, "ex": "بند 11.4.3: لو النواعم سلتية طينية CL-ML، يُصنف GC-GM للحصى أو SC-SM للرمل."}, {"n": 35, "sec": "التصنيف الخشن", "type": "اختيار", "q": "الرمز المزدوج بيتستخدم لو النواعم بين كام؟", "opts": ["12% و15%", "15% و29%", "30% و50%", "5% و12%"], "ans": 3, "clause": "11.5", "page": 36, "ex": "بند 11.5: لو 5% إلى 12% من العينة يمر من منخل 200، تصنيف مزدوج برمزين."}, {"n": 36, "sec": "التصنيف الخشن", "type": "اختيار", "q": "لو العينة حصى لكن فيها 15% أو أكثر رمل، بيتضاف للاسم إيه؟", "opts": ["sandy", "with cobbles", "مفيش", "with sand"], "ans": 3, "clause": "11.6", "page": 38, "ex": "بند 11.6: لو 15% أو أكثر من المكوّن الخشن التاني، يضاف with gravel أو with sand للاسم."}, {"n": 37, "sec": "التصنيف الخشن", "type": "اختيار", "q": "لو العينة الحقلية كان فيها كتل كبيرة أو صخور، بيتضاف للاسم إيه؟", "opts": ["sandy", "gravelly", "with silt", "with cobbles أو with cobbles and boulders"], "ans": 3, "clause": "11.7", "page": 38, "ex": "بند 11.7: يضاف with cobbles أو with cobbles and boulders للاسم."}, {"n": 38, "sec": "التقرير", "type": "اختيار", "q": "الوصف الكامل لازم يشمل إيه؟", "opts": ["الرمز بس", "اللون والرائحة بس", "الكثافة بس", "اسم المجموعة ورمزها ونتائج الاختبارات المعملية ونسب الحصى والرمل والنواعم"], "ans": 3, "clause": "12.1", "page": 39, "ex": "بند 12.1: الوصف الكامل يشمل الاسم والرمز ونتائج الاختبارات ونسب الحصى والرمل والنواعم ومنحنى التوزيع لو استُخدم."}, {"n": 39, "sec": "التقرير", "type": "اختيار", "q": "أي كلمة من دول مش من الكلمات المفتاحية للمواصفة؟", "opts": ["USCS", "Atterberg limits", "gradation", "slump test"], "ans": 3, "clause": "13.1", "page": 40, "ex": "بند 13.1: الكلمات المفتاحية تشمل USCS وAtterberg limits وgradation وclassification وغيرها، وslump test مش منها."}, {"n": 40, "sec": "الملاحق", "type": "اختيار", "q": "في النظام المختصر، الرمز بيتحط بين إيه؟", "opts": ["علامات تنصيص", "شرطتين", "مفيش", "أقواس زي s(CL)"], "ans": 3, "clause": "X3.4", "page": 45, "ex": "ملحق X3.4: رمز التصنيف يوضع بين أقواس زي s(CL) أو (SP-SM)g."}, {"n": 41, "sec": "الملاحق", "type": "اختيار", "q": "البادئة g في النظام المختصر معناها إيه؟", "opts": ["with gravel", "with cobbles", "gypsum", "gravelly (حصوية)"], "ans": 3, "clause": "X3.3", "page": 45, "ex": "ملحق X3.3: البادئة s = sandy وg = gravelly، واللاحقة s = with sand وg = with gravel."}];
+var SECTIONS = ["النطاق والتعريفات", "متطلبات الاختبار", "التصنيف الناعم", "التصنيف الخشن", "التقرير", "الملاحق"];
+var CL = (function(){ var s={}; DATA.forEach(function(q){ s[q.clause]=1; }); return Object.keys(s).length; })();
+document.getElementById('stTotal').textContent = DATA.length;
+document.getElementById('stClauses').textContent = CL;
+document.getElementById('secList').innerHTML = SECTIONS.map(function(sec){
+  var n = DATA.filter(function(q){return q.sec===sec;}).length;
+  return '<div class="sec-row"><span>'+sec+'</span><b>'+n+' سؤال</b></div>';
+}).join('');
+
+var list = [], idx = 0, answers = [], order = [];
+
+function startQuiz(pool){
+  list = pool && pool.length ? pool.slice() : DATA.slice();
+  idx = 0; answers = list.map(function(){ return null; });
+  document.getElementById('startView').classList.add('hide');
+  document.getElementById('resultView').classList.add('hide');
+  document.getElementById('reviewBox').classList.add('hide');
+  document.getElementById('quizView').classList.remove('hide');
+  window.scrollTo(0,0);
+  renderQ();
+}
+
+function renderQ(){
+  var q = list[idx];
+  document.getElementById('progBar').style.width = Math.round((idx/list.length)*100) + '%';
+  document.getElementById('qCounter').textContent = 'سؤال ' + (idx+1) + ' من ' + list.length;
+  document.getElementById('qType').textContent = q.type;
+  document.getElementById('qText').textContent = q.q;
+  var body = document.getElementById('qBody');
+  var fb = document.getElementById('fb');
+  fb.className = 'feedback'; fb.innerHTML = '';
+  var nb = document.getElementById('nextBtn');
+  nb.style.display = 'none';
+  nb.textContent = (idx === list.length-1) ? 'اعرض النتيجة' : 'السؤال اللي بعده';
+  if (q.type === 'توصيل') {
+    body.innerHTML = '<div class="mt-hint">اختار من القايمة اللي جنب كل بند الإجابة اللي تناسبه</div>'
+      + q.pairs.map(function(p, i){
+          return '<div class="mt-row"><span class="mt-l">' + p[0] + '</span>'
+            + '<select class="mt-s" data-i="' + i + '"><option value="">اختار…</option>'
+            + q.rights.map(function(r, k){ return '<option value="' + k + '">' + r + '</option>'; }).join('')
+            + '</select></div>';
+        }).join('')
+      + '<button class="btn small" id="confBtn" onclick="submitMatch()">تأكيد الإجابة</button>';
+  } else if (q.type === 'إكمال رقم') {
+    body.innerHTML = '<input class="num-in" id="numIn" type="text" inputmode="decimal" placeholder="اكتب الرقم" autocomplete="off">'
+      + '<button class="btn small" id="confBtn" onclick="submitNum()">تأكيد</button>';
+    var el = document.getElementById('numIn');
+    el.addEventListener('keydown', function(e){ if(e.key === 'Enter') submitNum(); });
+  } else {
+    body.innerHTML = q.opts.map(function(op, i){
+      return '<button class="opt" data-i="'+i+'" onclick="choose('+i+')"><span class="k">'+ (i+1) +'</span><span>'+op+'</span></button>';
+    }).join('');
+  }
+  window.scrollTo(0,0);
+}
+
+function numEq(a, b){
+  var x = parseFloat(String(a).replace(/[٠-٩]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).replace(/[^0-9.]/g,''));
+  var y = parseFloat(String(b).replace(/[^0-9.]/g,''));
+  if (isNaN(x) || isNaN(y)) return String(a).trim() === String(b).trim();
+  return Math.abs(x - y) < 0.0001;
+}
+
+function submitNum(){
+  var v = document.getElementById('numIn').value;
+  if (!v.trim()) return;
+  answers[idx] = {given: v, ok: numEq(v, list[idx].ans)};
+  reveal();
+}
+
+function choose(i){
+  if (answers[idx]) return;
+  answers[idx] = {given: i, ok: (i === list[idx].ans)};
+  document.querySelectorAll('.opt').forEach(function(b, k){
+    b.disabled = true;
+    if (k === list[idx].ans) b.classList.add('ok');
+    else if (k === i) b.classList.add('bad');
+  });
+  reveal();
+}
+
+var PDF='../ASTM%20D2487-17(2025).Mo.elkasaby.pdf';
+function srcLink(q){
+  return '<a class="src" href="'+PDF+'#page='+q.page+'" target="_blank" rel="noopener" title="افتح المواصفة عند صفحة '+q.page+'"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-inline-end:.25rem"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>البند '+q.clause+' · صفحة '+q.page+'</a>';
+}
+function reveal(){
+  var q = list[idx], a = answers[idx];
+  var fb = document.getElementById('fb');
+  var right = (q.type === 'إكمال رقم') ? q.ans
+    : (q.type === 'توصيل' ? q.pairs.map(function(p){ return p[0] + ' ← ' + p[1]; }).join(' · ')
+    : q.opts[q.ans]);
+  fb.className = 'feedback show ' + (a.ok ? 'good' : 'bad');
+  fb.innerHTML = (a.ok ? '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-inline-end:.25rem"><path d="M20 6L9 17l-5-5"/></svg>صح. ' : '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-inline-end:.25rem"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>الإجابة الصح: <b>' + right + '</b>. ')
+    + q.ex
+    + srcLink(q);
+  var nb = document.getElementById('nextBtn');
+  nb.style.display = 'block';
+  if (window.matchMedia('(max-width:520px)').matches){
+    setTimeout(function(){
+      var bar = nb.getBoundingClientRect().height + 18;
+      var r = fb.getBoundingClientRect();
+      var over = r.bottom - (window.innerHeight - bar);
+      if (over > 0) window.scrollBy(0, over);
+    }, 80);
+  }
+}
+
+
+function submitMatch(){
+  var q = list[idx];
+  var sels = document.querySelectorAll('.mt-s');
+  var given = [];
+  for (var i = 0; i < sels.length; i++){
+    if (sels[i].value === '') return;
+    given.push(parseInt(sels[i].value, 10));
+  }
+  var ok = true;
+  for (var j = 0; j < given.length; j++){ if (given[j] !== q.key[j]) ok = false; }
+  answers[idx] = {given: given, ok: ok};
+  for (var k = 0; k < sels.length; k++){
+    sels[k].disabled = true;
+    sels[k].classList.add(given[k] === q.key[k] ? 'ok' : 'bad');
+  }
+  reveal();
+}
+
+function nextQ(){
+  if (idx < list.length - 1) { idx++; renderQ(); }
+  else showResult();
+}
+
+function showResult(){
+  document.getElementById('quizView').classList.add('hide');
+  document.getElementById('resultView').classList.remove('hide');
+  var right = answers.filter(function(a){ return a && a.ok; }).length;
+  var pct = Math.round((right / list.length) * 100);
+  document.getElementById('scorePct').textContent = pct + '%';
+  document.getElementById('scoreLine').textContent = right + ' صح من ' + list.length + ' سؤال';
+  document.getElementById('scoreBar').style.width = pct + '%';
+  var wrong = answers.filter(function(a){ return a && !a.ok; }).length;
+  document.getElementById('revBtn').style.display = wrong ? 'block' : 'none';
+  document.getElementById('retryBtn').style.display = wrong ? 'block' : 'none';
+  document.getElementById('secScore').innerHTML = SECTIONS.map(function(sec){
+    var qs = list.map(function(q,i){ return {q:q, a:answers[i]}; }).filter(function(o){ return o.q.sec === sec; });
+    if (!qs.length) return '';
+    var ok = qs.filter(function(o){ return o.a && o.a.ok; }).length;
+    return '<div class="sec-row"><span>' + sec + '</span><b>' + ok + '/' + qs.length + '</b></div>';
+  }).join('');
+  window.scrollTo(0,0);
+}
+
+function reviewWrong(){
+  var box = document.getElementById('reviewBox');
+  var rows = list.map(function(q,i){ return {q:q, a:answers[i]}; }).filter(function(o){ return o.a && !o.a.ok; });
+  box.innerHTML = '<h3 style="font-size:.95rem;font-weight:900;margin-bottom:.5rem">مراجعة الأخطاء (' + rows.length + ')</h3>'
+    + rows.map(function(o){
+        var q = o.q;
+        var right = (q.type === 'إكمال رقم') ? q.ans
+          : (q.type === 'توصيل' ? q.pairs.map(function(p){ return p[0] + ' ← ' + p[1]; }).join(' · ')
+          : q.opts[q.ans]);
+        var mine = (q.type === 'إكمال رقم') ? o.a.given
+          : (q.type === 'توصيل' ? o.a.given.map(function(g, i){ return q.pairs[i][0] + ' ← ' + (q.rights[g] || '—'); }).join(' · ')
+          : (q.opts[o.a.given] || '—'));
+        return '<div class="rev"><div class="qn">سؤال ' + q.n + ' · ' + q.sec + '</div>'
+          + '<div class="qt">' + q.q + '</div>'
+          + '<div class="ya">إجابتك: ' + mine + '</div>'
+          + '<div class="ca">الصح: ' + right + '</div>'
+          + '<div class="meta">' + srcLink(q) + '</div>'
+          + '<div class="ex">' + q.ex + '</div></div>';
+      }).join('');
+  box.classList.remove('hide');
+  box.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function retryWrong(){
+  var pool = list.filter(function(q,i){ return answers[i] && !answers[i].ok; });
+  if (pool.length) startQuiz(pool);
+}
+
+function restartAll(){ startQuiz(null); }
+
+window.__quiz = {startQuiz:startQuiz, choose:choose, nextQ:nextQ, submitNum:submitNum, list:function(){return list;}, answers:function(){return answers;}};
+</script>
+</body>
+</html>

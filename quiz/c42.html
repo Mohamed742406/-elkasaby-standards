@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>اختبر نفسك — ASTM C42/C42M | منصة القصبي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#f8fafc;color:#1f2937;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+.wrap{max-width:32rem;margin:0 auto;padding:1rem}
+.top{display:flex;align-items:center;gap:.6rem;padding:.9rem 0 .6rem}
+.top a{color:#1E3A8A;text-decoration:none;font-weight:800;font-size:.82rem}
+.badge{background:#eff6ff;color:#1E3A8A;font-size:.68rem;font-weight:800;padding:.2rem .55rem;border-radius:.5rem;margin-right:auto;font-family:monospace;direction:ltr}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:1rem;padding:1.1rem;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:1rem}
+h1{font-size:1.15rem;font-weight:900;color:#111827;line-height:1.5;margin-bottom:.35rem}
+.sub{font-size:.8rem;color:#6b7280;line-height:1.7}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:1rem 0}
+.stat{background:#f9fafb;border:1px solid #eef2f7;border-radius:.75rem;padding:.6rem .4rem;text-align:center}
+.stat b{display:block;font-size:1.1rem;color:#1E3A8A;font-weight:900}
+.stat span{font-size:.66rem;color:#6b7280}
+.btn{display:block;width:100%;background:#1E3A8A;color:#fff;border:0;border-radius:.8rem;padding:.9rem;font-family:inherit;font-weight:800;font-size:.95rem;cursor:pointer}
+.btn.ghost{background:transparent;color:#1E3A8A;border:2px solid #1E3A8A;margin-top:.6rem}
+.btn.small{padding:.6rem;font-size:.85rem}
+.sec-list{display:flex;flex-direction:column;gap:.4rem;margin-top:.9rem}
+.sec-row{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;padding:.45rem .6rem;background:#f9fafb;border-radius:.6rem}
+.sec-row b{color:#1E3A8A}
+/* question screen */
+.prog{height:.45rem;background:#e5e7eb;border-radius:9999px;overflow:hidden;margin:.2rem 0 .9rem}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#1E3A8A,#3b82f6);border-radius:9999px;transition:width .25s}
+.qmeta{display:flex;justify-content:space-between;font-size:.7rem;color:#6b7280;margin-bottom:.7rem}
+.qmeta .chip{background:#eff6ff;color:#1E3A8A;font-weight:800;padding:.15rem .55rem;border-radius:.45rem}
+.qtext{font-size:1rem;font-weight:800;line-height:1.8;color:#111827;margin-bottom:1rem}
+.opt{display:flex;align-items:flex-start;gap:.6rem;width:100%;text-align:right;background:#fff;border:2px solid #e5e7eb;border-radius:.8rem;padding:.8rem .9rem;margin-bottom:.6rem;font-family:inherit;font-size:.88rem;font-weight:600;color:#374151;cursor:pointer;line-height:1.7;transition:.15s}
+.opt .k{flex-shrink:0;width:1.5rem;height:1.5rem;border-radius:50%;background:#f3f4f6;color:#6b7280;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800}
+.opt.sel{border-color:#1E3A8A;background:#eff6ff}
+.opt.sel .k{background:#1E3A8A;color:#fff}
+.opt.ok{border-color:#16a34a;background:#f0fdf4}
+.opt.ok .k{background:#16a34a;color:#fff}
+.opt.bad{border-color:#dc2626;background:#fef2f2}
+.opt.bad .k{background:#dc2626;color:#fff}
+.num-in{width:100%;border:2px solid #e5e7eb;border-radius:.8rem;padding:.85rem;font-family:inherit;font-size:1rem;font-weight:800;text-align:center;outline:none;margin-bottom:.6rem}
+.num-in:focus{border-color:#1E3A8A}
+.feedback{margin-top:.4rem;border-radius:.8rem;padding:.8rem .9rem;font-size:.8rem;line-height:1.8;display:none}
+.feedback.show{display:block}
+.feedback.good{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534}
+.feedback.bad{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
+.feedback .src,.rev .meta a{display:inline-flex;align-items:center;gap:.25rem;margin-top:.4rem;font-size:.72rem;font-weight:800;color:#1E3A8A;text-decoration:none;background:#eff6ff;border:1px solid #bfdbfe;border-radius:.45rem;padding:.2rem .55rem}
+.feedback .src:active,.rev .meta a:active{background:#dbeafe}
+/* result */
+.score{text-align:center;padding:.6rem 0 .4rem}
+.score b{display:block;font-size:2.6rem;font-weight:900;color:#1E3A8A;line-height:1.2}
+.score span{font-size:.8rem;color:#6b7280}
+.bar{height:.6rem;background:#e5e7eb;border-radius:9999px;overflow:hidden;margin:.8rem 0}
+.bar i{display:block;height:100%;background:#16a34a}
+.rev{border-top:1px solid #f3f4f6;padding:.8rem 0;font-size:.82rem;line-height:1.8}
+.rev .qn{font-weight:900;color:#dc2626;font-size:.72rem}
+.rev .qt{font-weight:700;margin:.2rem 0 .35rem}
+.rev .ya{color:#dc2626}
+.rev .ca{color:#16a34a;font-weight:800}
+.rev .meta{font-size:.7rem;color:#6b7280;margin-top:.25rem}
+.rev .ex{font-size:.74rem;color:#4b5563;margin-top:.2rem}
+.hide{display:none!important}
+
+/* ===== ثيم موحّد: سؤال بنمط A (كروت واضحة) + نتيجة بنمط B (شريط كحلي + عمودين) ===== */
+body{background:#f1f5f9}
+.wrap{max-width:34rem}
+.card{border-radius:1.25rem;border:1px solid #dbe3ee;box-shadow:0 6px 24px rgba(30,58,138,.08)}
+.qtext{font-size:1.22rem;line-height:1.9;font-weight:900;color:#0f172a}
+.opt{border-width:2px;border-radius:1rem;padding:1rem 1.05rem;font-size:.98rem;font-weight:700;border-color:#e2e8f0;background:#fff}
+.opt .k{width:1.9rem;height:1.9rem;font-size:.85rem;background:#eef2ff;color:#1E3A8A}
+.opt.ok{background:#dcfce7;border-color:#16a34a;color:#14532d;box-shadow:0 0 0 3px rgba(22,163,74,.15)}
+.opt.ok .k{background:#16a34a;color:#fff}
+.opt.bad{background:#fee2e2;border-color:#dc2626;color:#7f1d1d;box-shadow:0 0 0 3px rgba(220,38,38,.15)}
+.opt.bad .k{background:#dc2626;color:#fff}
+.feedback{border-radius:1rem;font-size:.92rem;line-height:1.9;padding:1rem}
+.feedback.bad{background:#fef2f2;border:1.5px solid #fecaca;color:#7f1d1d}
+.feedback.good{background:#f0fdf4;border:1.5px solid #bbf7d0;color:#14532d}
+.feedback .src{font-size:.8rem;padding:.3rem .7rem}
+.rev{border-inline-start:5px solid #dc2626;border-radius:.9rem;background:#fff;padding:1rem;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+.rev .qn{font-size:.8rem;color:#b91c1c}
+.rev .ca{color:#15803d;font-weight:800}
+.rev .ya{color:#b91c1c;font-weight:700}
+#resultView .card{border:1px solid #cbd5e1;border-inline-start:6px solid #1E3A8A;border-radius:.85rem;box-shadow:none}
+#resultView .score{background:#1E3A8A;color:#fff;border-radius:.8rem;padding:1.1rem;margin:-1.1rem -1.1rem 1rem;display:flex;align-items:baseline;gap:.6rem;justify-content:center}
+#resultView .score b{color:#fff;font-size:3.4rem;line-height:1}
+#resultView .score span{color:#dbeafe;font-size:.85rem}
+#resultView .bar{background:#e2e8f0}
+#resultView .bar i{background:#22c55e}
+#secScore{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+#secScore .sec-row{background:#f8fafc;border:1px solid #e2e8f0;border-inline-start:4px solid #1E3A8A}
+
+
+.mt-hint{font-size:.74rem;color:#6b7280;margin-bottom:.7rem;line-height:1.6}
+.mt-row{display:flex;align-items:center;gap:.5rem;margin-bottom:.55rem}
+.mt-l{flex:1;font-size:.82rem;font-weight:700;color:#1f2937;line-height:1.6}
+.mt-s{flex:1;min-width:0;font-family:inherit;font-size:.78rem;font-weight:700;color:#1f2937;background:#fff;
+      border:2px solid #e5e7eb;border-radius:.6rem;padding:.55rem .45rem;outline:none}
+.mt-s:focus{border-color:#1E3A8A}
+.mt-s.ok{border-color:#16a34a;background:#f0fdf4;color:#166534}
+.mt-s.bad{border-color:#dc2626;background:#fef2f2;color:#991b1b}
+
+/* ── السؤال بعرض الشاشة على الفون ── */
+#quizView{display:flex;flex-direction:column}
+#quizView .card{display:flex;flex-direction:column}
+@media (max-width:520px){
+  .wrap{padding:.7rem .8rem 1.1rem}
+  #quizView{min-height:calc(100vh - 122px);justify-content:center;gap:.5rem}
+  #quizView .card{min-height:80vh;width:100%;padding:1.05rem 1rem 1.15rem;margin-bottom:0;justify-content:flex-start}
+  #fb:not(:empty){margin-bottom:3.4rem}
+  .qtext{font-size:1.16rem;line-height:1.95;margin-bottom:1.05rem}
+  .opt{padding:1.05rem .9rem;margin-bottom:.35rem;font-size:.97rem;line-height:1.75;gap:.7rem;align-items:center}
+  .opt .k{width:1.95rem;height:1.95rem;font-size:.92rem}
+  #qBody{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-evenly;gap:.15rem}
+  #nextBtn,.btn.small{padding:1rem;font-size:1rem;min-height:3.3rem}
+  #quizView #nextBtn{position:sticky;bottom:.5rem;box-shadow:0 8px 20px rgba(30,58,138,.28);z-index:6}
+  .btn{min-height:3.3rem;font-size:1rem;padding:1rem}
+  .mt-row{margin-bottom:.7rem}
+  .mt-l{font-size:.92rem}
+  .mt-s{padding:.75rem .5rem;font-size:.9rem}
+  .num-in{padding:1rem;font-size:1.1rem}
+}
+
+.feedback .src{display:flex!important;width:fit-content;margin-top:.5rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="../index.html">← المنصة</a>
+    <span class="badge">ASTM C42/C42M</span>
+  </div>
+
+  <!-- START -->
+  <div id="startView">
+    <div class="card">
+      <h1>اختبر نفسك — استخراج واختبار القلوب الخرسانية المحفورة</h1>
+      <p class="sub">٣٢ سؤال على كل بنود دليل ASTM C42/C42M (٤٦ صفحة). كل سؤال مربوط ببنده ورقم صفحته، وكل إجابة معاها شرح سطر واحد من النص.</p>
+      <div class="stats">
+        <div class="stat"><b id="stTotal">39</b><span>سؤال</span></div>
+        <div class="stat"><b id="stClauses">0</b><span>بند</span></div>
+        <div class="stat"><b>٤٦</b><span>صفحة</span></div>
+      </div>
+      <button class="btn" onclick="startQuiz()">ابدأ الأسئلة</button>
+      <div class="sec-list" id="secList"></div>
+    </div>
+  </div>
+
+  <!-- QUESTION -->
+  <div id="quizView" class="hide">
+    <div class="prog"><i id="progBar" style="width:0%"></i></div>
+    <div class="qmeta"><span id="qCounter">سؤال 1 من 39</span><span class="chip" id="qType">اختيار</span></div>
+    <div class="card">
+      <div class="qtext" id="qText"></div>
+      <div id="qBody"></div>
+      <div class="feedback" id="fb"></div>
+      <button class="btn small" id="nextBtn" style="margin-top:.8rem;display:none" onclick="nextQ()">السؤال اللي بعده</button>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="resultView" class="hide">
+    <div class="card">
+      <div class="score"><b id="scorePct">0%</b><span id="scoreLine"></span></div>
+      <div class="bar"><i id="scoreBar" style="width:0%"></i></div>
+      <div class="sec-list" id="secScore"></div>
+      <button class="btn" style="margin-top:1rem" onclick="reviewWrong()" id="revBtn">راجع أخطاءك</button>
+      <button class="btn ghost" onclick="retryWrong()" id="retryBtn">أعد الأسئلة الغلط بس</button>
+      <button class="btn ghost" onclick="restartAll()">من الأول</button>
+    </div>
+    <div id="reviewBox" class="card hide"></div>
+  </div>
+</div>
+
+<script>
+var DATA = [{"n": 1, "sec": "النطاق", "type": "اختيار", "q": "الطريقة دي بتغطي إيه؟", "opts": ["اختبار الركام", "استخراج وتحضير واختبار القلوب الخرسانية المحفورة لتحديد الطول أو مقاومة الضغط أو مقاومة الشد بالانفصام", "اختبار الخرسانة الطازجة", "تصميم الخلطة"], "ans": 1, "clause": "1.1", "page": 2, "ex": "بند 1.1: تغطي استخراج وتحضير واختبار القلوب المحفورة من الخرسانة لتحديد الطول أو مقاومة الضغط أو مقاومة الشد بالانفصام."}, {"n": 2, "sec": "النطاق", "type": "اختيار", "q": "الطريقة دي تنطبق على قلوب الخرسانة المرشوشة (shotcrete)؟", "opts": ["أيوه للعينات الصغيرة", "لأ، والطريقة المناسبة ليها هي C1604", "أيوه", "أيوه بعد 28 يوم"], "ans": 1, "clause": "1.1", "page": 2, "ex": "بند 1.1: الطريقة غير مناسبة لقلوب الخرسانة المرشوشة، والطريقة C1604 هي المناسبة لاستخراج وتحضير واختبار قلوب الخرسانة المرشوشة."}, {"n": 3, "sec": "الأهمية", "type": "اختيار", "q": "القلوب بتُؤخذ عادة إمتى؟", "opts": ["بعد سنة بس", "لما يكون فيه شك في جودة الخرسانة في الموقع بسبب نتائج مقاومة منخفضة أو علامات تلف، أو لتوفير بيانات مقاومة لمنشآت قديمة", "دايمًا مع كل صبة", "بدل العينات القياسية"], "ans": 1, "clause": "3.2", "page": 6, "ex": "بند 3.2: تُؤخذ العينات عمومًا عند وجود شك في جودة الخرسانة في الموقع بسبب نتائج مقاومة منخفضة أثناء التنفيذ أو علامات تلف في المنشأ، وكذلك لتوفير بيانات مقاومة عن منشآت قديمة."}, {"n": 4, "sec": "الأهمية", "type": "اختيار", "q": "مقاومة الخرسانة بتتأثر بموقعها في العنصر الإنشائي إزاي؟", "opts": ["الأطراف أقوى", "الخرسانة في القاع بتميل تكون أقوى من اللي في الأعلى", "مفيش فرق", "الأعلى أقوى"], "ans": 1, "clause": "3.3", "page": 6, "ex": "بند 3.3: مقاومة الخرسانة تتأثر بموقعها في العنصر الإنشائي، والخرسانة في القاع تميل لأن تكون أقوى من اللي في الأعلى، ومقاومة القلب تتأثر باتجاهه بالنسبة للمستوى الأفقي للخرسانة (تقل لما تُقاس موازية للمستوى الأفقي)."}, {"n": 5, "sec": "الأهمية", "type": "اختيار", "q": "الرطوبة وقت الاختبار تأثيرها إيه؟", "opts": ["بتقلل الوزن بس", "بتأثر على المقاومة، ومفيش إجراء قياسي يضمن إن العينة في نفس حالة رطوبة الخرسانة في المنشأ", "مفيش تأثير", "بتأثر على اللون بس"], "ans": 1, "clause": "3.4", "page": 7, "ex": "بند 3.4: مقاومة الخرسانة المقاسة باختبار القلوب تتأثر بكمية وتوزيع الرطوبة في العينة وقت الاختبار، ومفيش إجراء قياسي لتجهيز العينة يضمن إنها في نفس حالة الرطوبة بتاعة المنشأ."}, {"n": 6, "sec": "الأهمية", "type": "اختيار", "q": "مقاومة القلب بتقارن بمقاومة الأسطوانة القياسية إزاي؟", "opts": ["ضعف", "عادة أقل، ومفيش علاقة وحيدة بين النوعين لخرسانة معينة", "دايمًا أعلى", "متساوية"], "ans": 1, "clause": "3.5", "page": 7, "ex": "بند 3.5: مقاومة الضغط المقاسة للقلب عادة أقل من مقاومة أسطوانة قياسية مصبوبة ومعالجة بشكل صحيح في نفس العمر، ومفيش علاقة وحيدة بين مقاومة النوعين لخرسانة معينة."}, {"n": 7, "sec": "الأهمية", "type": "اختيار", "q": "نسبة الطول للقطر (L/D) بتأثر على إيه؟", "opts": ["مفيش تأثير", "على مقاومة الضغط الظاهرية للقلب، فلازم تُراعى في تحضير العينة وتقييم النتائج", "على اللون", "على الوزن فقط"], "ans": 1, "clause": "3.7", "page": 10, "ex": "بند 3.7: مقاومة الضغط الظاهرية المقاسة بالقلب تتأثر بنسبة الطول للقطر (L/D) كما تُختبر، ولازم يُراعى ذلك في تحضير العينات وتقييم النتائج."}, {"n": 8, "sec": "الأجهزة", "type": "اختيار", "q": "لقمة الحفر المستخدمة؟", "opts": ["بدون لقم", "لقم ماسية مدمجة مركبة على برميل حفر", "لقم حديد عادية", "لقم خشب"], "ans": 1, "clause": "4.1", "page": 11, "ex": "بند 4.1: ماكينة حفر القلوب للحصول على عينات أسطوانية بلقم ماسية مدمجة مركبة على برميل حفر."}, {"n": 9, "sec": "الأجهزة", "type": "اختيار", "q": "مواصفات منشار تقطيع أطراف القلوب؟", "opts": ["حد صلب عادي", "بدون اشتراط", "حد قطع ماسي أو كربيد سيلكون قادر على القطع بدون إحداث شروخ أو خلخلة حبيبات الركام", "منشار خشب"], "ans": 2, "clause": "4.2", "page": 11, "ex": "بند 4.2: المنشار المستخدم لتقطيع أطراف القلوب له حد قطع ماسي أو كربيد سيلكون، وقادر على القطع بدون إحداث شروخ أو خلخلة لحبيبات الركام."}, {"n": 10, "sec": "الأجهزة", "type": "اختيار", "q": "دقة الميزان المطلوبة؟", "opts": ["50 جرام", "0.001 جرام", "5 جرام [0.01 رطل] على الأقل", "1 جرام"], "ans": 2, "clause": "4.3", "page": 11, "ex": "بند 4.3: ميزان دقيق لـ5 جرام [0.01 رطل] على الأقل."}, {"n": 11, "sec": "العينة", "type": "اختيار", "q": "القلوب بتُؤخذ إمتى بالنسبة لعمر الخرسانة؟", "opts": ["بعد 3 أيام", "بعد سنة", "لما تكون قوية كفاية لاستخراج العينة بدون إزعاج الرابطة بين المونة والركام، ولو الوقت يسمح ما تُزالش قبل 14 يوم", "بعد 24 ساعة"], "ans": 2, "clause": "5.1.1", "page": 11, "ex": "بند 5.1.1: لا تُؤخذ عينات الخرسانة المتصلدة لعمل عينات مقاومة إلا لما تكون الخرسانة قوية كفاية لاستخراجها بدون إزعاج الرابطة بين المونة والركام الخشن، ولو الوقت يسمح ما تُزالش قبل عمر 14 يوم."}, {"n": 12, "sec": "العينة", "type": "اختيار", "q": "القلوب اللي فيها حديد تسليح مدفون تُستخدم لتحديد المقاومة؟", "opts": ["أيوه لو الحديد صغير", "أيوه بعد القطع", "لأ، ممنوعة (ما عدا الألياف) إلا بسماح من محدد الاختبارات مع تسجيل التفاصيل", "أيوه دايمًا"], "ans": 2, "clause": "5.1.2", "page": 13, "ex": "بند 5.1.2: القلوب اللي فيها حديد تسليح مدفون (ما عدا الألياف) أو أجسام مدفونة تانية ممنوعة لتحديد مقاومة الخرسانة، إلا لو تعذر الحصول على عينة مطابقة لـ7.1 و7.2 وخالية من المعدن فيجوز للمحدد السماح بالاختبار مع تسجيل الحجم والشكل والموقع."}, {"n": 13, "sec": "العينة", "type": "اختيار", "q": "الحفر لازم يكون إزاي بالنسبة للسطح والوصلات؟", "opts": ["قريب من الوصلة", "في أي مكان", "عمودي على السطح وبعيد 150 مم [6 بوصة] على الأقل عن الوصلات المصبوبة أو الحواف الواضحة لوحدة الصب", "موازي للسطح"], "ans": 2, "clause": "5.2", "page": 14, "ex": "بند 5.2: لما القلب هُيختبر للمقاومة يُحفر عموديًا على السطح وبعيد 150 مم [6 بوصة] على الأقل عن الوصلات المصبوبة أو الحواف الواضحة لوحدة الصب، والمسافة دي ما تنطبقش على الحدود المصبوبة للعناصر الإنشائية."}, {"n": 14, "sec": "الأبعاد", "type": "اختيار", "q": "قطر قلوب تحديد سماكة الرصف أو البلاطات أو الحوائط؟", "opts": ["150 مم", "200 مم", "94 مم [3.70 بوصة] على الأقل عند قياس الأطوال وفق C174", "50 مم"], "ans": 2, "clause": "6.1", "page": 16, "ex": "بند 6.1: قلوب تحديد سماكة الرصف أو البلاطات أو الحوائط يكون قطرها 94 مم [3.70 بوصة] على الأقل عند قياس أطوالها وفق C174."}, {"n": 15, "sec": "الأبعاد", "type": "اختيار", "q": "قلوب مقاومة الضغط: أقل قطر؟", "opts": ["150 مم", "75 مم", "94 مم [3.70 بوصة] أو ضعف أقصى مقاس اسمي للركام الخشن أيهما أكبر", "50 مم"], "ans": 2, "clause": "7.1.1", "page": 17, "ex": "بند 7.1.1: قطر عينات القلب لتحديد مقاومة الضغط لا يقل عن 94 مم [3.70 بوصة] أو ضعف أقصى مقاس اسمي للركام الخشن أيهما أكبر."}, {"n": 16, "sec": "الأبعاد", "type": "اختيار", "q": "الطول المفضل للعينة بعد التغطية أو التجليخ؟", "opts": ["3 أضعاف القطر", "نصف القطر", "من 1.9 إلى 2.1 ضعف القطر", "1 ضعف القطر"], "ans": 2, "clause": "7.2.1", "page": 18, "ex": "بند 7.2.1: الطول المفضل للعينة المغطاة أو المجلخة بين 1.9 و2.1 ضعف القطر، ولو النسبة زادت على 2.1 يُقلَّل الطول لتقع النسبة بين 1.9 و2.1."}, {"n": 17, "sec": "الأبعاد", "type": "اختيار", "q": "القلب اللي أقصى طوله أقل من كام من قطره قبل التغطية ما يُختبرش؟", "opts": ["أقل من 95% من القطر، أو طوله أقل من قطره بعد التغطية أو التقطيع أو التجليخ", "50% من القطر", "150% من القطر", "بدون حد"], "ans": 0, "clause": "7.2.1", "page": 18, "ex": "بند 7.2.1: القلب اللي أقصى طول له أقل من 95% من قطره قبل التغطية، أو طوله أقل من قطره بعد التغطية أو التقطيع أو تجليخ الأطراف، ما يُختبرش."}, {"n": 18, "sec": "الأبعاد", "type": "اختيار", "q": "لو المقاومة هتُقارن بمقاومات مكعبات قياسية، النسبة L/D المطلوبة؟", "opts": ["من 1.00 إلى 1.05 بعد تجهيز الأطراف", "1.9 إلى 2.1", "1.5", "2.5"], "ans": 0, "clause": "7.2.2", "page": 19, "ex": "بند 7.2.2: لو مقاومة القلوب هتُقارن بمقاومات محددة مبنية على مكعبات خرسانة قياسية، تُختبر القلوب بنسبة L/D بعد تجهيز الأطراف بين 1.00 و1.05 إلا لو حدد غير ذلك."}, {"n": 19, "sec": "الترطيب", "type": "اختيار", "q": "بعد الحفر، القلوب بتتحفظ إزاي؟", "opts": ["يُمسح ماء الحفر ويُترك السطح يجف، ثم تُوضع في أكياس بلاستيك منفصلة أو أوعية غير ماصة محكمة في موعد لا يتجاوز ساعة من الحفر", "تُترك في الهواء", "تُغمر في الماء", "تُجفَّف بالفرن"], "ans": 0, "clause": "7.3.1", "page": 20, "ex": "بند 7.3.1: بعد الحفر يُمسح ماء الحفر من السطح ويُترك الباقي يتبخر، وعندما تبان الأسطح جافة وفي موعد لا يتجاوز ساعة من الحفر تُوضع القلوب في أكياس بلاستيك منفصلة أو أوعية غير ماصة محكمة لمنع فقد الرطوبة، وتُحفظ في حرارة محيطة."}, {"n": 20, "sec": "الترطيب", "type": "اختيار", "q": "تجهيز الأطراف بالماء لازم يكتمل خلال كام من الحفر؟", "opts": ["يومين على الأكثر", "ساعة", "7 أيام", "30 يوم"], "ans": 0, "clause": "7.3.2", "page": 20, "ex": "بند 7.3.2: لو استُخدم الماء في تقطيع أو تجليخ أطراف القلوب تُكمل العمليات في أسرع وقت وليس بعد يومين من الحفر إلا لو حدد غير ذلك، مع تقليل مدة التعرض للماء."}, {"n": 21, "sec": "الترطيب", "type": "اختيار", "q": "أقل مدة بقاء القلوب في الأكياس المحكمة بعد آخر تبلل قبل الاختبار؟", "opts": ["5 أيام", "24 ساعة", "ساعة", "28 يوم"], "ans": 0, "clause": "7.3.3", "page": 21, "ex": "بند 7.3.3: تبقى القلوب في الأكياس البلاستيكية المحكمة أو الأوعية غير الماصة 5 أيام على الأقل بعد آخر تبلل وقبل الاختبار، لتقليل تدرجات الرطوبة الناتجة من الحفر أو البلل أثناء التقطيع."}, {"n": 22, "sec": "التحضير", "type": "اختيار", "q": "أقصى بروز مسموح على سطح الطرف؟", "opts": ["5 مم [0.2 بوصة]", "1 مم", "20 مم", "بدون حد"], "ans": 0, "clause": "7.4.1", "page": 22, "ex": "بند 7.4.1: أي بروزات لا تمتد أكثر من 5 مم [0.2 بوصة] فوق أسطح الأطراف."}, {"n": 23, "sec": "التحضير", "type": "اختيار", "q": "أقصى ميل مسموح لعدم التعامد على المحور الطولي؟", "opts": ["1:0.3d [1:8d] حيث d متوسط قطر القلب", "1:2", "1:100", "بدون حد"], "ans": 0, "clause": "7.4.2", "page": 22, "ex": "بند 7.4.2: أسطح الأطراف لا تنحرف عن التعامد على المحور الطولي بميل أكبر من 1:0.3d [1:8d] حيث d متوسط قطر القلب."}, {"n": 24, "sec": "التحضير", "type": "اختيار", "q": "القلب اللي أطرافه مش مطابقة لـC39 بيتعمل فيه إيه؟", "opts": ["يُقطع أو يُجلخ أو يُغطى بأغطية ملتصقة وفق C617، أو بأغطية غير ملتصقة وفق C1231", "يُرفض", "يُختبر كما هو", "يُعاد حفره"], "ans": 0, "clause": "7.6", "page": 24, "ex": "بند 7.6: لو الأطراف مش مطابقة لمتطلبات التعامد أو الاستواء في C39 تُقطع أو تُجلخ لتطابقها أو تُغطى بأغطية ملتصقة وفق C617، ويمكن استخدام أغطية غير ملتصقة وفق C1231 بشرط تحقيق حدود الفجوة."}, {"n": 25, "sec": "التحضير", "type": "اختيار", "q": "القطر المتوسط بيتحدد إزاي؟", "opts": ["قياس واحد في القمة", "قياس عند القاعدة", "حسب الوزن", "متوسط قياسين متعامدين عند منتصف ارتفاع القلب، ويُسجل لأقرب 0.2 مم لو الفرق بين القطرين لا يزيد على 2% من المتوسط"], "ans": 3, "clause": "7.7.2", "page": 25, "ex": "بند 7.7.2: يُحدد القطر المتوسط بمتوسط قياسين متعامدين عند منتصف ارتفاع القلب، ويُسجل لأقرب 0.2 مم [0.01 بوصة] لو الفرق بين القطرين لا يزيد على 2% من المتوسط، وإلا يُسجل لأقرب 1 مم."}, {"n": 26, "sec": "الاختبار", "type": "اختيار", "q": "الاختبار بيتعمل وفق أي طريقة وفي أي مدة من الحفر؟", "opts": ["وفق C78 خلال شهر", "وفق C496 خلال 3 أيام", "وفق C174", "وفق C39/C39M خلال 7 أيام من الحفر إلا لو حدد غير ذلك"], "ans": 3, "clause": "7.8", "page": 26, "ex": "بند 7.8: تُختبر العينات وفق C39/C39M خلال 7 أيام من الحفر إلا لو حُدد غير ذلك."}, {"n": 27, "sec": "الحساب", "type": "اختيار", "q": "مقاومة الضغط بتتحسب على أي مساحة؟", "opts": ["المساحة الاسمية 100 مم", "مساحة القاعدة", "مساحة القالب", "مساحة المقطع المحسوبة من متوسط قطر العينة"], "ans": 3, "clause": "7.9", "page": 26, "ex": "بند 7.9: تُحسب مقاومة الضغط لكل عينة باستخدام مساحة المقطع المحسوبة من متوسط قطر العينة."}, {"n": 28, "sec": "الحساب", "type": "اختيار", "q": "معامل التصحيح لنسبة L/D بيُطبق إمتى؟", "opts": ["دايمًا", "لو النسبة أكبر من 2", "لو النسبة 2 بالظبط", "لو النسبة 1.75 أو أقل، ولا يُطلب تصحيح لو النسبة أكبر من 1.75"], "ans": 3, "clause": "7.9.1", "page": 26, "ex": "بند 7.9.1: لو نسبة الطول للقطر 1.75 أو أقل تُصحَّح النتيجة بضربها في معامل التصحيح المناسب، وما يُطلبش معامل تصحيح للنسبة الأكبر من 1.75."}, {"n": 29, "sec": "الحساب", "type": "اختيار", "q": "معاملات التصحيح تنطبق على مدى كثافات ومقاومات إيه؟", "opts": ["كل الكثافات", "مقاومات فوق 70 ميجا باسكال", "الخرسانة الخفيفة فقط", "كثافة من 1600 إلى 1920 كجم/م³ والخرسانة العادية، ومقاومات من 14 إلى 42 ميجا باسكال"], "ans": 3, "clause": "7.9.1", "page": 26, "ex": "بند 7.9.1: معاملات التصحيح تنطبق على الخرسانة منخفضة الكثافة بين 1600 و1920 كجم/م³ وعلى الخرسانة العادية، وللمقاومات بين 14 و42 ميجا باسكال، وللمقاومات فوق 70 ميجا باسكال قد تكون المعاملات أكبر من القيم المجدولة."}, {"n": 30, "sec": "العينة", "type": "اختيار", "q": "عند إزالة بلاطة لاستخراج العينات، الشرط إيه؟", "opts": ["أصغر بلاطة ممكنة", "بدون شرط", "تُكسر البلاطة كلها", "تُزال بلاطة كبيرة كفاية لتأمين العينات بدون أي خرسانة متشققة أو متقشرة أو متأثرة"], "ans": 3, "clause": "5.3", "page": 15, "ex": "بند 5.3: تُزال بلاطة كبيرة كفاية لتأمين العينات المطلوبة بدون تضمين أي خرسانة متشققة أو متقشرة أو مقطوعة تحتًا أو متضررة، بهدف تجنب حفر قلوب في خرسانة غير ممثلة قرب الوصلات المصبوبة."}, {"n": 31, "sec": "الحساب", "type": "اختيار", "q": "الكثافة المحسوبة للقلب بتُسجل بأي تقريب؟", "opts": ["لأقرب 1 كجم/م³", "لأقرب 100 كجم/م³", "بدون تقريب", "لأقرب 20 كجم/م³"], "ans": 3, "clause": "7.5", "page": 23, "ex": "بند 7.5: لو القلب هُيختبر للمقاومة تُقاس كتلته قبل التغطية أو قبل الاختبار، وتُقسم على الحجم المحسوب من القطر المتوسط والطول، وتُسجل الكثافة المحسوبة لأقرب 20 كجم/م³، وكثافة أقل من المتوقع ممكن تدل على خطأ في النسب أو هواء زائد أو دمك غير كافٍ."}, {"n": 32, "sec": "الأبعاد", "type": "اختيار", "q": "القطر الأصغر من 94 مم مسموح إمتى؟", "opts": ["عمره ما يكون مسموح", "دايمًا مسموح", "لو العينة صغيرة", "لو سماكة العنصر المحدودة تمنع نسبة L/D لا تقل عن 1.0 أو المسافة الصافية بين الحديد محدودة، مع تسجيل السبب"], "ans": 3, "clause": "7.1.2", "page": 17, "ex": "بند 7.1.2: لو سماكة العنصر المحدودة تمنع الحصول على قلوب بنسبة L/D لا تقل عن 1.0 أو المسافة الصافية بين الحديد محدودة، فأقطار أقل من 94 مم غير ممنوعة بشرط تسجيل السبب، ومقاومات قلوب 50 مم أقل وأكثر تغيرًا من قلوب 100 مم."}];
+var SECTIONS = ["النطاق", "الأهمية", "الأجهزة", "العينة", "الأبعاد", "الترطيب", "التحضير", "الاختبار", "الحساب"];
+var CL = (function(){ var s={}; DATA.forEach(function(q){ s[q.clause]=1; }); return Object.keys(s).length; })();
+document.getElementById('stTotal').textContent = DATA.length;
+document.getElementById('stClauses').textContent = CL;
+document.getElementById('secList').innerHTML = SECTIONS.map(function(sec){
+  var n = DATA.filter(function(q){return q.sec===sec;}).length;
+  return '<div class="sec-row"><span>'+sec+'</span><b>'+n+' سؤال</b></div>';
+}).join('');
+
+var list = [], idx = 0, answers = [], order = [];
+
+function startQuiz(pool){
+  list = pool && pool.length ? pool.slice() : DATA.slice();
+  idx = 0; answers = list.map(function(){ return null; });
+  document.getElementById('startView').classList.add('hide');
+  document.getElementById('resultView').classList.add('hide');
+  document.getElementById('reviewBox').classList.add('hide');
+  document.getElementById('quizView').classList.remove('hide');
+  window.scrollTo(0,0);
+  renderQ();
+}
+
+function renderQ(){
+  var q = list[idx];
+  document.getElementById('progBar').style.width = Math.round((idx/list.length)*100) + '%';
+  document.getElementById('qCounter').textContent = 'سؤال ' + (idx+1) + ' من ' + list.length;
+  document.getElementById('qType').textContent = q.type;
+  document.getElementById('qText').textContent = q.q;
+  var body = document.getElementById('qBody');
+  var fb = document.getElementById('fb');
+  fb.className = 'feedback'; fb.innerHTML = '';
+  var nb = document.getElementById('nextBtn');
+  nb.style.display = 'none';
+  nb.textContent = (idx === list.length-1) ? 'اعرض النتيجة' : 'السؤال اللي بعده';
+  if (q.type === 'توصيل') {
+    body.innerHTML = '<div class="mt-hint">اختار من القايمة اللي جنب كل بند الإجابة اللي تناسبه</div>'
+      + q.pairs.map(function(p, i){
+          return '<div class="mt-row"><span class="mt-l">' + p[0] + '</span>'
+            + '<select class="mt-s" data-i="' + i + '"><option value="">اختار…</option>'
+            + q.rights.map(function(r, k){ return '<option value="' + k + '">' + r + '</option>'; }).join('')
+            + '</select></div>';
+        }).join('')
+      + '<button class="btn small" id="confBtn" onclick="submitMatch()">تأكيد الإجابة</button>';
+  } else if (q.type === 'إكمال رقم') {
+    body.innerHTML = '<input class="num-in" id="numIn" type="text" inputmode="decimal" placeholder="اكتب الرقم" autocomplete="off">'
+      + '<button class="btn small" id="confBtn" onclick="submitNum()">تأكيد</button>';
+    var el = document.getElementById('numIn');
+    el.addEventListener('keydown', function(e){ if(e.key === 'Enter') submitNum(); });
+  } else {
+    body.innerHTML = q.opts.map(function(op, i){
+      return '<button class="opt" data-i="'+i+'" onclick="choose('+i+')"><span class="k">'+ (i+1) +'</span><span>'+op+'</span></button>';
+    }).join('');
+  }
+  window.scrollTo(0,0);
+}
+
+function numEq(a, b){
+  var x = parseFloat(String(a).replace(/[٠-٩]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).replace(/[^0-9.]/g,''));
+  var y = parseFloat(String(b).replace(/[^0-9.]/g,''));
+  if (isNaN(x) || isNaN(y)) return String(a).trim() === String(b).trim();
+  return Math.abs(x - y) < 0.0001;
+}
+
+function submitNum(){
+  var v = document.getElementById('numIn').value;
+  if (!v.trim()) return;
+  answers[idx] = {given: v, ok: numEq(v, list[idx].ans)};
+  reveal();
+}
+
+function choose(i){
+  if (answers[idx]) return;
+  answers[idx] = {given: i, ok: (i === list[idx].ans)};
+  document.querySelectorAll('.opt').forEach(function(b, k){
+    b.disabled = true;
+    if (k === list[idx].ans) b.classList.add('ok');
+    else if (k === i) b.classList.add('bad');
+  });
+  reveal();
+}
+
+var PDF='../ASTEM.C42-20.Mo.elkasaby.pdf';
+function srcLink(q){
+  return '<a class="src" href="'+PDF+'#page='+q.page+'" target="_blank" rel="noopener" title="افتح المواصفة عند صفحة '+q.page+'"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-inline-end:.25rem"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>البند '+q.clause+' · صفحة '+q.page+'</a>';
+}
+function reveal(){
+  var q = list[idx], a = answers[idx];
+  var fb = document.getElementById('fb');
+  var right = (q.type === 'إكمال رقم') ? q.ans
+    : (q.type === 'توصيل' ? q.pairs.map(function(p){ return p[0] + ' ← ' + p[1]; }).join(' · ')
+    : q.opts[q.ans]);
+  fb.className = 'feedback show ' + (a.ok ? 'good' : 'bad');
+  fb.innerHTML = (a.ok ? '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-inline-end:.25rem"><path d="M20 6L9 17l-5-5"/></svg>صح. ' : '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-inline-end:.25rem"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>الإجابة الصح: <b>' + right + '</b>. ')
+    + q.ex
+    + srcLink(q);
+  var nb = document.getElementById('nextBtn');
+  nb.style.display = 'block';
+  if (window.matchMedia('(max-width:520px)').matches){
+    setTimeout(function(){
+      var bar = nb.getBoundingClientRect().height + 18;
+      var r = fb.getBoundingClientRect();
+      var over = r.bottom - (window.innerHeight - bar);
+      if (over > 0) window.scrollBy(0, over);
+    }, 80);
+  }
+}
+
+
+function submitMatch(){
+  var q = list[idx];
+  var sels = document.querySelectorAll('.mt-s');
+  var given = [];
+  for (var i = 0; i < sels.length; i++){
+    if (sels[i].value === '') return;
+    given.push(parseInt(sels[i].value, 10));
+  }
+  var ok = true;
+  for (var j = 0; j < given.length; j++){ if (given[j] !== q.key[j]) ok = false; }
+  answers[idx] = {given: given, ok: ok};
+  for (var k = 0; k < sels.length; k++){
+    sels[k].disabled = true;
+    sels[k].classList.add(given[k] === q.key[k] ? 'ok' : 'bad');
+  }
+  reveal();
+}
+
+function nextQ(){
+  if (idx < list.length - 1) { idx++; renderQ(); }
+  else showResult();
+}
+
+function showResult(){
+  document.getElementById('quizView').classList.add('hide');
+  document.getElementById('resultView').classList.remove('hide');
+  var right = answers.filter(function(a){ return a && a.ok; }).length;
+  var pct = Math.round((right / list.length) * 100);
+  document.getElementById('scorePct').textContent = pct + '%';
+  document.getElementById('scoreLine').textContent = right + ' صح من ' + list.length + ' سؤال';
+  document.getElementById('scoreBar').style.width = pct + '%';
+  var wrong = answers.filter(function(a){ return a && !a.ok; }).length;
+  document.getElementById('revBtn').style.display = wrong ? 'block' : 'none';
+  document.getElementById('retryBtn').style.display = wrong ? 'block' : 'none';
+  document.getElementById('secScore').innerHTML = SECTIONS.map(function(sec){
+    var qs = list.map(function(q,i){ return {q:q, a:answers[i]}; }).filter(function(o){ return o.q.sec === sec; });
+    if (!qs.length) return '';
+    var ok = qs.filter(function(o){ return o.a && o.a.ok; }).length;
+    return '<div class="sec-row"><span>' + sec + '</span><b>' + ok + '/' + qs.length + '</b></div>';
+  }).join('');
+  window.scrollTo(0,0);
+}
+
+function reviewWrong(){
+  var box = document.getElementById('reviewBox');
+  var rows = list.map(function(q,i){ return {q:q, a:answers[i]}; }).filter(function(o){ return o.a && !o.a.ok; });
+  box.innerHTML = '<h3 style="font-size:.95rem;font-weight:900;margin-bottom:.5rem">مراجعة الأخطاء (' + rows.length + ')</h3>'
+    + rows.map(function(o){
+        var q = o.q;
+        var right = (q.type === 'إكمال رقم') ? q.ans
+          : (q.type === 'توصيل' ? q.pairs.map(function(p){ return p[0] + ' ← ' + p[1]; }).join(' · ')
+          : q.opts[q.ans]);
+        var mine = (q.type === 'إكمال رقم') ? o.a.given
+          : (q.type === 'توصيل' ? o.a.given.map(function(g, i){ return q.pairs[i][0] + ' ← ' + (q.rights[g] || '—'); }).join(' · ')
+          : (q.opts[o.a.given] || '—'));
+        return '<div class="rev"><div class="qn">سؤال ' + q.n + ' · ' + q.sec + '</div>'
+          + '<div class="qt">' + q.q + '</div>'
+          + '<div class="ya">إجابتك: ' + mine + '</div>'
+          + '<div class="ca">الصح: ' + right + '</div>'
+          + '<div class="meta">' + srcLink(q) + '</div>'
+          + '<div class="ex">' + q.ex + '</div></div>';
+      }).join('');
+  box.classList.remove('hide');
+  box.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function retryWrong(){
+  var pool = list.filter(function(q,i){ return answers[i] && !answers[i].ok; });
+  if (pool.length) startQuiz(pool);
+}
+
+function restartAll(){ startQuiz(null); }
+
+window.__quiz = {startQuiz:startQuiz, choose:choose, nextQ:nextQ, submitNum:submitNum, list:function(){return list;}, answers:function(){return answers;}};
+</script>
+</body>
+</html>

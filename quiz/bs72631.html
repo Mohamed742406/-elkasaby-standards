@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>اختبر نفسك — BS 7263-1:1990 | منصة القصبي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#f8fafc;color:#1f2937;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+.wrap{max-width:32rem;margin:0 auto;padding:1rem}
+.top{display:flex;align-items:center;gap:.6rem;padding:.9rem 0 .6rem}
+.top a{color:#1E3A8A;text-decoration:none;font-weight:800;font-size:.82rem}
+.badge{background:#eff6ff;color:#1E3A8A;font-size:.68rem;font-weight:800;padding:.2rem .55rem;border-radius:.5rem;margin-right:auto;font-family:monospace;direction:ltr}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:1rem;padding:1.1rem;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:1rem}
+h1{font-size:1.15rem;font-weight:900;color:#111827;line-height:1.5;margin-bottom:.35rem}
+.sub{font-size:.8rem;color:#6b7280;line-height:1.7}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:1rem 0}
+.stat{background:#f9fafb;border:1px solid #eef2f7;border-radius:.75rem;padding:.6rem .4rem;text-align:center}
+.stat b{display:block;font-size:1.1rem;color:#1E3A8A;font-weight:900}
+.stat span{font-size:.66rem;color:#6b7280}
+.btn{display:block;width:100%;background:#1E3A8A;color:#fff;border:0;border-radius:.8rem;padding:.9rem;font-family:inherit;font-weight:800;font-size:.95rem;cursor:pointer}
+.btn.ghost{background:transparent;color:#1E3A8A;border:2px solid #1E3A8A;margin-top:.6rem}
+.btn.small{padding:.6rem;font-size:.85rem}
+.sec-list{display:flex;flex-direction:column;gap:.4rem;margin-top:.9rem}
+.sec-row{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;padding:.45rem .6rem;background:#f9fafb;border-radius:.6rem}
+.sec-row b{color:#1E3A8A}
+/* question screen */
+.prog{height:.45rem;background:#e5e7eb;border-radius:9999px;overflow:hidden;margin:.2rem 0 .9rem}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#1E3A8A,#3b82f6);border-radius:9999px;transition:width .25s}
+.qmeta{display:flex;justify-content:space-between;font-size:.7rem;color:#6b7280;margin-bottom:.7rem}
+.qmeta .chip{background:#eff6ff;color:#1E3A8A;font-weight:800;padding:.15rem .55rem;border-radius:.45rem}
+.qtext{font-size:1rem;font-weight:800;line-height:1.8;color:#111827;margin-bottom:1rem}
+.opt{display:flex;align-items:flex-start;gap:.6rem;width:100%;text-align:right;background:#fff;border:2px solid #e5e7eb;border-radius:.8rem;padding:.8rem .9rem;margin-bottom:.6rem;font-family:inherit;font-size:.88rem;font-weight:600;color:#374151;cursor:pointer;line-height:1.7;transition:.15s}
+.opt .k{flex-shrink:0;width:1.5rem;height:1.5rem;border-radius:50%;background:#f3f4f6;color:#6b7280;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800}
+.opt.sel{border-color:#1E3A8A;background:#eff6ff}
+.opt.sel .k{background:#1E3A8A;color:#fff}
+.opt.ok{border-color:#16a34a;background:#f0fdf4}
+.opt.ok .k{background:#16a34a;color:#fff}
+.opt.bad{border-color:#dc2626;background:#fef2f2}
+.opt.bad .k{background:#dc2626;color:#fff}
+.num-in{width:100%;border:2px solid #e5e7eb;border-radius:.8rem;padding:.85rem;font-family:inherit;font-size:1rem;font-weight:800;text-align:center;outline:none;margin-bottom:.6rem}
+.num-in:focus{border-color:#1E3A8A}
+.feedback{margin-top:.4rem;border-radius:.8rem;padding:.8rem .9rem;font-size:.8rem;line-height:1.8;display:none}
+.feedback.show{display:block}
+.feedback.good{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534}
+.feedback.bad{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
+.feedback .src,.rev .meta a{display:inline-flex;align-items:center;gap:.25rem;margin-top:.4rem;font-size:.72rem;font-weight:800;color:#1E3A8A;text-decoration:none;background:#eff6ff;border:1px solid #bfdbfe;border-radius:.45rem;padding:.2rem .55rem}
+.feedback .src:active,.rev .meta a:active{background:#dbeafe}
+/* result */
+.score{text-align:center;padding:.6rem 0 .4rem}
+.score b{display:block;font-size:2.6rem;font-weight:900;color:#1E3A8A;line-height:1.2}
+.score span{font-size:.8rem;color:#6b7280}
+.bar{height:.6rem;background:#e5e7eb;border-radius:9999px;overflow:hidden;margin:.8rem 0}
+.bar i{display:block;height:100%;background:#16a34a}
+.rev{border-top:1px solid #f3f4f6;padding:.8rem 0;font-size:.82rem;line-height:1.8}
+.rev .qn{font-weight:900;color:#dc2626;font-size:.72rem}
+.rev .qt{font-weight:700;margin:.2rem 0 .35rem}
+.rev .ya{color:#dc2626}
+.rev .ca{color:#16a34a;font-weight:800}
+.rev .meta{font-size:.7rem;color:#6b7280;margin-top:.25rem}
+.rev .ex{font-size:.74rem;color:#4b5563;margin-top:.2rem}
+.hide{display:none!important}
+
+/* ===== ثيم موحّد: سؤال بنمط A (كروت واضحة) + نتيجة بنمط B (شريط كحلي + عمودين) ===== */
+body{background:#f1f5f9}
+.wrap{max-width:34rem}
+.card{border-radius:1.25rem;border:1px solid #dbe3ee;box-shadow:0 6px 24px rgba(30,58,138,.08)}
+.qtext{font-size:1.22rem;line-height:1.9;font-weight:900;color:#0f172a}
+.opt{border-width:2px;border-radius:1rem;padding:1rem 1.05rem;font-size:.98rem;font-weight:700;border-color:#e2e8f0;background:#fff}
+.opt .k{width:1.9rem;height:1.9rem;font-size:.85rem;background:#eef2ff;color:#1E3A8A}
+.opt.ok{background:#dcfce7;border-color:#16a34a;color:#14532d;box-shadow:0 0 0 3px rgba(22,163,74,.15)}
+.opt.ok .k{background:#16a34a;color:#fff}
+.opt.bad{background:#fee2e2;border-color:#dc2626;color:#7f1d1d;box-shadow:0 0 0 3px rgba(220,38,38,.15)}
+.opt.bad .k{background:#dc2626;color:#fff}
+.feedback{border-radius:1rem;font-size:.92rem;line-height:1.9;padding:1rem}
+.feedback.bad{background:#fef2f2;border:1.5px solid #fecaca;color:#7f1d1d}
+.feedback.good{background:#f0fdf4;border:1.5px solid #bbf7d0;color:#14532d}
+.feedback .src{font-size:.8rem;padding:.3rem .7rem}
+.rev{border-inline-start:5px solid #dc2626;border-radius:.9rem;background:#fff;padding:1rem;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+.rev .qn{font-size:.8rem;color:#b91c1c}
+.rev .ca{color:#15803d;font-weight:800}
+.rev .ya{color:#b91c1c;font-weight:700}
+#resultView .card{border:1px solid #cbd5e1;border-inline-start:6px solid #1E3A8A;border-radius:.85rem;box-shadow:none}
+#resultView .score{background:#1E3A8A;color:#fff;border-radius:.8rem;padding:1.1rem;margin:-1.1rem -1.1rem 1rem;display:flex;align-items:baseline;gap:.6rem;justify-content:center}
+#resultView .score b{color:#fff;font-size:3.4rem;line-height:1}
+#resultView .score span{color:#dbeafe;font-size:.85rem}
+#resultView .bar{background:#e2e8f0}
+#resultView .bar i{background:#22c55e}
+#secScore{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+#secScore .sec-row{background:#f8fafc;border:1px solid #e2e8f0;border-inline-start:4px solid #1E3A8A}
+
+
+.mt-hint{font-size:.74rem;color:#6b7280;margin-bottom:.7rem;line-height:1.6}
+.mt-row{display:flex;align-items:center;gap:.5rem;margin-bottom:.55rem}
+.mt-l{flex:1;font-size:.82rem;font-weight:700;color:#1f2937;line-height:1.6}
+.mt-s{flex:1;min-width:0;font-family:inherit;font-size:.78rem;font-weight:700;color:#1f2937;background:#fff;
+      border:2px solid #e5e7eb;border-radius:.6rem;padding:.55rem .45rem;outline:none}
+.mt-s:focus{border-color:#1E3A8A}
+.mt-s.ok{border-color:#16a34a;background:#f0fdf4;color:#166534}
+.mt-s.bad{border-color:#dc2626;background:#fef2f2;color:#991b1b}
+
+/* ── السؤال بعرض الشاشة على الفون ── */
+#quizView{display:flex;flex-direction:column}
+#quizView .card{display:flex;flex-direction:column}
+@media (max-width:520px){
+  .wrap{padding:.7rem .8rem 1.1rem}
+  #quizView{min-height:calc(100vh - 122px);justify-content:center;gap:.5rem}
+  #quizView .card{min-height:80vh;width:100%;padding:1.05rem 1rem 1.15rem;margin-bottom:0;justify-content:flex-start}
+  #fb:not(:empty){margin-bottom:3.4rem}
+  .qtext{font-size:1.16rem;line-height:1.95;margin-bottom:1.05rem}
+  .opt{padding:1.05rem .9rem;margin-bottom:.35rem;font-size:.97rem;line-height:1.75;gap:.7rem;align-items:center}
+  .opt .k{width:1.95rem;height:1.95rem;font-size:.92rem}
+  #qBody{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-evenly;gap:.15rem}
+  #nextBtn,.btn.small{padding:1rem;font-size:1rem;min-height:3.3rem}
+  #quizView #nextBtn{position:sticky;bottom:.5rem;box-shadow:0 8px 20px rgba(30,58,138,.28);z-index:6}
+  .btn{min-height:3.3rem;font-size:1rem;padding:1rem}
+  .mt-row{margin-bottom:.7rem}
+  .mt-l{font-size:.92rem}
+  .mt-s{padding:.75rem .5rem;font-size:.9rem}
+  .num-in{padding:1rem;font-size:1.1rem}
+}
+
+.feedback .src{display:flex!important;width:fit-content;margin-top:.5rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="../index.html">← المنصة</a>
+    <span class="badge">BS 7263-1:1990</span>
+  </div>
+
+  <!-- START -->
+  <div id="startView">
+    <div class="card">
+      <h1>اختبر نفسك — البلاطات والبردورات والقنوات والحواف الخرسانية سابقة الصب</h1>
+      <p class="sub">٤٥ سؤال على كل بنود دليل BS 7263-1:1990 (٦٧ صفحة). كل سؤال مربوط ببنده ورقم صفحته، وكل إجابة معاها شرح سطر واحد من النص.</p>
+      <div class="stats">
+        <div class="stat"><b id="stTotal">39</b><span>سؤال</span></div>
+        <div class="stat"><b id="stClauses">0</b><span>بند</span></div>
+        <div class="stat"><b>٦٧</b><span>صفحة</span></div>
+      </div>
+      <button class="btn" onclick="startQuiz()">ابدأ الأسئلة</button>
+      <div class="sec-list" id="secList"></div>
+    </div>
+  </div>
+
+  <!-- QUESTION -->
+  <div id="quizView" class="hide">
+    <div class="prog"><i id="progBar" style="width:0%"></i></div>
+    <div class="qmeta"><span id="qCounter">سؤال 1 من 39</span><span class="chip" id="qType">اختيار</span></div>
+    <div class="card">
+      <div class="qtext" id="qText"></div>
+      <div id="qBody"></div>
+      <div class="feedback" id="fb"></div>
+      <button class="btn small" id="nextBtn" style="margin-top:.8rem;display:none" onclick="nextQ()">السؤال اللي بعده</button>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="resultView" class="hide">
+    <div class="card">
+      <div class="score"><b id="scorePct">0%</b><span id="scoreLine"></span></div>
+      <div class="bar"><i id="scoreBar" style="width:0%"></i></div>
+      <div class="sec-list" id="secScore"></div>
+      <button class="btn" style="margin-top:1rem" onclick="reviewWrong()" id="revBtn">راجع أخطاءك</button>
+      <button class="btn ghost" onclick="retryWrong()" id="retryBtn">أعد الأسئلة الغلط بس</button>
+      <button class="btn ghost" onclick="restartAll()">من الأول</button>
+    </div>
+    <div id="reviewBox" class="card hide"></div>
+  </div>
+</div>
+
+<script>
+var DATA = [{"n": 1, "sec": "النطاق والتعريفات", "type": "اختيار", "q": "الجزء ده من BS 7263 بيغطي إيه؟", "opts": ["الطوب الأسمنتي للبناء", "البلاطات والبردورات والقنوات والحواف والأرباع الخرسانية سابقة الصب", "خلطات الأسفلت للرصف", "أنابيب الخرسانة المسلحة"], "ans": 1, "clause": "1", "page": 5, "ex": "بند 1: الجزء ده بيحدد متطلبات البلاطات والبردورات والقنوات والحواف والأرباع الخرسانية سابقة الصب."}, {"n": 2, "sec": "النطاق والتعريفات", "type": "اختيار", "q": "المواصفة دي حلّت محل أي مواصفتين؟", "opts": ["BS 6717 و BS 3148", "BS 340 و BS 368", "BS 5075 و BS 1014", "BS 7263 الجزء 2 و BS 1610"], "ans": 1, "clause": "1", "page": 5, "ex": "بند 1: الجزء ده بيحل محل BS 340 و BS 368 المسحوبتين."}, {"n": 3, "sec": "النطاق والتعريفات", "type": "اختيار", "q": "المقاس الاسمي معناه إيه؟", "opts": ["المقاس المستهدف للمكوّن اللي بيتحدد لأجل تصنيعه", "المقاس اللي بيعرّف المكوّن ويُكتب في التصميم وأمر التوريد", "مقاس القطعة بعد الرصف", "المقاس اللي بيتصنع عليه القالب"], "ans": 1, "clause": "2.1", "page": 7, "ex": "بند 2.1: المقاس الاسمي هو المقاس الذي يعرّف المكوّن."}, {"n": 4, "sec": "النطاق والتعريفات", "type": "اختيار", "q": "المقاس التشغيلي معناه إيه؟", "opts": ["المقاس بعد التفاوتات", "المقاس المستهدف للمكوّن الإنشائي الذي يحدد لأجل تصنيعه", "المقاس المكتوب في أمر التوريد", "مقاس العينة وقت الاختبار"], "ans": 1, "clause": "2.2", "page": 7, "ex": "بند 2.2: المقاس التشغيلي هو المقاس المستهدف للمكوّن الإنشائي المحدد لأجل تصنيعه."}, {"n": 5, "sec": "المواد المكونة", "type": "اختيار", "q": "المواد الرابطة لازم تتوافق مع المواصفات البريطانية الموجودة في أي جدول؟", "opts": ["الجدول 3", "الجدول 1", "الجدول 8", "الجدول 2"], "ans": 1, "clause": "3", "page": 8, "ex": "بند 3: المواد الرابطة تتوافق مع المواصفات البريطانية المناسبة كما في الجدول 1."}, {"n": 6, "sec": "المواد المكونة", "type": "اختيار", "q": "الركام لازم يتوافق مع المواصفات الموجودة في أي جدول؟", "opts": ["الجدول 6", "الجدول 2", "الجدول 4", "الجدول 5"], "ans": 1, "clause": "4", "page": 9, "ex": "بند 4: الركام يتوافق مع المواصفات المناسبة كما في الجدول 2."}, {"n": 7, "sec": "المواد المكونة", "type": "اختيار", "q": "مياه الخلط لازم تكون إيه؟", "opts": ["أي مياه متاحة في الموقع", "مياه شرب أو تحليل مقارن بحدود BS 3148", "مياه من البئر بس", "مياه معالجة بالكلور"], "ans": 1, "clause": "5", "page": 11, "ex": "بند 5: المياه تكون من نوعية مياه الشرب أو تحليل مقارن بحدود BS 3148."}, {"n": 8, "sec": "المواد المكونة", "type": "اختيار", "q": "الإضافات لازم تتوافق مع متطلبات الانتظام في أي مواصفة؟", "opts": ["BS 1014", "BS 3148", "BS 5075", "BS 1610"], "ans": 2, "clause": "6", "page": 12, "ex": "بند 6: الإضافات تتوافق مع متطلبات الانتظام في BS 5075."}, {"n": 9, "sec": "المواد المكونة", "type": "اختيار", "q": "الأصباغ لازم تتوافق مع أي مواصفة؟", "opts": ["BS 3148", "BS 7263 الجزء 2", "BS 1014", "BS 5075"], "ans": 2, "clause": "7", "page": 12, "ex": "بند 7: الأصباغ تتوافق مع BS 1014."}, {"n": 10, "sec": "المواد المكونة", "type": "صح/خطأ", "q": "المنتج الموصوف بأنه «طبيعي» مسموح يكون فيه صبغة بسيطة.", "opts": ["صح", "خطأ"], "ans": 1, "clause": "9", "page": 14, "ex": "بند 9: المنتجات الموصوفة بأنها طبيعية ممنوع تحتوي على أي صبغة."}, {"n": 11, "sec": "المواد المكونة", "type": "إكمال رقم", "q": "أقل سمك للطبقة السطحية في البلاطات ذات الخلطتين (مم)؟", "opts": [], "ans": "12", "clause": "9", "page": 14, "ex": "بند 9: الحد الأدنى لسمك الطبقة السطحية 12 مم للبلاطات."}, {"n": 12, "sec": "المواد المكونة", "type": "إكمال رقم", "q": "أقل سمك للطبقة السطحية في باقي المنتجات ذات الخلطتين (مم)؟", "opts": [], "ans": "25", "clause": "9", "page": 14, "ex": "بند 9: الحد الأدنى لسمك الطبقة السطحية 25 مم لباقي المنتجات."}, {"n": 13, "sec": "المواد المكونة", "type": "إكمال رقم", "q": "أعلى حد لمحتوى الهواء مع ركام 14 مم (٪)؟", "opts": [], "ans": "7.5", "clause": "8", "page": 13, "ex": "بند 8: مع ركام 14 مم النطاق من 4.5% إلى 7.5%."}, {"n": 14, "sec": "المواد المكونة", "type": "إكمال رقم", "q": "أقل حد لمحتوى الهواء مع ركام 20 مم (٪)؟", "opts": [], "ans": "3.5", "clause": "8", "page": 13, "ex": "بند 8: مع ركام 20 مم النطاق من 3.5% إلى 6.5%."}, {"n": 15, "sec": "المواد المكونة", "type": "اختيار", "q": "شرط محتوى الهواء بيتطبق على أي منتجات؟", "opts": ["البلاطات والأرباع بس", "كل المنتجات بدون استثناء", "البردورات والقنوات والأرباع والحواف المصبوبة بالطريقة الرطبة", "البلاطات بس"], "ans": 2, "clause": "8", "page": 13, "ex": "بند 8: الشرط للخرسانة المستخدمة في البردورات والقنوات والأرباع والحواف المصبوبة رطبًا."}, {"n": 16, "sec": "المقاسات والتفاوتات", "type": "اختيار", "q": "شطفة حرف سطح الاحتكاك في الأنواع E و F و G أبعادها كام؟", "opts": ["2 ± 0.5 مم رأسياً وأفقياً", "3 ± 1 مم رأسياً و3 ± 1 مم أفقياً", "5 ± 1 مم رأسياً و5 ± 1 مم أفقياً", "10 ± 2 مم رأسياً وأفقياً"], "ans": 2, "clause": "10.1.1", "page": 16, "ex": "بند 10.1.1: شطفة 5 ± 1 مم رأسياً و5 ± 1 مم أفقياً في الأنواع E وF وG."}, {"n": 17, "sec": "المقاسات والتفاوتات", "type": "إكمال رقم", "q": "أقل طول للبردورة أو القناة أو الحافة (مم)؟", "opts": [], "ans": "450", "clause": "10.1.2", "page": 17, "ex": "بند 10.1.2: الطول في المدى من 450 مم إلى 915 مم."}, {"n": 18, "sec": "المقاسات والتفاوتات", "type": "إكمال رقم", "q": "أقصى طول للبردورة أو القناة أو الحافة (مم)؟", "opts": [], "ans": "915", "clause": "10.1.2", "page": 17, "ex": "بند 10.1.2: الطول في المدى من 450 مم إلى 915 مم."}, {"n": 19, "sec": "المقاسات والتفاوتات", "type": "إكمال رقم", "q": "أقصى انحراف مسموح في سمك البلاطة (مم)؟", "opts": [], "ans": "3", "clause": "10.2.1", "page": 19, "ex": "بند 10.2.1: تفاوت السمك ± 3 مم."}, {"n": 20, "sec": "المقاسات والتفاوتات", "type": "إكمال رقم", "q": "أقصى انحراف مسموح في ارتفاع القبة لبلاطات التحسس (مم)؟", "opts": [], "ans": "1", "clause": "10.2.1", "page": 19, "ex": "بند 10.2.1: ارتفاع القبة ± 1 مم."}, {"n": 21, "sec": "المقاسات والتفاوتات", "type": "إكمال رقم", "q": "أقصى انحراف مسموح في طول وعرض البلاطة (مم)؟", "opts": [], "ans": "2", "clause": "10.2.1", "page": 19, "ex": "بند 10.2.1: الطول والعرض ± 2 مم."}, {"n": 22, "sec": "المقاسات والتفاوتات", "type": "اختيار", "q": "تربيعية المسقط للأنواع A و B و C و D (فرق الأقطار)؟", "opts": ["10 مم", "3 مم", "6 مم", "2 مم"], "ans": 2, "clause": "10.2.1", "page": 19, "ex": "بند 10.2.1: تربيعية المسقط للأنواع A إلى D = 6 مم."}, {"n": 23, "sec": "المقاسات والتفاوتات", "type": "اختيار", "q": "تربيعية المسقط للأنواع E و F و G (فرق الأقطار)؟", "opts": ["6 مم", "5 مم", "3 مم", "1 مم"], "ans": 2, "clause": "10.2.1", "page": 19, "ex": "بند 10.2.1: تربيعية المسقط للأنواع E وF وG = 3 مم."}, {"n": 24, "sec": "المقاسات والتفاوتات", "type": "اختيار", "q": "تفاوت الطول والعرض والارتفاع للبردورة والقناة والحافة؟", "opts": ["± 1 مم", "± 5 مم", "± 3 مم", "± 2 مم"], "ans": 2, "clause": "10.2.2", "page": 20, "ex": "بند 10.2.2: الطول أو العرض أو الارتفاع ± 3 مم."}, {"n": 25, "sec": "المقاسات والتفاوتات", "type": "اختيار", "q": "الاستقامة والالتواء مقاسة على مسافة 250 إلى 400 مم؟", "opts": ["± 1 مم", "± 0.5 مم", "± 2 مم", "± 3 مم"], "ans": 0, "clause": "10.2.2", "page": 20, "ex": "بند 10.2.2: على 550 إلى 850 مم = ±2 مم، وعلى 250 إلى 400 مم = ±1 مم."}, {"n": 26, "sec": "المقاسات والتفاوتات", "type": "إكمال رقم", "q": "خلوص التربيعية المسموح للبردورة (مم)؟", "opts": [], "ans": "2", "clause": "10.2.2", "page": 20, "ex": "بند 10.2.2: تربيعية البردورة بخلوص 2 مم."}, {"n": 27, "sec": "مقاومة الانحناء والامتصاص", "type": "اختيار", "q": "حمل الانحناء المطلوب لبردورة مقطعها 305 × 150 مم؟", "opts": ["22.2 كيلو نيوتن", "2.0 كيلو نيوتن", "30 كيلو نيوتن", "13.3 كيلو نيوتن"], "ans": 0, "clause": "11.2", "page": 22, "ex": "بند 11.2 وجدول 6: عمق 150 وعرض 305 ← 22.2 كيلو نيوتن."}, {"n": 28, "sec": "مقاومة الانحناء والامتصاص", "type": "إكمال رقم", "q": "حمل الانحناء المطلوب لبردورة مقطعها 255 × 125 مم (كيلو نيوتن)؟", "opts": [], "ans": "13.3", "clause": "11.2", "page": 22, "ex": "بند 11.2 وجدول 6: عمق 125 وعرض 255 ← 13.3 كيلو نيوتن."}, {"n": 29, "sec": "مقاومة الانحناء والامتصاص", "type": "اختيار", "q": "في اختبار انحناء البردورة، العمق اللي بيتحط في اتجاه الحمل هو إيه؟", "opts": ["أصغر بعد في المقطع", "الطول الكلي", "متوسط البعدين", "أكبر بعد في المقطع"], "ans": 0, "clause": "11.2", "page": 22, "ex": "بند 11.2: العمق اللي بيتاختبر بيه هو أصغر بعد في المقطع."}, {"n": 30, "sec": "أخذ العينات والتوسيم", "type": "اختيار", "q": "العينات بتتاخد إمتى؟", "opts": ["قبل رصف المنتجات", "بعد 28 يوم من الصب", "من المخزن بعد التوريد", "بعد رصف المنتجات"], "ans": 0, "clause": "13", "page": 25, "ex": "بند 13: العينات بتتاخد قبل رصف المنتجات."}, {"n": 31, "sec": "أخذ العينات والتوسيم", "type": "اختيار", "q": "بيانات المنتج على البردورة بتتحط فين؟", "opts": ["في موضع مش هيبان بعد الرصف", "على وش البردورة كله", "تحت البردورة في الأرض", "على الوش الظاهر بعد الرصف"], "ans": 0, "clause": "14.1", "page": 27, "ex": "بند 14.1: البيانات بتتحط في موضع لا يُرى بعد رصف البردورة."}, {"n": 32, "sec": "أخذ العينات والتوسيم", "type": "اختيار", "q": "البردورات المنحنية بيتحط عليها إيه زيادة؟", "opts": ["نصف القطر بالمتر", "اللون", "وزن القطعة", "اسم المورد"], "ans": 0, "clause": "14.2", "page": 27, "ex": "بند 14.2: بيتحط علامة نصف القطر بالمتر على البردورة المنحنية."}, {"n": 33, "sec": "أخذ العينات والتوسيم", "type": "اختيار", "q": "تسمية أنواع المنتجات الموردة بتكون حسب أي جدول؟", "opts": ["الجدول 8", "الجدول 11", "الجدول 3", "الجدول 6"], "ans": 0, "clause": "15", "page": 28, "ex": "بند 15: أنواع المنتجات بتتسمى وفق الجدول 8."}, {"n": 34, "sec": "الملاحق", "type": "إكمال رقم", "q": "المسافة من حرف البلاطة عند قياس السمك (مم)؟", "opts": [], "ans": "30", "clause": "A.1", "page": 37, "ex": "ملحق A.1: القياس على مسافة 30 مم من حرف البلاطة."}, {"n": 35, "sec": "الملاحق", "type": "إكمال رقم", "q": "أقصى مسافة من كل ركن عند القياس (مم)؟", "opts": [], "ans": "100", "clause": "A.1", "page": 37, "ex": "ملحق A.1: على مسافة لا تزيد عن 100 مم من كل ركن."}, {"n": 36, "sec": "الملاحق", "type": "اختيار", "q": "قياس الطول والعرض في الملحق A بيتسجل بدقة كام؟", "opts": ["أقرب 1 مم", "أقرب 0.5 مم", "أقرب 10 مم", "أقرب 5 مم"], "ans": 0, "clause": "A.2.3", "page": 39, "ex": "ملحق A.2.3: يقاس مقاس كل بلاطة لأقرب 1 مم."}, {"n": 37, "sec": "الملاحق", "type": "اختيار", "q": "ماكينة اختبار الانحناء لازم تكون مطابقة لأي درجة حسب BS 1610؟", "opts": ["درجة C بس", "درجة A بس", "أي درجة مش مهم", "درجة A أو درجة B"], "ans": 3, "clause": "B.1", "page": 44, "ex": "ملحق B.1: الماكينة تكون درجة A أو درجة B عند التحقق وفق BS 1610."}, {"n": 38, "sec": "الملاحق", "type": "اختيار", "q": "دقة الميزان المستخدم في اختبار الامتصاص؟", "opts": ["حتى 50 كجم بدقة 1%", "حتى 1 كجم بدقة 0.01%", "حتى 10 كجم بدقة 5%", "حتى 5 كجم بدقة 0.1%"], "ans": 3, "clause": "C.1.1", "page": 50, "ex": "ملحق C.1.1: ميزان يقدر يوزن حتى 5 كجم بدقة 0.1%."}, {"n": 39, "sec": "الملاحق", "type": "إكمال رقم", "q": "درجة حرارة مياه الغمر في اختبار الامتصاص (°م)؟", "opts": [], "ans": "20", "clause": "C.1.4", "page": 51, "ex": "ملحق C.1.4: مياه نظيفة عند 20 ± 1 درجة مئوية."}, {"n": 40, "sec": "الملاحق", "type": "اختيار", "q": "أبعاد عينة اختبار الامتصاص؟", "opts": ["150 × 150 مم من وش البردورة", "100 × 50 مم من وش البلاطة", "50 × 50 مم من وش البلاطة", "100 × 100 مم بكامل سمك المنتج"], "ans": 3, "clause": "C.2.1", "page": 52, "ex": "ملحق C.2.1: قطعتان مربعتان 100 × 100 مم من كامل السمك."}, {"n": 41, "sec": "الملاحق", "type": "اختيار", "q": "امتصاص الماء بيتحسب إزاي؟", "opts": ["الكتلة الجافة ÷ الكتلة المبلولة × 100", "الفرق بين الكتلتين بالمليمتر", "الكتلة المبلولة ÷ حجم العينة", "الزيادة في الكتلة ÷ الكتلة الجافة × 100"], "ans": 3, "clause": "C.4.1", "page": 55, "ex": "ملحق C.4.1: الزيادة في الكتلة بعد الغمر كنسبة مئوية من كتلة العينة الجافة."}, {"n": 42, "sec": "الملاحق", "type": "إكمال رقم", "q": "متوسط الامتصاص بيتعرض لأقرب كام في المية؟", "opts": [], "ans": "0.1", "clause": "C.4.2", "page": 56, "ex": "ملحق C.4.2: المتوسطات بتتعرض لأقرب 0.1%."}, {"n": 43, "sec": "الملاحق", "type": "اختيار", "q": "في أمر توريد البلاطات بيتكتب المقاس إزاي؟", "opts": ["الطول × العرض بس", "رقم الجدول بس", "السمك بس", "النوع متبوع بالسمك زي D 63"], "ans": 3, "clause": "D.2", "page": 58, "ex": "ملحق D.2: المقاس هو النوع متبوعًا بالسمك، مثل D 63."}, {"n": 44, "sec": "الملاحق", "type": "اختيار", "q": "من طرق تصنيع المنتجات اللي ذكرها الملحق E؟", "opts": ["الصب في الموقع بس", "الكبس الحراري بس", "الطلاء بالرش", "الطريقة شبه الجافة والصب الرطب"], "ans": 3, "clause": "E", "page": 62, "ex": "ملحق E: أشهر الطرق شبه الجافة والصب الرطب."}, {"n": 45, "sec": "الملاحق", "type": "اختيار", "q": "الملحق F بيدي إيه؟", "opts": ["طريقة التخزين", "اختبار مقاومة الانحناء", "طريقة حساب الكميات", "إرشادات ملاءمة بلاطات الرصف للاستخدامات المختلفة"], "ans": 3, "clause": "F", "page": 64, "ex": "ملحق F: إرشادات عن ملاءمة بلاطات الرصف للاستخدامات المختلفة."}];
+var SECTIONS = ["النطاق والتعريفات", "المواد المكونة", "المقاسات والتفاوتات", "مقاومة الانحناء والامتصاص", "أخذ العينات والتوسيم", "الملاحق"];
+var CL = (function(){ var s={}; DATA.forEach(function(q){ s[q.clause]=1; }); return Object.keys(s).length; })();
+document.getElementById('stTotal').textContent = DATA.length;
+document.getElementById('stClauses').textContent = CL;
+document.getElementById('secList').innerHTML = SECTIONS.map(function(sec){
+  var n = DATA.filter(function(q){return q.sec===sec;}).length;
+  return '<div class="sec-row"><span>'+sec+'</span><b>'+n+' سؤال</b></div>';
+}).join('');
+
+var list = [], idx = 0, answers = [], order = [];
+
+function startQuiz(pool){
+  list = pool && pool.length ? pool.slice() : DATA.slice();
+  idx = 0; answers = list.map(function(){ return null; });
+  document.getElementById('startView').classList.add('hide');
+  document.getElementById('resultView').classList.add('hide');
+  document.getElementById('reviewBox').classList.add('hide');
+  document.getElementById('quizView').classList.remove('hide');
+  window.scrollTo(0,0);
+  renderQ();
+}
+
+function renderQ(){
+  var q = list[idx];
+  document.getElementById('progBar').style.width = Math.round((idx/list.length)*100) + '%';
+  document.getElementById('qCounter').textContent = 'سؤال ' + (idx+1) + ' من ' + list.length;
+  document.getElementById('qType').textContent = q.type;
+  document.getElementById('qText').textContent = q.q;
+  var body = document.getElementById('qBody');
+  var fb = document.getElementById('fb');
+  fb.className = 'feedback'; fb.innerHTML = '';
+  var nb = document.getElementById('nextBtn');
+  nb.style.display = 'none';
+  nb.textContent = (idx === list.length-1) ? 'اعرض النتيجة' : 'السؤال اللي بعده';
+  if (q.type === 'توصيل') {
+    body.innerHTML = '<div class="mt-hint">اختار من القايمة اللي جنب كل بند الإجابة اللي تناسبه</div>'
+      + q.pairs.map(function(p, i){
+          return '<div class="mt-row"><span class="mt-l">' + p[0] + '</span>'
+            + '<select class="mt-s" data-i="' + i + '"><option value="">اختار…</option>'
+            + q.rights.map(function(r, k){ return '<option value="' + k + '">' + r + '</option>'; }).join('')
+            + '</select></div>';
+        }).join('')
+      + '<button class="btn small" id="confBtn" onclick="submitMatch()">تأكيد الإجابة</button>';
+  } else if (q.type === 'إكمال رقم') {
+    body.innerHTML = '<input class="num-in" id="numIn" type="text" inputmode="decimal" placeholder="اكتب الرقم" autocomplete="off">'
+      + '<button class="btn small" id="confBtn" onclick="submitNum()">تأكيد</button>';
+    var el = document.getElementById('numIn');
+    el.addEventListener('keydown', function(e){ if(e.key === 'Enter') submitNum(); });
+  } else {
+    body.innerHTML = q.opts.map(function(op, i){
+      return '<button class="opt" data-i="'+i+'" onclick="choose('+i+')"><span class="k">'+ (i+1) +'</span><span>'+op+'</span></button>';
+    }).join('');
+  }
+  window.scrollTo(0,0);
+}
+
+function numEq(a, b){
+  var x = parseFloat(String(a).replace(/[٠-٩]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).replace(/[^0-9.]/g,''));
+  var y = parseFloat(String(b).replace(/[^0-9.]/g,''));
+  if (isNaN(x) || isNaN(y)) return String(a).trim() === String(b).trim();
+  return Math.abs(x - y) < 0.0001;
+}
+
+function submitNum(){
+  var v = document.getElementById('numIn').value;
+  if (!v.trim()) return;
+  answers[idx] = {given: v, ok: numEq(v, list[idx].ans)};
+  reveal();
+}
+
+function choose(i){
+  if (answers[idx]) return;
+  answers[idx] = {given: i, ok: (i === list[idx].ans)};
+  document.querySelectorAll('.opt').forEach(function(b, k){
+    b.disabled = true;
+    if (k === list[idx].ans) b.classList.add('ok');
+    else if (k === i) b.classList.add('bad');
+  });
+  reveal();
+}
+
+var PDF='../BS%207263-1-1990.Mo.elkasaby.pdf';
+function srcLink(q){
+  return '<a class="src" href="'+PDF+'#page='+q.page+'" target="_blank" rel="noopener" title="افتح المواصفة عند صفحة '+q.page+'"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-inline-end:.25rem"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>البند '+q.clause+' · صفحة '+q.page+'</a>';
+}
+function reveal(){
+  var q = list[idx], a = answers[idx];
+  var fb = document.getElementById('fb');
+  var right = (q.type === 'إكمال رقم') ? q.ans
+    : (q.type === 'توصيل' ? q.pairs.map(function(p){ return p[0] + ' ← ' + p[1]; }).join(' · ')
+    : q.opts[q.ans]);
+  fb.className = 'feedback show ' + (a.ok ? 'good' : 'bad');
+  fb.innerHTML = (a.ok ? '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-inline-end:.25rem"><path d="M20 6L9 17l-5-5"/></svg>صح. ' : '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-inline-end:.25rem"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>الإجابة الصح: <b>' + right + '</b>. ')
+    + q.ex
+    + srcLink(q);
+  var nb = document.getElementById('nextBtn');
+  nb.style.display = 'block';
+  if (window.matchMedia('(max-width:520px)').matches){
+    setTimeout(function(){
+      var bar = nb.getBoundingClientRect().height + 18;
+      var r = fb.getBoundingClientRect();
+      var over = r.bottom - (window.innerHeight - bar);
+      if (over > 0) window.scrollBy(0, over);
+    }, 80);
+  }
+}
+
+
+function submitMatch(){
+  var q = list[idx];
+  var sels = document.querySelectorAll('.mt-s');
+  var given = [];
+  for (var i = 0; i < sels.length; i++){
+    if (sels[i].value === '') return;
+    given.push(parseInt(sels[i].value, 10));
+  }
+  var ok = true;
+  for (var j = 0; j < given.length; j++){ if (given[j] !== q.key[j]) ok = false; }
+  answers[idx] = {given: given, ok: ok};
+  for (var k = 0; k < sels.length; k++){
+    sels[k].disabled = true;
+    sels[k].classList.add(given[k] === q.key[k] ? 'ok' : 'bad');
+  }
+  reveal();
+}
+
+function nextQ(){
+  if (idx < list.length - 1) { idx++; renderQ(); }
+  else showResult();
+}
+
+function showResult(){
+  document.getElementById('quizView').classList.add('hide');
+  document.getElementById('resultView').classList.remove('hide');
+  var right = answers.filter(function(a){ return a && a.ok; }).length;
+  var pct = Math.round((right / list.length) * 100);
+  document.getElementById('scorePct').textContent = pct + '%';
+  document.getElementById('scoreLine').textContent = right + ' صح من ' + list.length + ' سؤال';
+  document.getElementById('scoreBar').style.width = pct + '%';
+  var wrong = answers.filter(function(a){ return a && !a.ok; }).length;
+  document.getElementById('revBtn').style.display = wrong ? 'block' : 'none';
+  document.getElementById('retryBtn').style.display = wrong ? 'block' : 'none';
+  document.getElementById('secScore').innerHTML = SECTIONS.map(function(sec){
+    var qs = list.map(function(q,i){ return {q:q, a:answers[i]}; }).filter(function(o){ return o.q.sec === sec; });
+    if (!qs.length) return '';
+    var ok = qs.filter(function(o){ return o.a && o.a.ok; }).length;
+    return '<div class="sec-row"><span>' + sec + '</span><b>' + ok + '/' + qs.length + '</b></div>';
+  }).join('');
+  window.scrollTo(0,0);
+}
+
+function reviewWrong(){
+  var box = document.getElementById('reviewBox');
+  var rows = list.map(function(q,i){ return {q:q, a:answers[i]}; }).filter(function(o){ return o.a && !o.a.ok; });
+  box.innerHTML = '<h3 style="font-size:.95rem;font-weight:900;margin-bottom:.5rem">مراجعة الأخطاء (' + rows.length + ')</h3>'
+    + rows.map(function(o){
+        var q = o.q;
+        var right = (q.type === 'إكمال رقم') ? q.ans
+          : (q.type === 'توصيل' ? q.pairs.map(function(p){ return p[0] + ' ← ' + p[1]; }).join(' · ')
+          : q.opts[q.ans]);
+        var mine = (q.type === 'إكمال رقم') ? o.a.given
+          : (q.type === 'توصيل' ? o.a.given.map(function(g, i){ return q.pairs[i][0] + ' ← ' + (q.rights[g] || '—'); }).join(' · ')
+          : (q.opts[o.a.given] || '—'));
+        return '<div class="rev"><div class="qn">سؤال ' + q.n + ' · ' + q.sec + '</div>'
+          + '<div class="qt">' + q.q + '</div>'
+          + '<div class="ya">إجابتك: ' + mine + '</div>'
+          + '<div class="ca">الصح: ' + right + '</div>'
+          + '<div class="meta">' + srcLink(q) + '</div>'
+          + '<div class="ex">' + q.ex + '</div></div>';
+      }).join('');
+  box.classList.remove('hide');
+  box.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function retryWrong(){
+  var pool = list.filter(function(q,i){ return answers[i] && !answers[i].ok; });
+  if (pool.length) startQuiz(pool);
+}
+
+function restartAll(){ startQuiz(null); }
+
+window.__quiz = {startQuiz:startQuiz, choose:choose, nextQ:nextQ, submitNum:submitNum, list:function(){return list;}, answers:function(){return answers;}};
+</script>
+</body>
+</html>

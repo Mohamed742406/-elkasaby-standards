@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>اختبر نفسك — ACI 211 | منصة القصبي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#f8fafc;color:#1f2937;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+.wrap{max-width:32rem;margin:0 auto;padding:1rem}
+.top{display:flex;align-items:center;gap:.6rem;padding:.9rem 0 .6rem}
+.top a{color:#1E3A8A;text-decoration:none;font-weight:800;font-size:.82rem}
+.badge{background:#eff6ff;color:#1E3A8A;font-size:.68rem;font-weight:800;padding:.2rem .55rem;border-radius:.5rem;margin-right:auto;font-family:monospace;direction:ltr}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:1rem;padding:1.1rem;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:1rem}
+h1{font-size:1.15rem;font-weight:900;color:#111827;line-height:1.5;margin-bottom:.35rem}
+.sub{font-size:.8rem;color:#6b7280;line-height:1.7}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:1rem 0}
+.stat{background:#f9fafb;border:1px solid #eef2f7;border-radius:.75rem;padding:.6rem .4rem;text-align:center}
+.stat b{display:block;font-size:1.1rem;color:#1E3A8A;font-weight:900}
+.stat span{font-size:.66rem;color:#6b7280}
+.btn{display:block;width:100%;background:#1E3A8A;color:#fff;border:0;border-radius:.8rem;padding:.9rem;font-family:inherit;font-weight:800;font-size:.95rem;cursor:pointer}
+.btn.ghost{background:transparent;color:#1E3A8A;border:2px solid #1E3A8A;margin-top:.6rem}
+.btn.small{padding:.6rem;font-size:.85rem}
+.sec-list{display:flex;flex-direction:column;gap:.4rem;margin-top:.9rem}
+.sec-row{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;padding:.45rem .6rem;background:#f9fafb;border-radius:.6rem}
+.sec-row b{color:#1E3A8A}
+/* question screen */
+.prog{height:.45rem;background:#e5e7eb;border-radius:9999px;overflow:hidden;margin:.2rem 0 .9rem}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#1E3A8A,#3b82f6);border-radius:9999px;transition:width .25s}
+.qmeta{display:flex;justify-content:space-between;font-size:.7rem;color:#6b7280;margin-bottom:.7rem}
+.qmeta .chip{background:#eff6ff;color:#1E3A8A;font-weight:800;padding:.15rem .55rem;border-radius:.45rem}
+.qtext{font-size:1rem;font-weight:800;line-height:1.8;color:#111827;margin-bottom:1rem}
+.opt{display:flex;align-items:flex-start;gap:.6rem;width:100%;text-align:right;background:#fff;border:2px solid #e5e7eb;border-radius:.8rem;padding:.8rem .9rem;margin-bottom:.6rem;font-family:inherit;font-size:.88rem;font-weight:600;color:#374151;cursor:pointer;line-height:1.7;transition:.15s}
+.opt .k{flex-shrink:0;width:1.5rem;height:1.5rem;border-radius:50%;background:#f3f4f6;color:#6b7280;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800}
+.opt.sel{border-color:#1E3A8A;background:#eff6ff}
+.opt.sel .k{background:#1E3A8A;color:#fff}
+.opt.ok{border-color:#16a34a;background:#f0fdf4}
+.opt.ok .k{background:#16a34a;color:#fff}
+.opt.bad{border-color:#dc2626;background:#fef2f2}
+.opt.bad .k{background:#dc2626;color:#fff}
+.num-in{width:100%;border:2px solid #e5e7eb;border-radius:.8rem;padding:.85rem;font-family:inherit;font-size:1rem;font-weight:800;text-align:center;outline:none;margin-bottom:.6rem}
+.num-in:focus{border-color:#1E3A8A}
+.feedback{margin-top:.4rem;border-radius:.8rem;padding:.8rem .9rem;font-size:.8rem;line-height:1.8;display:none}
+.feedback.show{display:block}
+.feedback.good{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534}
+.feedback.bad{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
+.feedback .src,.rev .meta a{display:inline-flex;align-items:center;gap:.25rem;margin-top:.4rem;font-size:.72rem;font-weight:800;color:#1E3A8A;text-decoration:none;background:#eff6ff;border:1px solid #bfdbfe;border-radius:.45rem;padding:.2rem .55rem}
+.feedback .src:active,.rev .meta a:active{background:#dbeafe}
+/* result */
+.score{text-align:center;padding:.6rem 0 .4rem}
+.score b{display:block;font-size:2.6rem;font-weight:900;color:#1E3A8A;line-height:1.2}
+.score span{font-size:.8rem;color:#6b7280}
+.bar{height:.6rem;background:#e5e7eb;border-radius:9999px;overflow:hidden;margin:.8rem 0}
+.bar i{display:block;height:100%;background:#16a34a}
+.rev{border-top:1px solid #f3f4f6;padding:.8rem 0;font-size:.82rem;line-height:1.8}
+.rev .qn{font-weight:900;color:#dc2626;font-size:.72rem}
+.rev .qt{font-weight:700;margin:.2rem 0 .35rem}
+.rev .ya{color:#dc2626}
+.rev .ca{color:#16a34a;font-weight:800}
+.rev .meta{font-size:.7rem;color:#6b7280;margin-top:.25rem}
+.rev .ex{font-size:.74rem;color:#4b5563;margin-top:.2rem}
+.hide{display:none!important}
+
+/* ===== ثيم موحّد: سؤال بنمط A (كروت واضحة) + نتيجة بنمط B (شريط كحلي + عمودين) ===== */
+body{background:#f1f5f9}
+.wrap{max-width:34rem}
+.card{border-radius:1.25rem;border:1px solid #dbe3ee;box-shadow:0 6px 24px rgba(30,58,138,.08)}
+.qtext{font-size:1.22rem;line-height:1.9;font-weight:900;color:#0f172a}
+.opt{border-width:2px;border-radius:1rem;padding:1rem 1.05rem;font-size:.98rem;font-weight:700;border-color:#e2e8f0;background:#fff}
+.opt .k{width:1.9rem;height:1.9rem;font-size:.85rem;background:#eef2ff;color:#1E3A8A}
+.opt.ok{background:#dcfce7;border-color:#16a34a;color:#14532d;box-shadow:0 0 0 3px rgba(22,163,74,.15)}
+.opt.ok .k{background:#16a34a;color:#fff}
+.opt.bad{background:#fee2e2;border-color:#dc2626;color:#7f1d1d;box-shadow:0 0 0 3px rgba(220,38,38,.15)}
+.opt.bad .k{background:#dc2626;color:#fff}
+.feedback{border-radius:1rem;font-size:.92rem;line-height:1.9;padding:1rem}
+.feedback.bad{background:#fef2f2;border:1.5px solid #fecaca;color:#7f1d1d}
+.feedback.good{background:#f0fdf4;border:1.5px solid #bbf7d0;color:#14532d}
+.feedback .src{font-size:.8rem;padding:.3rem .7rem}
+.rev{border-inline-start:5px solid #dc2626;border-radius:.9rem;background:#fff;padding:1rem;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+.rev .qn{font-size:.8rem;color:#b91c1c}
+.rev .ca{color:#15803d;font-weight:800}
+.rev .ya{color:#b91c1c;font-weight:700}
+#resultView .card{border:1px solid #cbd5e1;border-inline-start:6px solid #1E3A8A;border-radius:.85rem;box-shadow:none}
+#resultView .score{background:#1E3A8A;color:#fff;border-radius:.8rem;padding:1.1rem;margin:-1.1rem -1.1rem 1rem;display:flex;align-items:baseline;gap:.6rem;justify-content:center}
+#resultView .score b{color:#fff;font-size:3.4rem;line-height:1}
+#resultView .score span{color:#dbeafe;font-size:.85rem}
+#resultView .bar{background:#e2e8f0}
+#resultView .bar i{background:#22c55e}
+#secScore{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+#secScore .sec-row{background:#f8fafc;border:1px solid #e2e8f0;border-inline-start:4px solid #1E3A8A}
+
+
+.mt-hint{font-size:.74rem;color:#6b7280;margin-bottom:.7rem;line-height:1.6}
+.mt-row{display:flex;align-items:center;gap:.5rem;margin-bottom:.55rem}
+.mt-l{flex:1;font-size:.82rem;font-weight:700;color:#1f2937;line-height:1.6}
+.mt-s{flex:1;min-width:0;font-family:inherit;font-size:.78rem;font-weight:700;color:#1f2937;background:#fff;
+      border:2px solid #e5e7eb;border-radius:.6rem;padding:.55rem .45rem;outline:none}
+.mt-s:focus{border-color:#1E3A8A}
+.mt-s.ok{border-color:#16a34a;background:#f0fdf4;color:#166534}
+.mt-s.bad{border-color:#dc2626;background:#fef2f2;color:#991b1b}
+
+/* ── السؤال بعرض الشاشة على الفون ── */
+#quizView{display:flex;flex-direction:column}
+#quizView .card{display:flex;flex-direction:column}
+@media (max-width:520px){
+  .wrap{padding:.7rem .8rem 1.1rem}
+  #quizView{min-height:calc(100vh - 122px);justify-content:center;gap:.5rem}
+  #quizView .card{min-height:80vh;width:100%;padding:1.05rem 1rem 1.15rem;margin-bottom:0;justify-content:flex-start}
+  #fb:not(:empty){margin-bottom:3.4rem}
+  .qtext{font-size:1.16rem;line-height:1.95;margin-bottom:1.05rem}
+  .opt{padding:1.05rem .9rem;margin-bottom:.35rem;font-size:.97rem;line-height:1.75;gap:.7rem;align-items:center}
+  .opt .k{width:1.95rem;height:1.95rem;font-size:.92rem}
+  #qBody{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-evenly;gap:.15rem}
+  #nextBtn,.btn.small{padding:1rem;font-size:1rem;min-height:3.3rem}
+  #quizView #nextBtn{position:sticky;bottom:.5rem;box-shadow:0 8px 20px rgba(30,58,138,.28);z-index:6}
+  .btn{min-height:3.3rem;font-size:1rem;padding:1rem}
+  .mt-row{margin-bottom:.7rem}
+  .mt-l{font-size:.92rem}
+  .mt-s{padding:.75rem .5rem;font-size:.9rem}
+  .num-in{padding:1rem;font-size:1.1rem}
+}
+
+.feedback .src{display:flex!important;width:fit-content;margin-top:.5rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="../index.html">← المنصة</a>
+    <span class="badge">ACI 211</span>
+  </div>
+
+  <!-- START -->
+  <div id="startView">
+    <div class="card">
+      <h1>اختبر نفسك — تصميم خلطة خرسانة بطريقة ACI 211</h1>
+      <p class="sub">٥٠ سؤال على كل بنود دليل ACI 211 (٢٦ صفحة). كل سؤال مربوط ببنده ورقم صفحته، وكل إجابة معاها شرح سطر واحد من النص.</p>
+      <div class="stats">
+        <div class="stat"><b id="stTotal">39</b><span>سؤال</span></div>
+        <div class="stat"><b id="stClauses">0</b><span>بند</span></div>
+        <div class="stat"><b>٢٦</b><span>صفحة</span></div>
+      </div>
+      <button class="btn" onclick="startQuiz()">ابدأ الأسئلة</button>
+      <div class="sec-list" id="secList"></div>
+    </div>
+  </div>
+
+  <!-- QUESTION -->
+  <div id="quizView" class="hide">
+    <div class="prog"><i id="progBar" style="width:0%"></i></div>
+    <div class="qmeta"><span id="qCounter">سؤال 1 من 39</span><span class="chip" id="qType">اختيار</span></div>
+    <div class="card">
+      <div class="qtext" id="qText"></div>
+      <div id="qBody"></div>
+      <div class="feedback" id="fb"></div>
+      <button class="btn small" id="nextBtn" style="margin-top:.8rem;display:none" onclick="nextQ()">السؤال اللي بعده</button>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="resultView" class="hide">
+    <div class="card">
+      <div class="score"><b id="scorePct">0%</b><span id="scoreLine"></span></div>
+      <div class="bar"><i id="scoreBar" style="width:0%"></i></div>
+      <div class="sec-list" id="secScore"></div>
+      <button class="btn" style="margin-top:1rem" onclick="reviewWrong()" id="revBtn">راجع أخطاءك</button>
+      <button class="btn ghost" onclick="retryWrong()" id="retryBtn">أعد الأسئلة الغلط بس</button>
+      <button class="btn ghost" onclick="restartAll()">من الأول</button>
+    </div>
+    <div id="reviewBox" class="card hide"></div>
+  </div>
+</div>
+
+<script>
+var DATA = [{"sec": "البيانات والخطوات", "type": "اختيار", "q": "تصميم خلطة الخرسانة يعني إيه؟", "opts": ["تحديد زمن الشك بس", "اختيار الكميات الصح لكل مكوّن بحيث نحقق مقاومة الضغط المطلوبة، ونقدر نصب وننهزّ بسهولة (هبوط مناسب)، ونحافظ على الديمومة والمتانة", "تحديد سعر الخرسانة", "تحديد لون الخرسانة"], "ans": 1, "clause": "شريحة 4", "page": 4, "ex": "الشريحة بتوضح إن الخرسانة مكوّنة من أسمنت + ماء + رمل + زلط (أو سن) + هواء + إضافات (لو موجودة)، والتصميم يعني اختيار الكميات الصح لكل مكوّن عشان نحقق مقاومة الضغط المطلوبة، ونقدر نصب وننهزّ بسهولة بهبوط مناسب، ونحافظ على الديمومة والمتانة.", "n": 1}, {"sec": "البيانات والخطوات", "type": "اختيار", "q": "مكونات الخرسانة المذكورة في الشرح؟", "opts": ["أسمنت + جير", "أسمنت + ماء + رمل + زلط (أو سن) + هواء + إضافات لو موجودة", "أسمنت + ماء بس", "رمل + زلط بس"], "ans": 1, "clause": "شريحة 4", "page": 4, "ex": "الشريحة بتعدد مكونات الخرسانة: أسمنت + ماء + رمل + زلط (أو سن) + هواء + إضافات (لو موجودة).", "n": 2}, {"sec": "البيانات والخطوات", "type": "اختيار", "q": "خطوات طريقة ACI 211 بالترتيب؟", "opts": ["مفيش ترتيب", "1 تحديد المتطلبات، 2 اختيار نوع ومقاس الركام، 3 تقدير الماء والهواء، 4 حساب المقاومة المستهدفة f'cr، 5 اختيار نسبة الماء/الأسمنت w/c، 6 حساب كمية الأسمنت، 7 حساب كميات الركام، 8 تصحيح الرطوبة + الخلطة التجريبية", "تبدأ بحساب الرمل وتنتهي بالهبوط", "تبدأ بالخلطة التجريبية"], "ans": 1, "clause": "شريحة 5", "page": 5, "ex": "الشريحة بتلخص خطوات طريقة ACI 211 في سطر واحد: تحديد المتطلبات (مقاومة، هبوط، ظروف التعرض)، اختيار نوع ومقاس الركام، تقدير الماء والهواء، حساب المقاومة المستهدفة f'cr، اختيار نسبة الماء/الأسمنت w/c، حساب كمية الأسمنت، حساب كميات الركام، تصحيح الرطوبة + الخلطة التجريبية.", "n": 3}, {"sec": "البيانات والخطوات", "type": "اختيار", "q": "البيانات اللي لازم تكون معاك قبل التصميم؟", "opts": ["عدد العمال", "قيمة مقاومة الضغط المطلوبة f'c عند 28 يوم (مثلاً 25 أو 30 ميجاباسكال)، ونوع العنصر (لبشة، كمرة، عمود، بلاطة، رصيف...)، وظروف التعرض (عادي، رطوبة عالية، تجمد وذوبان، أملاح)، ونوع الأسمنت والإضافات، ونوع الركام (مكعب أو مستدير) والمقاس الأقصى الاسمي Dmax، ونتايج المعمل: الكثافات والرطوبة والامتصاص للركام الناعم والخشن", "سعر المواد", "اسم المقاول"], "ans": 1, "clause": "شريحة 6", "page": 6, "ex": "الشريحة بتعدد البيانات المطلوبة: قيمة f'c عند 28 يوم، نوع العنصر، ظروف التعرض، نوع الأسمنت والإضافات، نوع الركام والمقاس الأقصى الاسمي Dmax، ونتايج المعمل (الكثافات، الرطوبة، الامتصاص للركام الناعم والخشن)، وتختم إن كل ما البيانات كانت أدق، الخلطة تكون أضبط.", "n": 4}, {"sec": "الهبوط", "type": "اختيار", "q": "الهبوط (Slump) معناه إيه؟", "opts": ["مقياس زمن الشك", "مقياس سيولة الخرسانة في اختبار السلموب", "مقياس مقاومة الخرسانة", "مقياس نفاذية الخرسانة"], "ans": 1, "clause": "شريحة 7", "page": 7, "ex": "الشريحة بتوضح إن الهبوط = مقياس سيولة الخرسانة في اختبار السلموب.", "n": 5}, {"sec": "الهبوط", "type": "اختيار", "q": "القيمة العادية للهبوط بتتراوح بين؟", "opts": ["10 و30 مم", "50 و150 مم حسب نوع العنصر وطريقة الصب", "200 و300 مم", "صفر و10 مم"], "ans": 1, "clause": "شريحة 7", "page": 7, "ex": "الشريحة بتقول إن القيمة العادية للهبوط بتتراوح بين 50 و150 مم حسب نوع العنصر وطريقة الصب.", "n": 6}, {"sec": "الهبوط", "type": "اختيار", "q": "الهبوط المناسب للبشات والأرضيات المصبوبة بضخ خفيف؟", "opts": ["25 إلى 50 مم", "حوالي 75 إلى 100 مم", "150 إلى 200 مم", "أكتر من 200 مم"], "ans": 1, "clause": "شريحة 7", "page": 7, "ex": "الشريحة بتحدد للبشات والأرضيات المصبوبة بضخ خفيف هبوط حوالي 75 إلى 100 مم.", "n": 7}, {"sec": "الهبوط", "type": "اختيار", "q": "الهبوط المناسب للكمرات والأعمدة المصبوبة بالهزاز الداخلي؟", "opts": ["صفر", "حوالي 75 إلى 125 مم", "25 إلى 50 مم", "150 إلى 200 مم"], "ans": 1, "clause": "شريحة 7", "page": 7, "ex": "الشريحة بتحدد للكمرات والأعمدة المصبوبة بالهزاز الداخلي هبوط حوالي 75 إلى 125 مم.", "n": 8}, {"sec": "الهبوط", "type": "اختيار", "q": "الهبوط المناسب للعناصر كثيفة التسليح أو الصب بمضخة؟", "opts": ["50 مم", "ممكن نوصل 150 مم مع استخدام ملدن", "200 مم إجباري", "10 مم"], "ans": 1, "clause": "شريحة 7", "page": 7, "ex": "الشريحة بتقول إن للعناصر كثيفة التسليح أو الصب بمضخة ممكن نوصل لهبوط 150 مم مع استخدام ملدن.", "n": 9}, {"sec": "الهبوط", "type": "اختيار", "q": "لو قيمة الهبوط خارج مجال الجدول، تعمل إيه؟", "opts": ["تغيّر نوع الركام إجباريًا", "تراجع التصميم أو تفكر في مضافات تحسين تشغيلية", "تزود الأسمنت", "تقلل الماء للصفر"], "ans": 1, "clause": "شريحة 7", "page": 7, "ex": "الشريحة بتوضح إن لو القيمة خارج مجال الجدول، تراجع التصميم أو تفكر في مضافات تحسين تشغيلية.", "n": 10}, {"sec": "المقاس الأقصى", "type": "اختيار", "q": "شرط المقاس الأقصى للركام Dmax بالنسبة لبعد العنصر؟", "opts": ["Dmax ≤ 1/5 أقل بُعد للعنصر", "Dmax ≤ 1/3 أقل بُعد للعنصر", "Dmax ≤ 1/2 أقل بُعد", "مفيش شرط"], "ans": 1, "clause": "شريحة 8", "page": 8, "ex": "الشريحة بتحدد شرط Dmax ≤ 1/3 أقل بُعد للعنصر.", "n": 11}, {"sec": "المقاس الأقصى", "type": "اختيار", "q": "شرط Dmax بالنسبة لسُمك العنصر؟", "opts": ["Dmax = أقل سُمك", "Dmax ≤ 3/4 أقل سُمك للعنصر", "Dmax ≤ 1/2 أقل سُمك", "Dmax ≤ 1/3 أقل سُمك"], "ans": 1, "clause": "شريحة 8", "page": 8, "ex": "الشريحة بتحدد شرط Dmax ≤ 3/4 أقل سُمك للعنصر.", "n": 12}, {"sec": "المقاس الأقصى", "type": "اختيار", "q": "شرط Dmax بالنسبة للمسافة الصافية بين أسياخ التسليح أو بينها وبين القالب؟", "opts": ["Dmax ≤ 1/4 المسافة الصافية", "مفيش شرط", "Dmax ≤ المسافة الصافية", "Dmax ≤ 1/3 المسافة الصافية"], "ans": 2, "clause": "شريحة 8", "page": 8, "ex": "الشريحة بتحدد شرط Dmax ≤ أقل مسافة صافية بين أسياخ التسليح أو بينها وبين القالب.", "n": 13}, {"sec": "المقاس الأقصى", "type": "اختيار", "q": "في أغلب المنشآت العادية بنستخدم مقاس ركام؟", "opts": ["50 مم", "9.5 مم بس", "19 أو 25 مم، لكن القرار النهائي حسب الشروط", "38 مم دايمًا"], "ans": 2, "clause": "شريحة 8", "page": 8, "ex": "الشريحة بتقول إن في أغلب المنشآت العادية بنستخدم 19 أو 25 مم، لكن القرار النهائي حسب الشروط اللي فوق.", "n": 14}, {"sec": "الماء والهواء", "type": "اختيار", "q": "كمية الماء بتُختار من جدول ACI على أساس إيه؟", "opts": ["نوع الرمل بس", "حرارة الجو بس", "قيمة الهبوط اللي اخترناها، والمقاس الأقصى للركام Dmax، وشكل الركام (مستدير بيحتاج ماء أقل من المكعب)", "سعر الأسمنت"], "ans": 2, "clause": "شريحة 9", "page": 9, "ex": "الشريحة بتوضح إن كمية الماء (كجم/م³) تُختار من جدول ACI على أساس قيمة الهبوط اللي اخترناها، والمقاس الأقصى للركام Dmax، وشكل الركام (مستدير بيحتاج ماء أقل من المكعب).", "n": 15}, {"sec": "الماء والهواء", "type": "اختيار", "q": "نسبة الهواء في خرسانة غير هوائية في جو عادي؟", "opts": ["حوالي 10%", "صفر", "حوالي 2 إلى 3%", "حوالي 4 إلى 6%"], "ans": 2, "clause": "شريحة 9", "page": 9, "ex": "الشريحة بتقول إن الخرسانة غير الهوائية في جو عادي فيها هواء قليل حوالي 2 إلى 3%.", "n": 16}, {"sec": "الماء والهواء", "type": "اختيار", "q": "نسبة الهواء في خرسانة هوائية لمناطق تجمد وذوبان؟", "opts": ["صفر", "حوالي 2 إلى 3%", "هواء أكبر (حوالي 4 إلى 6%)", "حوالي 10 إلى 12%"], "ans": 2, "clause": "شريحة 9", "page": 9, "ex": "الشريحة بتقول إن الخرسانة الهوائية لمناطق تجمد وذوبان فيها هواء أكبر (حوالي 4 إلى 6%).", "n": 17}, {"sec": "الماء والهواء", "type": "اختيار", "q": "كمية الماء والهواء بتعتبر إيه في التصميم؟", "opts": ["حاجة بتتحسب بعد الرمل", "آخر خطوة", "أول مفتاح لتحديد باقي المكونات", "حاجة اختيارية"], "ans": 2, "clause": "شريحة 9", "page": 9, "ex": "الشريحة بتوضح إن كمية الماء والهواء هي أول مفتاح لتحديد باقي المكونات.", "n": 18}, {"sec": "المقاومة المستهدفة", "type": "اختيار", "q": "ليه بنزود المقاومة عن f'c في التصميم؟", "opts": ["لتقليل الماء", "لزيادة الهبوط", "لأن القيمة المطلوبة في التصميم هي f'c، لكن في الموقع ممكن تحصل فروق في الخلط والدمك والمعالجة، فبنصمم على مقاومة أعلى شوية اسمها f'cr عشان يبقى فيه هامش أمان للجودة", "لأن الأسمنت رخيص"], "ans": 2, "clause": "شريحة 10", "page": 10, "ex": "الشريحة بتوضح إن القيمة المطلوبة في التصميم هي f'c، لكن في الموقع ممكن تحصل فروق في الخلط والدمك والمعالجة، فبنصمم على مقاومة أعلى شوية اسمها f'cr، والفكرة بسيطة: f'cr > f'c ← هامش أمان للجودة.", "n": 19}, {"sec": "المقاومة المستهدفة", "type": "اختيار", "q": "لو عندك بيانات إحصائية سابقة عن نفس الخلطة، معادلات تقدير f'cr؟", "opts": ["f'cr = f'c × 2", "f'cr = f'c − S", "f'cr = f'c + 1.34S و f'cr = f'c + 2.33S − 500 ونختار الأكبر", "f'cr = f'c"], "ans": 2, "clause": "شريحة 11", "page": 11, "ex": "الشريحة بتوضح إن لو عندك بيانات إحصائية سابقة نستخدم معادلات فيها الانحراف المعياري S: f'cr = f'c + 1.34S و f'cr = f'c + 2.33S − 500، ونختار الأكبر.", "n": 20}, {"sec": "المقاومة المستهدفة", "type": "اختيار", "q": "لو مفيش بيانات إحصائية سابقة، نستخدم إيه؟", "opts": ["نضرب f'c في 2", "نستخدم S = 100", "زيادة ثابتة من الجداول: f'cr = f'c + Δf، وقيمة Δf حوالي 7 إلى 12 ميجاباسكال حسب مستوى الجودة المطلوب", "لا نزود حاجة"], "ans": 2, "clause": "شريحة 11", "page": 11, "ex": "الشريحة بتوضح إن لو مفيش بيانات إحصائية سابقة نستخدم زيادة ثابتة من الجداول: f'cr = f'c + Δf، وقيمة Δf حوالي 7 إلى 12 ميجاباسكال حسب مستوى الجودة المطلوب.", "n": 21}, {"sec": "نسبة الماء للأسمنت", "type": "اختيار", "q": "العلاقة بين w/c والمقاومة؟", "opts": ["مفيش علاقة", "العلاقة عشوائية", "كل ما قلّت w/c زادت المقاومة (مع ثبات باقي الظروف)", "كل ما زادت w/c زادت المقاومة"], "ans": 2, "clause": "شريحة 12", "page": 12, "ex": "الشريحة بتوضح إن لكل قيمة مقاومة مستهدفة f'cr يوجد مدى من قيم w/c في جداول أو منحنيات ACI، وإنه كل ما قلّت w/c زادت المقاومة (مع ثبات باقي الظروف).", "n": 22}, {"sec": "نسبة الماء للأسمنت", "type": "اختيار", "q": "خطوات اختيار نسبة w/c؟", "opts": ["اختار المتوسط", "اختار أي قيمة", "اقرأ من جدول أو منحنى ACI القيمة اللي تحقق f'cr، واقرأ من جدول المتانة أقصى w/c مسموح لظروف التعرض، واختار أقل قيمة من الاتنين", "اختار أعلى قيمة"], "ans": 2, "clause": "شريحة 12", "page": 12, "ex": "الشريحة بتحدد الخطوات: (1) من جدول أو منحنى ACI اقرأ w/c اللي يحقق f'cr، (2) من جدول المتانة اقرأ أقصى w/c مسموح لظروف التعرض، (3) اختار أقل قيمة من الاتنين، يعني w/c استخدام = min{(w/c) مقاومة، (w/c) متانة}.", "n": 23}, {"sec": "نسبة الماء للأسمنت", "type": "اختيار", "q": "معادلة نسبة الاستخدام في اختيار w/c؟", "opts": ["w/c استخدام = min{(w/c) مقاومة، (w/c) متانة}", "w/c = المقاومة + المتانة", "w/c = max{المقاومة، المتانة}", "w/c = المقاومة ÷ المتانة"], "ans": 0, "clause": "شريحة 12", "page": 12, "ex": "الشريحة بتكتب: w/c استخدام = min{(w/c) مقاومة، (w/c) متانة}، يعني نختار أقل قيمة من الاتنين.", "n": 24}, {"sec": "كمية الأسمنت", "type": "اختيار", "q": "معادلة حساب كمية الأسمنت لكل 1 م³؟", "opts": ["W_c = W_w ÷ (w/c) استخدام", "W_c = W_w × (w/c)", "W_c = (w/c) ÷ W_w", "W_c = W_w + (w/c)"], "ans": 0, "clause": "شريحة 13", "page": 13, "ex": "الشريحة بتحدد معادلة كمية الأسمنت: W_c = W_w ÷ (w/c) استخدام، حيث W_c كتلة المواد الأسمنتية (كجم/م³) وW_w كمية الماء اللي اخترناها من الجدول و(w/c) النسبة المختارة في الخطوة السابقة.", "n": 25}, {"sec": "كمية الأسمنت", "type": "اختيار", "q": "لو فيه إضافات معدنية (زي Slag أو Fly Ash)، الأسمنت والإضافة بيتحسبوا إزاي؟", "opts": ["أسمنت = αW_c وإضافة = (1 − α)W_c", "أسمنت = W_c والإضافة زيادة عليه", "الإضافة = αW_c والأسمنت = (1 − α)W_c", "مفيش علاقة"], "ans": 0, "clause": "شريحة 13", "page": 13, "ex": "الشريحة بتوضح إنه لو فيه إضافات معدنية (زي Slag أو Fly Ash): أسمنت = αW_c وإضافة = (1 − α)W_c.", "n": 26}, {"sec": "الركام", "type": "اختيار", "q": "جدول ACI للركام الخشن بيربط بين إيه؟", "opts": ["المقاس الأقصى للركام Dmax ونسبة الرمل في الخلطة", "الأسمنت والماء", "الهبوط والمقاومة", "المتانة والتعرّض"], "ans": 0, "clause": "شريحة 14", "page": 14, "ex": "الشريحة بتوضح إن جدول ACI بيربط بين المقاس الأقصى للركام Dmax ونسبة الرمل في الخلطة، وبيعطيك كسر حجمي تقريبي للركام الخشن في 1 م³ خرسانة.", "n": 27}, {"sec": "الركام", "type": "اختيار", "q": "ليه بنستخدم جدول الركام الخشن؟", "opts": ["عشان نعرف كام م³ من الركام الخشن، وبعدين نحوله لكيلوجرام باستخدام كثافته الجافة المضغوطة", "عشان نعرف سعر الركام", "عشان نحدد لون الخلطة", "عشان نحدد زمن الشك"], "ans": 0, "clause": "شريحة 14", "page": 14, "ex": "الشريحة بتوضح إن بنستخدم الجدول عشان نعرف كام م³ من الركام الخشن، وبعدين نحوله لكيلوجرام باستخدام كثافته الجافة المضغوطة.", "n": 28}, {"sec": "الركام", "type": "اختيار", "q": "معادلة وزن الركام الخشن؟", "opts": ["W_ca = V_ca × γ_ca", "W_ca = V_ca ÷ γ_ca", "W_ca = γ_ca ÷ V_ca", "W_ca = V_ca + γ_ca"], "ans": 0, "clause": "شريحة 15", "page": 15, "ex": "الشريحة بتحدد: نقرأ من جدول ACI الكسر الحجمي للركام الخشن V_ca، وناخد من المعمل الكثافة الجافة المضغوطة γ_ca (كجم/م³)، وبعدين W_ca = V_ca × γ_ca، ودي كمية السن/الزلط المطلوبة لكل 1 م³ خرسانة.", "n": 29}, {"sec": "الرمل", "type": "اختيار", "q": "أول خطوة في حساب حجم ووزن الرمل؟", "opts": ["نحسب أحجام المكونات اللي عرفنا أوزانها: V_w = W_w/γ_w وV_c = W_c/γ_c وV_ca = W_ca/γ_ca، ونحسب حجم الهواء V_air من نسبته المئوية", "نحسب وزن الرمل على طول", "نقيس الهبوط", "نعمل خلطة تجريبية"], "ans": 0, "clause": "شريحة 16", "page": 16, "ex": "الشريحة بتوضح إن أولًا نحسب أحجام المكونات اللي عرفنا أوزانها: V_w = W_w/γ_w، V_c = W_c/γ_c، V_ca = W_ca/γ_ca، ونحسب حجم الهواء V_air من نسبته المئوية.", "n": 30}, {"sec": "الرمل", "type": "اختيار", "q": "معادلة الحجم الكلي المستخدمة؟", "opts": ["1 = V_air + V_w + V_c + V_ca + V_fa، ومنها V_fa = 1 − (V_air + V_w + V_c + V_ca)", "1 = V_c + V_w", "V_fa = V_ca", "V_fa = 1 + V_air"], "ans": 0, "clause": "شريحة 16", "page": 16, "ex": "الشريحة بتستخدم معادلة الحجم الكلي: 1 = V_air + V_w + V_c + V_ca + V_fa، إذن V_fa = 1 − (V_air + V_w + V_c + V_ca).", "n": 31}, {"sec": "الرمل", "type": "اختيار", "q": "وزن الرمل بيتحسب إزاي؟", "opts": ["W_fa = V_fa × γ_fa,(bulk)", "W_fa = V_fa ÷ γ_fa", "W_fa = γ_fa ÷ V_fa", "W_fa = V_fa + γ_fa"], "ans": 0, "clause": "شريحة 16", "page": 16, "ex": "الشريحة بتحدد: W_fa = V_fa × γ_fa,(bulk)، ودي كمية الرمل (كجم) لكل 1 م³ خرسانة.", "n": 32}, {"sec": "التصحيح والخلطة التجريبية", "type": "اختيار", "q": "في تصحيح الرطوبة والامتصاص، لو الركام رطب أكتر من حالة SSD؟", "opts": ["يقلل من كمية الماء المضافة من الخلاطة", "يزود الماء", "مفيش تأثير", "يغيّر نوع الأسمنت"], "ans": 0, "clause": "شريحة 17", "page": 17, "ex": "الشريحة بتوضح إن لو الركام رطب أكتر من حالة SSD فالماء الموجود على السطح يقلل من كمية الماء المضافة من الخلاطة، ولو الركام جاف أقل من SSD فهيشرب جزء من الماء فيزوّد ماء إضافي لتعويض الامتصاص.", "n": 33}, {"sec": "التصحيح والخلطة التجريبية", "type": "اختيار", "q": "بعد تصحيح الرطوبة، أوزان الركام والماء تُعدل على أساس إيه؟", "opts": ["نسب الرطوبة الفعلية", "سعر المواد", "لون الخلطة", "حرارة الجو"], "ans": 0, "clause": "شريحة 17", "page": 17, "ex": "الشريحة بتوضح إنه يُعدل أوزان الركام W_ca وW_fa والماء W_w حسب نسب الرطوبة الفعلية.", "n": 34}, {"sec": "التصحيح والخلطة التجريبية", "type": "اختيار", "q": "الخلطة التجريبية (Trial Mix) بتتعمل إزاي؟", "opts": ["نوزن المواد المصححة لكل 1 م³ أو لكل Batch، ونخلط ونقيس الهبوط، وناخد عينات مكعبات/أسطوانات ونختبر مقاومة الضغط بعد 7 و28 يوم", "نوزن بس من غير خلط", "نختبر بعد سنة", "نعملها في الموقع بس"], "ans": 0, "clause": "شريحة 17", "page": 17, "ex": "الشريحة بتوضح إن الخلطة التجريبية: نوزن المواد المصححة لكل 1 م³ أو لكل Batch، نخلط ونقيس الهبوط، وناخد عينات مكعبات/أسطوانات ونختبر مقاومة الضغط بعد 7 و28 يوم.", "n": 35}, {"sec": "التصحيح والخلطة التجريبية", "type": "اختيار", "q": "لو الهبوط والمقاومة في الحدود المطلوبة؟", "opts": ["نعيد التصميم من الأول", "نغيّر الأسمنت", "نعدل الخلطة", "نعتمد الخلطة على إنها Mix Design نهائي"], "ans": 3, "clause": "شريحة 17", "page": 17, "ex": "الشريحة بتقول إن لو الهبوط والمقاومة في الحدود المطلوبة نعتمد الخلطة على إنها Mix Design نهائي.", "n": 36}, {"sec": "التصحيح والخلطة التجريبية", "type": "اختيار", "q": "لو الهبوط قليل أو كبير؟", "opts": ["نقلل الأسمنت للنص", "نعيد الصب", "نغيّر نوع الركام", "نعدل الماء أو نستخدم ملدن مع الحفاظ على w/c قدر الإمكان"], "ans": 3, "clause": "شريحة 17", "page": 17, "ex": "الشريحة بتقول إن لو الهبوط قليل أو كبير نعدل الماء أو نستخدم ملدن مع الحفاظ على w/c قدر الإمكان.", "n": 37}, {"sec": "التصحيح والخلطة التجريبية", "type": "اختيار", "q": "لو المقاومة أقل من المطلوب؟", "opts": ["نزود الماء", "نقلل الرمل", "نعتمدها زي ما هي", "نراجع w/c ونزيد الأسمنت أو نعيد التصميم"], "ans": 3, "clause": "شريحة 17", "page": 17, "ex": "الشريحة بتقول إن لو المقاومة أقل من المطلوب نراجع w/c ونزيد الأسمنت أو نعيد التصميم.", "n": 38}, {"sec": "التصحيح والخلطة التجريبية", "type": "اختيار", "q": "النتيجة النهائية بعد التصحيح بتتُكتب إزاي؟", "opts": ["أسمنت بس", "نسب مئوية بس", "مفيش صيغة محددة", "أسمنت = W_c، ماء = W_w، رمل = W_fa، ركام خشن = W_ca، إضافات = حسب النسبة المختارة"], "ans": 3, "clause": "شريحة 17", "page": 17, "ex": "الشريحة بتحدد النتيجة النهائية لكل 1 م³ بعد التصحيح: أسمنت = W_c، ماء = W_w، رمل = W_fa، ركام خشن = W_ca، إضافات = حسب النسبة المختارة.", "n": 39}, {"sec": "المثال العددي", "type": "اختيار", "q": "في المثال العددي، المقاومة المطلوبة f'c عند 28 يوم؟", "opts": ["35 ميجاباسكال", "40 ميجاباسكال", "25 ميجاباسكال", "30 ميجاباسكال"], "ans": 3, "clause": "شريحة 18", "page": 18, "ex": "الشريحة بتعرض المثال: تصميم خلطة خرسانة عادية الوزن لمنشأ كمرات وأعمدة داخل مبنى، بمقاومة الضغط المطلوبة عند 28 يوم f'c = 30 ميجاباسكال، خرسانة غير هوائية، كمرات وأعمدة بهزاز داخلي، والمقاس الأقصى للركام الخشن Dmax = 20 مم، والكثافات النوعية التقريبية: أسمنت 3.15، رمل 2.65، ركام خشن 2.70.", "n": 40}, {"sec": "المثال العددي", "type": "اختيار", "q": "في المثال، الهبوط المستهدف؟", "opts": ["حوالي 25 مم", "حوالي 200 مم", "حوالي 150 مم", "حوالي 75 مم (في المدى 50 إلى 100 مم)"], "ans": 3, "clause": "شريحة 19", "page": 19, "ex": "الشريحة بتوضح إنه من جداول ACI للكمرات والأعمدة بدون ضخ نختار هبوط مستهدف ≈ 75 مم (في المدى 50 إلى 100 مم).", "n": 41}, {"sec": "المثال العددي", "type": "اختيار", "q": "في المثال، كمية الماء التقريبية W_w؟", "opts": ["205 كجم/م³", "145 كجم/م³", "165 كجم/م³", "185 كجم/م³"], "ans": 3, "clause": "شريحة 19", "page": 19, "ex": "الشريحة بتوضح إنه من جدول ACI للخرسانة غير الهوائية مع Dmax = 20 مم وهبوط ≈ 75 مم، كمية الماء التقريبية W_w ≈ 185 كجم/م³.", "n": 42}, {"sec": "المثال العددي", "type": "اختيار", "q": "في المثال، المقاومة المستهدفة f'cr؟", "opts": ["45 ميجاباسكال", "25 ميجاباسكال", "30 ميجاباسكال", "37 ميجاباسكال (بافتراض Δf ≈ 7 ميجاباسكال)"], "ans": 3, "clause": "شريحة 20", "page": 20, "ex": "الشريحة بتوضح إنه لعدم وجود بيانات إحصائية سابقة نستخدم زيادة ثابتة من ACI، ونفترض Δf ≈ 7 ميجاباسكال، يعني f'cr = f'c + Δf = 30 + 7 = 37 ميجاباسكال.", "n": 43}, {"sec": "المثال العددي", "type": "اختيار", "q": "في المثال، نسبة w/c المختارة؟", "opts": ["0.55", "0.60", "0.40", "0.48"], "ans": 3, "clause": "شريحة 20", "page": 20, "ex": "الشريحة بتوضح إنه من منحنى/جدول ACI لقيم قريبة من 35 إلى 40 ميجاباسكال نختار تقريبًا w/c = 0.48، وتتحقق متطلبات المتانة لنفس ظروف التعرض.", "n": 44}, {"sec": "المثال العددي", "type": "اختيار", "q": "في المثال، كمية الأسمنت المطلوبة لكل 1 م³؟", "opts": ["485 كجم", "185 كجم", "285 كجم", "حوالي 385 كجم"], "ans": 3, "clause": "شريحة 21", "page": 21, "ex": "الشريحة بتوضح إنه باستخدام العلاقة W_c = W_w ÷ (w/c) مع W_w = 185 كجم/م³ وw/c = 0.48، كمية الأسمنت المطلوبة ≈ 385 كجم لكل 1 م³ خرسانة، ومافيش إضافات معدنية في المثال.", "n": 45}, {"sec": "المثال العددي", "type": "اختيار", "q": "في المثال، الكثافة النوعية للأسمنت والرمل والركام الخشن؟", "opts": ["3.00 و2.50 و2.60", "2.65 و3.15 و2.70", "3.15 و2.70 و2.65", "3.15 و2.65 و2.70"], "ans": 3, "clause": "شريحة 18", "page": 18, "ex": "الشريحة بتحدد الكثافات النوعية التقريبية في المثال: أسمنت 3.15، رمل 2.65، ركام خشن 2.70.", "n": 46}, {"sec": "البيانات والخطوات", "type": "صح/خطأ", "q": "المقاومة المستهدفة f'cr بتكون أقل من f'c.", "opts": ["صح", "خطأ"], "ans": 1, "clause": "شريحة 10", "page": 10, "ex": "الشريحة بتوضح إن f'cr > f'c لأنها هامش أمان للجودة.", "n": 47}, {"sec": "نسبة الماء للأسمنت", "type": "صح/خطأ", "q": "كل ما زادت نسبة w/c زادت المقاومة.", "opts": ["صح", "خطأ"], "ans": 1, "clause": "شريحة 12", "page": 12, "ex": "الشريحة بتوضح إن كل ما قلّت w/c زادت المقاومة.", "n": 48}, {"sec": "المقاس الأقصى", "type": "صح/خطأ", "q": "المقاس الأقصى للركام ممكن يكون أكبر من 1/3 أقل بُعد للعنصر.", "opts": ["صح", "خطأ"], "ans": 1, "clause": "شريحة 8", "page": 8, "ex": "الشريحة بتشترط Dmax ≤ 1/3 أقل بُعد للعنصر.", "n": 49}, {"sec": "كمية الأسمنت", "type": "صح/خطأ", "q": "كمية الأسمنت = كمية الماء مقسومة على نسبة w/c.", "opts": ["صح", "خطأ"], "ans": 0, "clause": "شريحة 13", "page": 13, "ex": "الشريحة بتحدد W_c = W_w ÷ (w/c) استخدام.", "n": 50}];
+var SECTIONS = ["البيانات والخطوات", "الهبوط", "المقاس الأقصى", "الماء والهواء", "المقاومة المستهدفة", "نسبة الماء للأسمنت", "كمية الأسمنت", "الركام", "الرمل", "التصحيح والخلطة التجريبية", "المثال العددي"];
+var CL = (function(){ var s={}; DATA.forEach(function(q){ s[q.clause]=1; }); return Object.keys(s).length; })();
+document.getElementById('stTotal').textContent = DATA.length;
+document.getElementById('stClauses').textContent = CL;
+document.getElementById('secList').innerHTML = SECTIONS.map(function(sec){
+  var n = DATA.filter(function(q){return q.sec===sec;}).length;
+  return '<div class="sec-row"><span>'+sec+'</span><b>'+n+' سؤال</b></div>';
+}).join('');
+
+var list = [], idx = 0, answers = [], order = [];
+
+function startQuiz(pool){
+  list = pool && pool.length ? pool.slice() : DATA.slice();
+  idx = 0; answers = list.map(function(){ return null; });
+  document.getElementById('startView').classList.add('hide');
+  document.getElementById('resultView').classList.add('hide');
+  document.getElementById('reviewBox').classList.add('hide');
+  document.getElementById('quizView').classList.remove('hide');
+  window.scrollTo(0,0);
+  renderQ();
+}
+
+function renderQ(){
+  var q = list[idx];
+  document.getElementById('progBar').style.width = Math.round((idx/list.length)*100) + '%';
+  document.getElementById('qCounter').textContent = 'سؤال ' + (idx+1) + ' من ' + list.length;
+  document.getElementById('qType').textContent = q.type;
+  document.getElementById('qText').textContent = q.q;
+  var body = document.getElementById('qBody');
+  var fb = document.getElementById('fb');
+  fb.className = 'feedback'; fb.innerHTML = '';
+  var nb = document.getElementById('nextBtn');
+  nb.style.display = 'none';
+  nb.textContent = (idx === list.length-1) ? 'اعرض النتيجة' : 'السؤال اللي بعده';
+  if (q.type === 'توصيل') {
+    body.innerHTML = '<div class="mt-hint">اختار من القايمة اللي جنب كل بند الإجابة اللي تناسبه</div>'
+      + q.pairs.map(function(p, i){
+          return '<div class="mt-row"><span class="mt-l">' + p[0] + '</span>'
+            + '<select class="mt-s" data-i="' + i + '"><option value="">اختار…</option>'
+            + q.rights.map(function(r, k){ return '<option value="' + k + '">' + r + '</option>'; }).join('')
+            + '</select></div>';
+        }).join('')
+      + '<button class="btn small" id="confBtn" onclick="submitMatch()">تأكيد الإجابة</button>';
+  } else if (q.type === 'إكمال رقم') {
+    body.innerHTML = '<input class="num-in" id="numIn" type="text" inputmode="decimal" placeholder="اكتب الرقم" autocomplete="off">'
+      + '<button class="btn small" id="confBtn" onclick="submitNum()">تأكيد</button>';
+    var el = document.getElementById('numIn');
+    el.addEventListener('keydown', function(e){ if(e.key === 'Enter') submitNum(); });
+  } else {
+    body.innerHTML = q.opts.map(function(op, i){
+      return '<button class="opt" data-i="'+i+'" onclick="choose('+i+')"><span class="k">'+ (i+1) +'</span><span>'+op+'</span></button>';
+    }).join('');
+  }
+  window.scrollTo(0,0);
+}
+
+function numEq(a, b){
+  var x = parseFloat(String(a).replace(/[٠-٩]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).replace(/[^0-9.]/g,''));
+  var y = parseFloat(String(b).replace(/[^0-9.]/g,''));
+  if (isNaN(x) || isNaN(y)) return String(a).trim() === String(b).trim();
+  return Math.abs(x - y) < 0.0001;
+}
+
+function submitNum(){
+  var v = document.getElementById('numIn').value;
+  if (!v.trim()) return;
+  answers[idx] = {given: v, ok: numEq(v, list[idx].ans)};
+  reveal();
+}
+
+function choose(i){
+  if (answers[idx]) return;
+  answers[idx] = {given: i, ok: (i === list[idx].ans)};
+  document.querySelectorAll('.opt').forEach(function(b, k){
+    b.disabled = true;
+    if (k === list[idx].ans) b.classList.add('ok');
+    else if (k === i) b.classList.add('bad');
+  });
+  reveal();
+}
+
+var PDF='../%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D8%AE%D9%84%D8%B7%D8%A9%20%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D8%A9%20ACI211.pdf';
+function srcLink(q){
+  return '<a class="src" href="'+PDF+'#page='+q.page+'" target="_blank" rel="noopener" title="افتح المواصفة عند صفحة '+q.page+'"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-inline-end:.25rem"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>البند '+q.clause+' · صفحة '+q.page+'</a>';
+}
+function reveal(){
+  var q = list[idx], a = answers[idx];
+  var fb = document.getElementById('fb');
+  var right = (q.type === 'إكمال رقم') ? q.ans
+    : (q.type === 'توصيل' ? q.pairs.map(function(p){ return p[0] + ' ← ' + p[1]; }).join(' · ')
+    : q.opts[q.ans]);
+  fb.className = 'feedback show ' + (a.ok ? 'good' : 'bad');
+  fb.innerHTML = (a.ok ? '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-inline-end:.25rem"><path d="M20 6L9 17l-5-5"/></svg>صح. ' : '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-inline-end:.25rem"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>الإجابة الصح: <b>' + right + '</b>. ')
+    + q.ex
+    + srcLink(q);
+  var nb = document.getElementById('nextBtn');
+  nb.style.display = 'block';
+  if (window.matchMedia('(max-width:520px)').matches){
+    setTimeout(function(){
+      var bar = nb.getBoundingClientRect().height + 18;
+      var r = fb.getBoundingClientRect();
+      var over = r.bottom - (window.innerHeight - bar);
+      if (over > 0) window.scrollBy(0, over);
+    }, 80);
+  }
+}
+
+
+function submitMatch(){
+  var q = list[idx];
+  var sels = document.querySelectorAll('.mt-s');
+  var given = [];
+  for (var i = 0; i < sels.length; i++){
+    if (sels[i].value === '') return;
+    given.push(parseInt(sels[i].value, 10));
+  }
+  var ok = true;
+  for (var j = 0; j < given.length; j++){ if (given[j] !== q.key[j]) ok = false; }
+  answers[idx] = {given: given, ok: ok};
+  for (var k = 0; k < sels.length; k++){
+    sels[k].disabled = true;
+    sels[k].classList.add(given[k] === q.key[k] ? 'ok' : 'bad');
+  }
+  reveal();
+}
+
+function nextQ(){
+  if (idx < list.length - 1) { idx++; renderQ(); }
+  else showResult();
+}
+
+function showResult(){
+  document.getElementById('quizView').classList.add('hide');
+  document.getElementById('resultView').classList.remove('hide');
+  var right = answers.filter(function(a){ return a && a.ok; }).length;
+  var pct = Math.round((right / list.length) * 100);
+  document.getElementById('scorePct').textContent = pct + '%';
+  document.getElementById('scoreLine').textContent = right + ' صح من ' + list.length + ' سؤال';
+  document.getElementById('scoreBar').style.width = pct + '%';
+  var wrong = answers.filter(function(a){ return a && !a.ok; }).length;
+  document.getElementById('revBtn').style.display = wrong ? 'block' : 'none';
+  document.getElementById('retryBtn').style.display = wrong ? 'block' : 'none';
+  document.getElementById('secScore').innerHTML = SECTIONS.map(function(sec){
+    var qs = list.map(function(q,i){ return {q:q, a:answers[i]}; }).filter(function(o){ return o.q.sec === sec; });
+    if (!qs.length) return '';
+    var ok = qs.filter(function(o){ return o.a && o.a.ok; }).length;
+    return '<div class="sec-row"><span>' + sec + '</span><b>' + ok + '/' + qs.length + '</b></div>';
+  }).join('');
+  window.scrollTo(0,0);
+}
+
+function reviewWrong(){
+  var box = document.getElementById('reviewBox');
+  var rows = list.map(function(q,i){ return {q:q, a:answers[i]}; }).filter(function(o){ return o.a && !o.a.ok; });
+  box.innerHTML = '<h3 style="font-size:.95rem;font-weight:900;margin-bottom:.5rem">مراجعة الأخطاء (' + rows.length + ')</h3>'
+    + rows.map(function(o){
+        var q = o.q;
+        var right = (q.type === 'إكمال رقم') ? q.ans
+          : (q.type === 'توصيل' ? q.pairs.map(function(p){ return p[0] + ' ← ' + p[1]; }).join(' · ')
+          : q.opts[q.ans]);
+        var mine = (q.type === 'إكمال رقم') ? o.a.given
+          : (q.type === 'توصيل' ? o.a.given.map(function(g, i){ return q.pairs[i][0] + ' ← ' + (q.rights[g] || '—'); }).join(' · ')
+          : (q.opts[o.a.given] || '—'));
+        return '<div class="rev"><div class="qn">سؤال ' + q.n + ' · ' + q.sec + '</div>'
+          + '<div class="qt">' + q.q + '</div>'
+          + '<div class="ya">إجابتك: ' + mine + '</div>'
+          + '<div class="ca">الصح: ' + right + '</div>'
+          + '<div class="meta">' + srcLink(q) + '</div>'
+          + '<div class="ex">' + q.ex + '</div></div>';
+      }).join('');
+  box.classList.remove('hide');
+  box.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function retryWrong(){
+  var pool = list.filter(function(q,i){ return answers[i] && !answers[i].ok; });
+  if (pool.length) startQuiz(pool);
+}
+
+function restartAll(){ startQuiz(null); }
+
+window.__quiz = {startQuiz:startQuiz, choose:choose, nextQ:nextQ, submitNum:submitNum, list:function(){return list;}, answers:function(){return answers;}};
+</script>
+</body>
+</html>

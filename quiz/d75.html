@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>اختبر نفسك — ASTM D75/D75M | منصة القصبي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#f8fafc;color:#1f2937;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+.wrap{max-width:32rem;margin:0 auto;padding:1rem}
+.top{display:flex;align-items:center;gap:.6rem;padding:.9rem 0 .6rem}
+.top a{color:#1E3A8A;text-decoration:none;font-weight:800;font-size:.82rem}
+.badge{background:#eff6ff;color:#1E3A8A;font-size:.68rem;font-weight:800;padding:.2rem .55rem;border-radius:.5rem;margin-right:auto;font-family:monospace;direction:ltr}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:1rem;padding:1.1rem;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:1rem}
+h1{font-size:1.15rem;font-weight:900;color:#111827;line-height:1.5;margin-bottom:.35rem}
+.sub{font-size:.8rem;color:#6b7280;line-height:1.7}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:1rem 0}
+.stat{background:#f9fafb;border:1px solid #eef2f7;border-radius:.75rem;padding:.6rem .4rem;text-align:center}
+.stat b{display:block;font-size:1.1rem;color:#1E3A8A;font-weight:900}
+.stat span{font-size:.66rem;color:#6b7280}
+.btn{display:block;width:100%;background:#1E3A8A;color:#fff;border:0;border-radius:.8rem;padding:.9rem;font-family:inherit;font-weight:800;font-size:.95rem;cursor:pointer}
+.btn.ghost{background:transparent;color:#1E3A8A;border:2px solid #1E3A8A;margin-top:.6rem}
+.btn.small{padding:.6rem;font-size:.85rem}
+.sec-list{display:flex;flex-direction:column;gap:.4rem;margin-top:.9rem}
+.sec-row{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;padding:.45rem .6rem;background:#f9fafb;border-radius:.6rem}
+.sec-row b{color:#1E3A8A}
+/* question screen */
+.prog{height:.45rem;background:#e5e7eb;border-radius:9999px;overflow:hidden;margin:.2rem 0 .9rem}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#1E3A8A,#3b82f6);border-radius:9999px;transition:width .25s}
+.qmeta{display:flex;justify-content:space-between;font-size:.7rem;color:#6b7280;margin-bottom:.7rem}
+.qmeta .chip{background:#eff6ff;color:#1E3A8A;font-weight:800;padding:.15rem .55rem;border-radius:.45rem}
+.qtext{font-size:1rem;font-weight:800;line-height:1.8;color:#111827;margin-bottom:1rem}
+.opt{display:flex;align-items:flex-start;gap:.6rem;width:100%;text-align:right;background:#fff;border:2px solid #e5e7eb;border-radius:.8rem;padding:.8rem .9rem;margin-bottom:.6rem;font-family:inherit;font-size:.88rem;font-weight:600;color:#374151;cursor:pointer;line-height:1.7;transition:.15s}
+.opt .k{flex-shrink:0;width:1.5rem;height:1.5rem;border-radius:50%;background:#f3f4f6;color:#6b7280;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800}
+.opt.sel{border-color:#1E3A8A;background:#eff6ff}
+.opt.sel .k{background:#1E3A8A;color:#fff}
+.opt.ok{border-color:#16a34a;background:#f0fdf4}
+.opt.ok .k{background:#16a34a;color:#fff}
+.opt.bad{border-color:#dc2626;background:#fef2f2}
+.opt.bad .k{background:#dc2626;color:#fff}
+.num-in{width:100%;border:2px solid #e5e7eb;border-radius:.8rem;padding:.85rem;font-family:inherit;font-size:1rem;font-weight:800;text-align:center;outline:none;margin-bottom:.6rem}
+.num-in:focus{border-color:#1E3A8A}
+.feedback{margin-top:.4rem;border-radius:.8rem;padding:.8rem .9rem;font-size:.8rem;line-height:1.8;display:none}
+.feedback.show{display:block}
+.feedback.good{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534}
+.feedback.bad{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
+.feedback .src,.rev .meta a{display:inline-flex;align-items:center;gap:.25rem;margin-top:.4rem;font-size:.72rem;font-weight:800;color:#1E3A8A;text-decoration:none;background:#eff6ff;border:1px solid #bfdbfe;border-radius:.45rem;padding:.2rem .55rem}
+.feedback .src:active,.rev .meta a:active{background:#dbeafe}
+/* result */
+.score{text-align:center;padding:.6rem 0 .4rem}
+.score b{display:block;font-size:2.6rem;font-weight:900;color:#1E3A8A;line-height:1.2}
+.score span{font-size:.8rem;color:#6b7280}
+.bar{height:.6rem;background:#e5e7eb;border-radius:9999px;overflow:hidden;margin:.8rem 0}
+.bar i{display:block;height:100%;background:#16a34a}
+.rev{border-top:1px solid #f3f4f6;padding:.8rem 0;font-size:.82rem;line-height:1.8}
+.rev .qn{font-weight:900;color:#dc2626;font-size:.72rem}
+.rev .qt{font-weight:700;margin:.2rem 0 .35rem}
+.rev .ya{color:#dc2626}
+.rev .ca{color:#16a34a;font-weight:800}
+.rev .meta{font-size:.7rem;color:#6b7280;margin-top:.25rem}
+.rev .ex{font-size:.74rem;color:#4b5563;margin-top:.2rem}
+.hide{display:none!important}
+
+/* ===== ثيم موحّد: سؤال بنمط A (كروت واضحة) + نتيجة بنمط B (شريط كحلي + عمودين) ===== */
+body{background:#f1f5f9}
+.wrap{max-width:34rem}
+.card{border-radius:1.25rem;border:1px solid #dbe3ee;box-shadow:0 6px 24px rgba(30,58,138,.08)}
+.qtext{font-size:1.22rem;line-height:1.9;font-weight:900;color:#0f172a}
+.opt{border-width:2px;border-radius:1rem;padding:1rem 1.05rem;font-size:.98rem;font-weight:700;border-color:#e2e8f0;background:#fff}
+.opt .k{width:1.9rem;height:1.9rem;font-size:.85rem;background:#eef2ff;color:#1E3A8A}
+.opt.ok{background:#dcfce7;border-color:#16a34a;color:#14532d;box-shadow:0 0 0 3px rgba(22,163,74,.15)}
+.opt.ok .k{background:#16a34a;color:#fff}
+.opt.bad{background:#fee2e2;border-color:#dc2626;color:#7f1d1d;box-shadow:0 0 0 3px rgba(220,38,38,.15)}
+.opt.bad .k{background:#dc2626;color:#fff}
+.feedback{border-radius:1rem;font-size:.92rem;line-height:1.9;padding:1rem}
+.feedback.bad{background:#fef2f2;border:1.5px solid #fecaca;color:#7f1d1d}
+.feedback.good{background:#f0fdf4;border:1.5px solid #bbf7d0;color:#14532d}
+.feedback .src{font-size:.8rem;padding:.3rem .7rem}
+.rev{border-inline-start:5px solid #dc2626;border-radius:.9rem;background:#fff;padding:1rem;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+.rev .qn{font-size:.8rem;color:#b91c1c}
+.rev .ca{color:#15803d;font-weight:800}
+.rev .ya{color:#b91c1c;font-weight:700}
+#resultView .card{border:1px solid #cbd5e1;border-inline-start:6px solid #1E3A8A;border-radius:.85rem;box-shadow:none}
+#resultView .score{background:#1E3A8A;color:#fff;border-radius:.8rem;padding:1.1rem;margin:-1.1rem -1.1rem 1rem;display:flex;align-items:baseline;gap:.6rem;justify-content:center}
+#resultView .score b{color:#fff;font-size:3.4rem;line-height:1}
+#resultView .score span{color:#dbeafe;font-size:.85rem}
+#resultView .bar{background:#e2e8f0}
+#resultView .bar i{background:#22c55e}
+#secScore{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+#secScore .sec-row{background:#f8fafc;border:1px solid #e2e8f0;border-inline-start:4px solid #1E3A8A}
+
+
+.mt-hint{font-size:.74rem;color:#6b7280;margin-bottom:.7rem;line-height:1.6}
+.mt-row{display:flex;align-items:center;gap:.5rem;margin-bottom:.55rem}
+.mt-l{flex:1;font-size:.82rem;font-weight:700;color:#1f2937;line-height:1.6}
+.mt-s{flex:1;min-width:0;font-family:inherit;font-size:.78rem;font-weight:700;color:#1f2937;background:#fff;
+      border:2px solid #e5e7eb;border-radius:.6rem;padding:.55rem .45rem;outline:none}
+.mt-s:focus{border-color:#1E3A8A}
+.mt-s.ok{border-color:#16a34a;background:#f0fdf4;color:#166534}
+.mt-s.bad{border-color:#dc2626;background:#fef2f2;color:#991b1b}
+
+/* ── السؤال بعرض الشاشة على الفون ── */
+#quizView{display:flex;flex-direction:column}
+#quizView .card{display:flex;flex-direction:column}
+@media (max-width:520px){
+  .wrap{padding:.7rem .8rem 1.1rem}
+  #quizView{min-height:calc(100vh - 122px);justify-content:center;gap:.5rem}
+  #quizView .card{min-height:80vh;width:100%;padding:1.05rem 1rem 1.15rem;margin-bottom:0;justify-content:flex-start}
+  #fb:not(:empty){margin-bottom:3.4rem}
+  .qtext{font-size:1.16rem;line-height:1.95;margin-bottom:1.05rem}
+  .opt{padding:1.05rem .9rem;margin-bottom:.35rem;font-size:.97rem;line-height:1.75;gap:.7rem;align-items:center}
+  .opt .k{width:1.95rem;height:1.95rem;font-size:.92rem}
+  #qBody{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-evenly;gap:.15rem}
+  #nextBtn,.btn.small{padding:1rem;font-size:1rem;min-height:3.3rem}
+  #quizView #nextBtn{position:sticky;bottom:.5rem;box-shadow:0 8px 20px rgba(30,58,138,.28);z-index:6}
+  .btn{min-height:3.3rem;font-size:1rem;padding:1rem}
+  .mt-row{margin-bottom:.7rem}
+  .mt-l{font-size:.92rem}
+  .mt-s{padding:.75rem .5rem;font-size:.9rem}
+  .num-in{padding:1rem;font-size:1.1rem}
+}
+
+.feedback .src{display:flex!important;width:fit-content;margin-top:.5rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="../index.html">← المنصة</a>
+    <span class="badge">ASTM D75/D75M</span>
+  </div>
+
+  <!-- START -->
+  <div id="startView">
+    <div class="card">
+      <h1>اختبر نفسك — أخذ عينات الركام</h1>
+      <p class="sub">٤٨ سؤال على كل بنود دليل ASTM D75/D75M (٥١ صفحة). كل سؤال مربوط ببنده ورقم صفحته، وكل إجابة معاها شرح سطر واحد من النص.</p>
+      <div class="stats">
+        <div class="stat"><b id="stTotal">39</b><span>سؤال</span></div>
+        <div class="stat"><b id="stClauses">0</b><span>بند</span></div>
+        <div class="stat"><b>٥١</b><span>صفحة</span></div>
+      </div>
+      <button class="btn" onclick="startQuiz()">ابدأ الأسئلة</button>
+      <div class="sec-list" id="secList"></div>
+    </div>
+  </div>
+
+  <!-- QUESTION -->
+  <div id="quizView" class="hide">
+    <div class="prog"><i id="progBar" style="width:0%"></i></div>
+    <div class="qmeta"><span id="qCounter">سؤال 1 من 39</span><span class="chip" id="qType">اختيار</span></div>
+    <div class="card">
+      <div class="qtext" id="qText"></div>
+      <div id="qBody"></div>
+      <div class="feedback" id="fb"></div>
+      <button class="btn small" id="nextBtn" style="margin-top:.8rem;display:none" onclick="nextQ()">السؤال اللي بعده</button>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="resultView" class="hide">
+    <div class="card">
+      <div class="score"><b id="scorePct">0%</b><span id="scoreLine"></span></div>
+      <div class="bar"><i id="scoreBar" style="width:0%"></i></div>
+      <div class="sec-list" id="secScore"></div>
+      <button class="btn" style="margin-top:1rem" onclick="reviewWrong()" id="revBtn">راجع أخطاءك</button>
+      <button class="btn ghost" onclick="retryWrong()" id="retryBtn">أعد الأسئلة الغلط بس</button>
+      <button class="btn ghost" onclick="restartAll()">من الأول</button>
+    </div>
+    <div id="reviewBox" class="card hide"></div>
+  </div>
+</div>
+
+<script>
+var DATA = [{"sec": "النطاق", "type": "اختيار", "q": "ممارسة D75 بتغطي إيه؟", "opts": ["الكثافة النسبية", "أخذ عينات الركام الخشن والناعم", "تحليل النخل", "تقليل العينة"], "ans": 1, "clause": "1.1", "page": 3, "ex": "البند 1.1: الممارسة بتغطي أخذ عينات الركام الخشن والناعم.", "n": 1}, {"sec": "النطاق", "type": "اختيار", "q": "أخذ العينات يُستخدم في التحقيق المبدئي للمصدر المحتمل؟", "opts": ["للتحكيم بس", "آه، من أغراض الممارسة", "لا", "للمواد المستخدمة بس"], "ans": 1, "clause": "1.1.1", "page": 3, "ex": "البند 1.1.1: من أغراض الممارسة التحقيق المبدئي في المصدر المحتمل للتوريد.", "n": 2}, {"sec": "النطاق", "type": "اختيار", "q": "ضبط المنتج عند مصدر التوريد من أغراض الممارسة؟", "opts": ["آه للركام الناعم بس", "آه", "لا، الضبط في الموقع بس", "لا، الضبط في المعمل بس"], "ans": 1, "clause": "1.1.2", "page": 4, "ex": "البند 1.1.2: من أغراض الممارسة ضبط المنتج عند مصدر التوريد.", "n": 3}, {"sec": "النطاق", "type": "اختيار", "q": "ضبط العمليات في موقع الاستخدام من أغراض الممارسة؟", "opts": ["لا، ده عمل المقاول بس", "آه", "لا", "للمصدر بس"], "ans": 1, "clause": "1.1.3", "page": 4, "ex": "البند 1.1.3: من أغراض الممارسة ضبط العمليات في موقع الاستخدام.", "n": 4}, {"sec": "النطاق", "type": "اختيار", "q": "قبول أو رفض المواد من أغراض الممارسة؟", "opts": ["للركام الخشن بس", "آه", "لا، القبول بيتم بالاختبار بس", "لا، بالقرار الهندسي بس"], "ans": 1, "clause": "1.1.4", "page": 5, "ex": "البند 1.1.4: من أغراض الممارسة قبول أو رفض المواد.", "n": 5}, {"sec": "النطاق", "type": "اختيار", "q": "الملاحظات والحواشي في الممارسة تُعتبر متطلبات؟", "opts": ["آه", "لا، مادة تفسيرية ومش متطلبات (فيما عدا اللي في الجداول والأشكال)", "في الركام الخشن بس", "في الميدان بس"], "ans": 1, "clause": "1.2", "page": 6, "ex": "البند 1.2: الملاحظات والحواشي مادة تفسيرية ومش تُعتبر متطلبات، فيما عدا اللي في الجداول والأشكال.", "n": 6}, {"sec": "النطاق", "type": "اختيار", "q": "الوحدات في الممارسة دي؟", "opts": ["الإنجليزي أساسي", "كل نظام يُستخدم مستقل، وممنوع دمج القيم من النظامين", "يُستخدم المتوسط", "لا وحدات"], "ans": 1, "clause": "1.3", "page": 6, "ex": "البند 1.3: كل نظام وحدات يُعتبر منفصل، ودمج القيم من النظامين ممكن يؤدي لعدم مطابقة.", "n": 7}, {"sec": "المراجع", "type": "اختيار", "q": "ممارسة تقليل عينات الركام لحجم الاختبار هي؟", "opts": ["D3666", "C702/C702M", "D8", "D3665"], "ans": 1, "clause": "2.1", "page": 8, "ex": "البند 2.1 ذكر C702/C702M كممارسة تقليل عينات الركام لحجم الاختبار.", "n": 8}, {"sec": "المراجع", "type": "اختيار", "q": "مصطلحات مواد الطرق والرصف تُرجع لأي مواصفة؟", "opts": ["D2234", "D8", "D3666", "C702"], "ans": 1, "clause": "3.1", "page": 9, "ex": "البند 3.1: تعريفات المصطلحات تُرجع لمواصفة D8 (مصطلحات مواد الطرق والرصيف).", "n": 9}, {"sec": "المراجع", "type": "اختيار", "q": "ممارسة أخذ العينات العشوائية لمواد الإنشاء هي؟", "opts": ["C702", "D3665", "D3666", "D8"], "ans": 1, "clause": "2.1", "page": 8, "ex": "البند 2.1 ذكر D3665 كممارسة لأخذ العينات العشوائية لمواد الإنشاء، وهي الطريقة العشوائية المستخدمة في اختيار وحدات العينة.", "n": 10}, {"sec": "الأهمية", "type": "اختيار", "q": "أهمية أخذ العينات بالنسبة للاختبار؟", "opts": ["أقل أهمية", "بنفس أهمية الاختبار، واللي بياخد العينة لازم ياخد كل الاحتياطات للحصول على عينات تبيّن طبيعة وحالة المواد اللي بتمثلها", "أهم منه", "مش مهمة"], "ans": 1, "clause": "4.1", "page": 10, "ex": "البند 4.1: أخذ العينات بنفس أهمية الاختبار، وآخذ العينة يستخدم كل الاحتياطات للحصول على عينات تبيّن طبيعة وحالة المواد اللي بتمثلها.", "n": 11}, {"sec": "الأهمية", "type": "اختيار", "q": "عينات التحقيق المبدئي بياخدها مين؟", "opts": ["المعمل المستقل", "المشتري", "الطرف المسؤول عن تطوير المصدر المحتمل", "المقاول"], "ans": 2, "clause": "4.2", "page": 10, "ex": "البند 4.2: عينات اختبارات التحقيق المبدئي بياخدها الطرف المسؤول عن تطوير المصدر المحتمل.", "n": 12}, {"sec": "الأهمية", "type": "اختيار", "q": "عينات ضبط الإنتاج عند المصدر أو ضبط العمل في الموقع بياخدها مين؟", "opts": ["المعمل المستقل", "الجهة الرقابية", "المُصنّع أو المقاول أو الأطراف المسؤولة عن العمل", "المالك فقط"], "ans": 2, "clause": "4.2", "page": 10, "ex": "البند 4.2: عينات ضبط الإنتاج عند المصدر أو ضبط العمل في الموقع بياخدها المُصنّع أو المقاول أو الأطراف التانية المسؤولة عن النشاط.", "n": 13}, {"sec": "الإجراء العام", "type": "اختيار", "q": "كل ما أمكن، العينات المطلوب اختبارها للجودة تُؤخذ من؟", "opts": ["عربة النقل", "القادوس", "المنتج النهائي", "المقلب"], "ans": 2, "clause": "5.1", "page": 11, "ex": "البند 5.1: كل ما أمكن، العينات المطلوب اختبارها للجودة تُؤخذ من المنتج النهائي.", "n": 14}, {"sec": "الإجراء العام", "type": "اختيار", "q": "قبل أخذ العينة، المادة تُفحص بصريًا لـ إيه؟", "opts": ["تحديد الوزن", "تحديد المصدر", "تحديد الاختلافات الملحوظة", "تحديد السعر"], "ans": 2, "clause": "5.2", "page": 12, "ex": "البند 5.2: تُفحص المادة بصريًا لتحديد الاختلافات الملحوظة قبل أخذ العينة.", "n": 15}, {"sec": "طرق أخذ العينات", "type": "اختيار", "q": "في أخذ العينة من تيار ركام متدفق (قواديس أو سير تفريغ)، أقل عدد جرعات؟", "opts": ["واحدة", "اتنين", "ثلاث جرعات متساوية تقريبًا تُختار عشوائيًا وتُجمع لتكوين العينة الحقلية", "خمسة"], "ans": 2, "clause": "5.3.1", "page": 13, "ex": "البند 5.3.1: تُختار وحدات العينة عشوائيًا (زي ممارسة D3665)، ويُؤخذ على الأقل ثلاث جرعات متساوية تقريبًا عشوائيًا من الوحدة وتُجمع لتكوين العينة الحقلية بكتلة مساوية أو أكبر من الحد الأدنى الموصى به في 5.4.2.", "n": 16}, {"sec": "طرق أخذ العينات", "type": "اختيار", "q": "أخذ العينة من سير ناقل: العينة تُجمع إزاي؟", "opts": ["بالغسل", "بسحب كيس", "بجرف كل المادة بين قوالب على السير، وجمع النواعم بفرشاة ومجرفة وإضافتها للوعاء", "بالجرف اليدوي العشوائي"], "ans": 2, "clause": "5.3.2", "page": 15, "ex": "البند 5.3.2: العينة من السير تُجمع بجرف كل المادة بين قوالب (templates) في وعاء مناسب، وجمع النواعم على السير بفرشاة ومجرفة وإضافتها للوعاء.", "n": 17}, {"sec": "طرق أخذ العينات", "type": "اختيار", "q": "أخذ العينات من المقالب (stockpiles) للركام الخشن أو الخلطات؟", "opts": ["لازم يكون بالمكنة", "مستحسن دايمًا", "يُتجنب كل ما أمكن، خصوصًا لو الغرض خصائص تعتمد على التدرج، لأن الفصل بيحصل عند التكويم", "ممنوع قانونًا"], "ans": 2, "clause": "5.3.3", "page": 18, "ex": "البند 5.3.3: يُتجنب أخذ عينات الركام الخشن أو الخلطات من المقالب كل ما أمكن، خصوصًا لو الغرض تحديد خصائص تعتمد على التدرج.", "n": 18}, {"sec": "طرق أخذ العينات", "type": "اختيار", "q": "ليه أخذ العينة من المقلب صعب؟", "opts": ["لأن المادة مبللة", "لأن الميزان مش دقيق", "لأن الحبيبات الأخشن بتتدحرج للقاعدة الخارجية للمقلب، فيحصل فصل", "لأن المقلب كبير"], "ans": 2, "clause": "5.3.3.1", "page": 19, "ex": "البند 5.3.3.1: من الصعب ضمان عينة غير متحيزة من المقالب بسبب الفصل اللي بيحصل عند التكويم، حيث الحبيبات الأخشن تتدحرج للقاعدة الخارجية للمقلب.", "n": 19}, {"sec": "طرق أخذ العينات", "type": "اختيار", "q": "في أخذ العينة من المقلب بدون معدات قوى، الجرعات تُؤخذ من فين؟", "opts": ["من الجانب بس", "من أعلى المقلب بس", "من الثلث العلوي ونقطة المنتصف والثلث السفلي من ارتفاع المقلب، بحد أدنى ثلاث جرعات", "من القاعدة بس"], "ans": 2, "clause": "5.3.3.2", "page": 23, "ex": "البند 5.3.3.2: بدون معدات قوى، العينة تُكوَّن من ثلاث جرعات على الأقل من الثلث العلوي ونقطة المنتصف والثلث السفلي من ارتفاع المقلب.", "n": 20}, {"sec": "طرق أخذ العينات", "type": "اختيار", "q": "في أخذ عينة الركام الناعم من المقلب (طريقة بديلة)، الطبقة الخارجية بتتعمل إزاي؟", "opts": ["تُغسل", "تُستخدم كما هي", "تُزال ويُؤخذ من المادة اللي تحتها، لأنها بتتفصل بالريح والمطر", "تُخلط مع الداخل"], "ans": 2, "clause": "5.3.3.3", "page": 24, "ex": "البند 5.3.3.3: عند أخذ عينة ركام ناعم من مقلب، تُزال الطبقة الخارجية (اللي بتتفصل بسهولة بالريح والمطر) ويُؤخذ من المادة اللي تحتها.", "n": 21}, {"sec": "طرق أخذ العينات", "type": "اختيار", "q": "أنابيب أخذ العينات المستخدمة في المقلب أبعادها؟", "opts": ["قطر 75 مم وطول 1 م", "قطر 10 مم وطول 1 م", "قطر حوالي 30 مم [1.25 بوصة] على الأقل وطول 2 م [6 قدم]", "قطر 50 مم وطول 3 م"], "ans": 2, "clause": "5.3.3.3", "page": 24, "ex": "البند 5.3.3.3: أنابيب أخذ العينات بقطر حوالي 30 مم [1.25 بوصة] على الأقل وطول 2 م [6 قدم]، تُدخل أفقيًا في وجه الشحن للمقلب في مواقع عشوائية.", "n": 22}, {"sec": "طرق أخذ العينات", "type": "اختيار", "q": "في أخذ العينة بالأنابيب من المقلب، أقل ارتفاع لأخذ العينة من سطح الأرض المحيطة؟", "opts": ["3 قدم", "6 قدم", "1 قدم", "2 قدم"], "ans": 0, "clause": "5.3.3.3", "page": 24, "ex": "البند 5.3.3.3: تُؤخذ العينة على ارتفاع لا يقل عن 3 قدم من سطح الأرض المحيطة.", "n": 23}, {"sec": "طرق أخذ العينات", "type": "اختيار", "q": "أقل عدد إدخالات أنابيب لتكوين العينة من المقلب؟", "opts": ["خمسة", "عشرة", "ثلاثة", "أربعة"], "ans": 0, "clause": "5.3.3.3", "page": 24, "ex": "البند 5.3.3.3: أقل عدد خمس إدخالات أنابيب موزعة عشوائيًا على وجه المقلب لتكوين العينة الحقلية.", "n": 24}, {"sec": "طرق أخذ العينات", "type": "اختيار", "q": "أخذ العينة من وحدات النقل (عربيات القطارات أو الصنادل) بدون معدات قوى: إيه الإجراء الشائع؟", "opts": ["حفر ثلاثة خنادق أو أكثر بجاروف عبر الوحدة في نقاط تدي تقدير معقول للخصائص", "أخذ من السطح بس", "تفريغ الشحنة كلها", "سحب كيس عشوائي"], "ans": 0, "clause": "5.3.4.2", "page": 28, "ex": "البند 5.3.4.2: بدون معدات قوى، الإجراء الشائع حفر ثلاثة خنادق أو أكثر بجاروف عبر الوحدة في نقاط تُعطي تقدير معقول لخصائص الشحنة.", "n": 25}, {"sec": "طرق أخذ العينات", "type": "اختيار", "q": "قاع الخندق في وحدة النقل يكون؟", "opts": ["مستوي تقريبًا وبعرض 0.3 م [1 قدم] على الأقل", "بعمق 1 م", "مغطى بقماش", "مائل"], "ans": 0, "clause": "5.3.4.2", "page": 28, "ex": "البند 5.3.4.2: قاع الخندق يكون مستوي تقريبًا وبعرض 0.3 م [1 قدم] على الأقل.", "n": 26}, {"sec": "طرق أخذ العينات", "type": "اختيار", "q": "أقل عدد جرعات من كل خندق في وحدة النقل؟", "opts": ["ثلاثة من نقاط متساوية التباعد تقريبًا بدفع الجاروف لتحت في المادة", "خمسة", "واحدة", "اتنين"], "ans": 0, "clause": "5.3.4.3", "page": 29, "ex": "البند 5.3.4.3: أقل عدد ثلاث جرعات من نقاط متساوية التباعد تقريبًا على طول كل خندق، بدفع الجاروف لتحت في المادة.", "n": 27}, {"sec": "طرق أخذ العينات", "type": "اختيار", "q": "ركام ناعم في وحدات النقل، طريقة الأخذ؟", "opts": ["أنابيب زي 5.3.3.3 لكن تُدخل رأسيًا لاستخراج عدد مناسب من الجرعات من الخنادق", "بالمغرفة من السطح", "بالغسل", "بالنخل"], "ans": 0, "clause": "5.3.4.5", "page": 30, "ex": "البند 5.3.4.5: للركام الناعم في وحدات النقل، يمكن استخدام أنابيب أخذ العينات كما في 5.3.3.3 لكن تُدخل رأسيًا لاستخراج عدد مناسب من الجرعات من الخنادق لتكوين العينة الحقلية.", "n": 28}, {"sec": "طرق أخذ العينات", "type": "اختيار", "q": "أخذ العينة من الطريق (الأساسات والقواعد): الجرعات تُؤخذ إمتى؟", "opts": ["بعد وضع المادة وقبل الدمك", "قبل وضع المادة", "أي وقت", "بعد الدمك"], "ans": 0, "clause": "5.3.5.2", "page": 31, "ex": "البند 5.3.5.2: تُؤخذ الجرعات بعد وضع المادة وقبل الدمك، من العمق الكامل للطبقة.", "n": 29}, {"sec": "طرق أخذ العينات", "type": "اختيار", "q": "القالب المعدني (template) المستخدم في أخذ العينة من الطريق أبعاده؟", "opts": ["قطر 0.3 م [12 بوصة] وارتفاع 0.25 م [9 بوصة] بمساحة أخذ عينة لا تقل عن 0.07 م²", "قطر 0.5 م وارتفاع 0.5 م", "1 × 1 م", "قطر 0.15 م وارتفاع 0.1 م"], "ans": 0, "clause": "5.3.5.3", "page": 32, "ex": "البند 5.3.5.3: القالب المعدني بقطر 0.3 م [12 بوصة] وارتفاع 0.25 م [9 بوصة]، بمساحة أخذ عينة لا تقل عن 0.07 م² [110 بوصة²].", "n": 30}, {"sec": "طرق أخذ العينات", "type": "اختيار", "q": "فايدة القالب المعدني في أخذ العينة؟", "opts": ["يساعد في الحصول على أوزان جرعات متساوية تقريبًا، ويُنزل باستمرار مع استخراج المادة لمنع انهيار الجوانب", "يقيس الرطوبة", "يقيس الحرارة", "يمنع فقدان المادة"], "ans": 0, "clause": "5.3.5.3", "page": 31, "ex": "البند 5.3.5.3: القالب المعدني الموضوع فوق المنطقة يساعد في الحصول على أوزان جرعات متساوية تقريبًا، ويُنزل باستمرار مع استخراج المادة من مركزه لمنع انهيار المادة.", "n": 31}, {"sec": "العدد والكتل", "type": "اختيار", "q": "عدد العينات الحقلية المطلوب يعتمد على إيه؟", "opts": ["حرجية الخصائص المطلوب قياسها وتباينها", "عدد العمال", "نوع المعدات", "حجم المقلب"], "ans": 0, "clause": "5.4.1", "page": 33, "ex": "البند 5.4.1: عدد العينات الحقلية يعتمد على حرجية الخصائص المطلوب قياسها وتباينها.", "n": 32}, {"sec": "العدد والكتل", "type": "اختيار", "q": "الكتل المذكورة للعينات الحقلية في الممارسة؟", "opts": ["قيم مبدئية (tentative) لازم تُبنى على نوع وعدد الاختبارات المطلوبة", "قيم تقديرية للميزانية", "قيم للركام الناعم فقط", "قيم نهائية إلزامية"], "ans": 0, "clause": "5.4.2", "page": 34, "ex": "البند 5.4.2: الكتل المذكورة للعينات الحقلية مبدئية، ولازم تُبنى على نوع وعدد الاختبارات اللي هتتعرض لها المادة مع كفاية المادة للتنفيذ السليم.", "n": 33}, {"sec": "النقل", "type": "اختيار", "q": "نقل الركام بيتم في أكياس أو أوعية مصنوعة بشكل يمنع إيه؟", "opts": ["التسخين", "الاهتزاز", "الرطوبة", "فقدان أو تلوث أي جزء من العينة أو تلف المحتويات أثناء الشحن"], "ans": 3, "clause": "6.1", "page": 36, "ex": "البند 6.1: نقل الركام في أكياس أو أوعية مصنوعة بشكل يمنع فقدان أو تلوث أي جزء من العينة أو تلف المحتويات من سوء المناولة أثناء الشحن.", "n": 34}, {"sec": "النقل", "type": "اختيار", "q": "أوعية شحن عينات الركام لازم يكون عليها إيه؟", "opts": ["اسم المُصنّع بس", "تاريخ الإنتاج بس", "باركود السعر", "علامة تعريف فردية مناسبة مرفقة ومحفوظة جوّا"], "ans": 3, "clause": "6.2", "page": 37, "ex": "البند 6.2: أوعية شحن عينات الركام لازم يكون عليها تعريف فردي مناسب مرفق ومحفوظ جوّا لتسهيل التقارير الميدانية وتسجيل المعمل وتقارير الاختبار.", "n": 35}, {"sec": "الملاحق", "type": "اختيار", "q": "في الملحق X1، أخذ العينات لتقييم المصادر المحتملة لازم يعمله مين؟", "opts": ["المالك", "الجهة الرقابية", "أي عامل", "شخص مسؤول ومدرَّب وذو خبرة"], "ans": 3, "clause": "X1.1.1", "page": 38, "ex": "الملحق X1.1.1: أخذ العينات لتقييم مصادر الركام المحتملة يُعمل بواسطة شخص مسؤول ومدرَّب وذو خبرة.", "n": 36}, {"sec": "الملاحق", "type": "اختيار", "q": "في أخذ العينات من المحاجر أو الجروف، أقل كتلة لعينة منفصلة من كل طبقة؟", "opts": ["50 كجم", "5 كجم", "10 كجم", "25 كجم [55 رطل]"], "ans": 3, "clause": "X1.2.2", "page": 39, "ex": "الملحق X1.2.2: تُؤخذ عينات منفصلة بكتلة لا تقل عن 25 كجم [55 رطل] من كل طبقة ظاهرة.", "n": 37}, {"sec": "الملاحق", "type": "اختيار", "q": "في الملحق X1.2.3، من المعلومات اللي لازم ترافق عينات الجروف؟", "opts": ["سعر المتر", "اسم السائق", "عدد العمال", "الكمية التقريبية المتاحة وكمية وطبيعة الغطاء الصخري (overburden) وسجل تفصيلي للحدود والمواقع"], "ans": 3, "clause": "X1.2.3", "page": 40, "ex": "الملحق X1.2.3: من المعلومات المصاحبة: الكمية التقريبية المتاحة، كمية وطبيعة الغطاء الصخري، وسجل تفصيلي يوضح حدود وموقع المادة اللي تمثلها كل عينة.", "n": 38}, {"sec": "الملاحق", "type": "اختيار", "q": "في أخذ عينات الرمل والحصى الناتج من الأنهار (bank run) من وجه مفتوح، طريقة الأخذ؟", "opts": ["من السطح بس", "من القاعدة بس", "بالغسل", "بالقناة الرأسية من أسفل لأعلى على الوجه لتمثيل الطبقات"], "ans": 3, "clause": "X1.3.2", "page": 42, "ex": "الملحق X1.3.2: لو الموقع يعمل كوجه مفتوح أو حفرة، تُؤخذ العينات بعمل قناة رأسية على الوجه من أسفل لأعلى بحيث تمثل الطبقات المختلفة.", "n": 39}, {"sec": "الملاحق", "type": "اختيار", "q": "تعريف \"العينة الحقلية\" (field sample) في الملحق X2؟", "opts": ["الوحدة الكاملة", "اللوط", "كمية المادة المطلوبة للاختبار", "كمية من المادة بحجم كافٍ لتوفير تقدير مقبول لمتوسط جودة الوحدة"], "ans": 3, "clause": "X2.2.1", "page": 47, "ex": "الملحق X2.2.1: العينة الحقلية هي كمية من المادة بحجم كافٍ لتوفير تقدير مقبول لمتوسط جودة الوحدة.", "n": 40}, {"sec": "الملاحق", "type": "اختيار", "q": "تعريف \"اللوط\" (lot)؟", "opts": ["عينة الاختبار", "الوحدة", "المقلب", "كمية كبيرة معزولة من مادة سائبة من مصدر واحد، المفروض إنها أنتجت بنفس العملية (زي إنتاج يوم أو كتلة/حجم معين)"], "ans": 3, "clause": "X2.2.2", "page": 47, "ex": "الملحق X2.2.2: اللوط هو كمية كبيرة معزولة من مادة سائبة من مصدر واحد، مفترض أنها أنتجت بنفس العملية، زي إنتاج يوم أو كتلة أو حجم محدد.", "n": 41}, {"sec": "الملاحق", "type": "اختيار", "q": "تعريف \"الوحدة\" (unit)؟", "opts": ["اللوط", "العينة الحقلية", "عينة الاختبار", "دفعة أو تقسيم نهائي محدد من لوط مادة سائبة، زي شحنة عربية أو مساحة معينة"], "ans": 3, "clause": "X2.2.4", "page": 48, "ex": "الملحق X2.2.4: الوحدة هي دفعة أو تقسيم نهائي محدد من لوط مادة سائبة، زي شحنة عربية أو مساحة مغطاة معينة.", "n": 42}, {"sec": "الملاحق", "type": "اختيار", "q": "الوحدة اللي تمثلها عينة حقلية واحدة لازم تكون؟", "opts": ["أي حجم", "شحنة عربية بس", "كبيرة جدًا لتغطية كل التباين", "لا كبيرة لدرجة تخفي تأثيرات التباين المهم داخل الوحدة، ولا صغيرة لدرجة تتأثر بالتباين الطبيعي بين الأجزاء الصغيرة"], "ans": 3, "clause": "X2.3.1", "page": 48, "ex": "الملحق X2.3.1: الوحدة اللي تمثلها عينة حقلية واحدة لازم ما تكونش كبيرة لدرجة تخفي تأثيرات التباين المهم داخل الوحدة، ولا صغيرة لدرجة تتأثر بالتباين الطبيعي بين الأجزاء الصغيرة من أي مادة سائبة.", "n": 43}, {"sec": "الملاحق", "type": "اختيار", "q": "في الملحق X2.3.3، التباين المهم داخل اللوط يُعبَّر عنه بـ؟", "opts": ["الوزن الكلي", "عدد العينات بس", "الحجم", "مقاييس إحصائية زي الانحراف المعياري بين الوحدات المختارة عشوائيًا من اللوط"], "ans": 3, "clause": "X2.3.3", "page": 49, "ex": "الملحق X2.3.3: التباين المهم داخل اللوط، لو موجود، يُشار له بمقاييس إحصائية زي الانحراف المعياري بين الوحدات المختارة عشوائيًا من داخل اللوط.", "n": 44}, {"sec": "الأهمية", "type": "صح/خطأ", "q": "أخذ العينات أقل أهمية من الاختبار.", "opts": ["صح", "خطأ"], "ans": 1, "clause": "4.1", "page": 10, "ex": "البند 4.1: أخذ العينات بنفس أهمية الاختبار.", "n": 45}, {"sec": "طرق أخذ العينات", "type": "صح/خطأ", "q": "أخذ عينة الركام الخشن من المقلب هو الطريقة المفضلة.", "opts": ["صح", "خطأ"], "ans": 1, "clause": "5.3.3", "page": 18, "ex": "البند 5.3.3: يُتجنب أخذ عينات الركام الخشن من المقالب كل ما أمكن.", "n": 46}, {"sec": "طرق أخذ العينات", "type": "صح/خطأ", "q": "أقل عدد جرعات لتكوين العينة الحقلية من التيار المتدفق هو ثلاث جرعات.", "opts": ["صح", "خطأ"], "ans": 0, "clause": "5.3.1", "page": 13, "ex": "البند 5.3.1: الحد الأدنى ثلاث جرعات متساوية تقريبًا.", "n": 47}, {"sec": "الملاحق", "type": "صح/خطأ", "q": "العينة الحقلية هي نفسها عينة الاختبار (test portion).", "opts": ["صح", "خطأ"], "ans": 1, "clause": "X2.2.1", "page": 47, "ex": "الملحق X2.2.1 وX2.2.3: العينة الحقلية بحجم يقدّر متوسط جودة الوحدة، وعينة الاختبار كمية تُستخرج من العينة الحقلية بإجراء يضمن تمثيلًا دقيقًا.", "n": 48}];
+var SECTIONS = ["النطاق", "المراجع", "الأهمية", "الإجراء العام", "طرق أخذ العينات", "العدد والكتل", "النقل", "الملاحق"];
+var CL = (function(){ var s={}; DATA.forEach(function(q){ s[q.clause]=1; }); return Object.keys(s).length; })();
+document.getElementById('stTotal').textContent = DATA.length;
+document.getElementById('stClauses').textContent = CL;
+document.getElementById('secList').innerHTML = SECTIONS.map(function(sec){
+  var n = DATA.filter(function(q){return q.sec===sec;}).length;
+  return '<div class="sec-row"><span>'+sec+'</span><b>'+n+' سؤال</b></div>';
+}).join('');
+
+var list = [], idx = 0, answers = [], order = [];
+
+function startQuiz(pool){
+  list = pool && pool.length ? pool.slice() : DATA.slice();
+  idx = 0; answers = list.map(function(){ return null; });
+  document.getElementById('startView').classList.add('hide');
+  document.getElementById('resultView').classList.add('hide');
+  document.getElementById('reviewBox').classList.add('hide');
+  document.getElementById('quizView').classList.remove('hide');
+  window.scrollTo(0,0);
+  renderQ();
+}
+
+function renderQ(){
+  var q = list[idx];
+  document.getElementById('progBar').style.width = Math.round((idx/list.length)*100) + '%';
+  document.getElementById('qCounter').textContent = 'سؤال ' + (idx+1) + ' من ' + list.length;
+  document.getElementById('qType').textContent = q.type;
+  document.getElementById('qText').textContent = q.q;
+  var body = document.getElementById('qBody');
+  var fb = document.getElementById('fb');
+  fb.className = 'feedback'; fb.innerHTML = '';
+  var nb = document.getElementById('nextBtn');
+  nb.style.display = 'none';
+  nb.textContent = (idx === list.length-1) ? 'اعرض النتيجة' : 'السؤال اللي بعده';
+  if (q.type === 'توصيل') {
+    body.innerHTML = '<div class="mt-hint">اختار من القايمة اللي جنب كل بند الإجابة اللي تناسبه</div>'
+      + q.pairs.map(function(p, i){
+          return '<div class="mt-row"><span class="mt-l">' + p[0] + '</span>'
+            + '<select class="mt-s" data-i="' + i + '"><option value="">اختار…</option>'
+            + q.rights.map(function(r, k){ return '<option value="' + k + '">' + r + '</option>'; }).join('')
+            + '</select></div>';
+        }).join('')
+      + '<button class="btn small" id="confBtn" onclick="submitMatch()">تأكيد الإجابة</button>';
+  } else if (q.type === 'إكمال رقم') {
+    body.innerHTML = '<input class="num-in" id="numIn" type="text" inputmode="decimal" placeholder="اكتب الرقم" autocomplete="off">'
+      + '<button class="btn small" id="confBtn" onclick="submitNum()">تأكيد</button>';
+    var el = document.getElementById('numIn');
+    el.addEventListener('keydown', function(e){ if(e.key === 'Enter') submitNum(); });
+  } else {
+    body.innerHTML = q.opts.map(function(op, i){
+      return '<button class="opt" data-i="'+i+'" onclick="choose('+i+')"><span class="k">'+ (i+1) +'</span><span>'+op+'</span></button>';
+    }).join('');
+  }
+  window.scrollTo(0,0);
+}
+
+function numEq(a, b){
+  var x = parseFloat(String(a).replace(/[٠-٩]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).replace(/[^0-9.]/g,''));
+  var y = parseFloat(String(b).replace(/[^0-9.]/g,''));
+  if (isNaN(x) || isNaN(y)) return String(a).trim() === String(b).trim();
+  return Math.abs(x - y) < 0.0001;
+}
+
+function submitNum(){
+  var v = document.getElementById('numIn').value;
+  if (!v.trim()) return;
+  answers[idx] = {given: v, ok: numEq(v, list[idx].ans)};
+  reveal();
+}
+
+function choose(i){
+  if (answers[idx]) return;
+  answers[idx] = {given: i, ok: (i === list[idx].ans)};
+  document.querySelectorAll('.opt').forEach(function(b, k){
+    b.disabled = true;
+    if (k === list[idx].ans) b.classList.add('ok');
+    else if (k === i) b.classList.add('bad');
+  });
+  reveal();
+}
+
+var PDF='../D75_D75M-19%20-Mo.elkasaby.pdf';
+function srcLink(q){
+  return '<a class="src" href="'+PDF+'#page='+q.page+'" target="_blank" rel="noopener" title="افتح المواصفة عند صفحة '+q.page+'"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-inline-end:.25rem"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>البند '+q.clause+' · صفحة '+q.page+'</a>';
+}
+function reveal(){
+  var q = list[idx], a = answers[idx];
+  var fb = document.getElementById('fb');
+  var right = (q.type === 'إكمال رقم') ? q.ans
+    : (q.type === 'توصيل' ? q.pairs.map(function(p){ return p[0] + ' ← ' + p[1]; }).join(' · ')
+    : q.opts[q.ans]);
+  fb.className = 'feedback show ' + (a.ok ? 'good' : 'bad');
+  fb.innerHTML = (a.ok ? '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-inline-end:.25rem"><path d="M20 6L9 17l-5-5"/></svg>صح. ' : '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-inline-end:.25rem"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>الإجابة الصح: <b>' + right + '</b>. ')
+    + q.ex
+    + srcLink(q);
+  var nb = document.getElementById('nextBtn');
+  nb.style.display = 'block';
+  if (window.matchMedia('(max-width:520px)').matches){
+    setTimeout(function(){
+      var bar = nb.getBoundingClientRect().height + 18;
+      var r = fb.getBoundingClientRect();
+      var over = r.bottom - (window.innerHeight - bar);
+      if (over > 0) window.scrollBy(0, over);
+    }, 80);
+  }
+}
+
+
+function submitMatch(){
+  var q = list[idx];
+  var sels = document.querySelectorAll('.mt-s');
+  var given = [];
+  for (var i = 0; i < sels.length; i++){
+    if (sels[i].value === '') return;
+    given.push(parseInt(sels[i].value, 10));
+  }
+  var ok = true;
+  for (var j = 0; j < given.length; j++){ if (given[j] !== q.key[j]) ok = false; }
+  answers[idx] = {given: given, ok: ok};
+  for (var k = 0; k < sels.length; k++){
+    sels[k].disabled = true;
+    sels[k].classList.add(given[k] === q.key[k] ? 'ok' : 'bad');
+  }
+  reveal();
+}
+
+function nextQ(){
+  if (idx < list.length - 1) { idx++; renderQ(); }
+  else showResult();
+}
+
+function showResult(){
+  document.getElementById('quizView').classList.add('hide');
+  document.getElementById('resultView').classList.remove('hide');
+  var right = answers.filter(function(a){ return a && a.ok; }).length;
+  var pct = Math.round((right / list.length) * 100);
+  document.getElementById('scorePct').textContent = pct + '%';
+  document.getElementById('scoreLine').textContent = right + ' صح من ' + list.length + ' سؤال';
+  document.getElementById('scoreBar').style.width = pct + '%';
+  var wrong = answers.filter(function(a){ return a && !a.ok; }).length;
+  document.getElementById('revBtn').style.display = wrong ? 'block' : 'none';
+  document.getElementById('retryBtn').style.display = wrong ? 'block' : 'none';
+  document.getElementById('secScore').innerHTML = SECTIONS.map(function(sec){
+    var qs = list.map(function(q,i){ return {q:q, a:answers[i]}; }).filter(function(o){ return o.q.sec === sec; });
+    if (!qs.length) return '';
+    var ok = qs.filter(function(o){ return o.a && o.a.ok; }).length;
+    return '<div class="sec-row"><span>' + sec + '</span><b>' + ok + '/' + qs.length + '</b></div>';
+  }).join('');
+  window.scrollTo(0,0);
+}
+
+function reviewWrong(){
+  var box = document.getElementById('reviewBox');
+  var rows = list.map(function(q,i){ return {q:q, a:answers[i]}; }).filter(function(o){ return o.a && !o.a.ok; });
+  box.innerHTML = '<h3 style="font-size:.95rem;font-weight:900;margin-bottom:.5rem">مراجعة الأخطاء (' + rows.length + ')</h3>'
+    + rows.map(function(o){
+        var q = o.q;
+        var right = (q.type === 'إكمال رقم') ? q.ans
+          : (q.type === 'توصيل' ? q.pairs.map(function(p){ return p[0] + ' ← ' + p[1]; }).join(' · ')
+          : q.opts[q.ans]);
+        var mine = (q.type === 'إكمال رقم') ? o.a.given
+          : (q.type === 'توصيل' ? o.a.given.map(function(g, i){ return q.pairs[i][0] + ' ← ' + (q.rights[g] || '—'); }).join(' · ')
+          : (q.opts[o.a.given] || '—'));
+        return '<div class="rev"><div class="qn">سؤال ' + q.n + ' · ' + q.sec + '</div>'
+          + '<div class="qt">' + q.q + '</div>'
+          + '<div class="ya">إجابتك: ' + mine + '</div>'
+          + '<div class="ca">الصح: ' + right + '</div>'
+          + '<div class="meta">' + srcLink(q) + '</div>'
+          + '<div class="ex">' + q.ex + '</div></div>';
+      }).join('');
+  box.classList.remove('hide');
+  box.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function retryWrong(){
+  var pool = list.filter(function(q,i){ return answers[i] && !answers[i].ok; });
+  if (pool.length) startQuiz(pool);
+}
+
+function restartAll(){ startQuiz(null); }
+
+window.__quiz = {startQuiz:startQuiz, choose:choose, nextQ:nextQ, submitNum:submitNum, list:function(){return list;}, answers:function(){return answers;}};
+</script>
+</body>
+</html>

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>اختبر نفسك — ASTM D6926 | منصة القصبي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#f8fafc;color:#1f2937;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+.wrap{max-width:32rem;margin:0 auto;padding:1rem}
+.top{display:flex;align-items:center;gap:.6rem;padding:.9rem 0 .6rem}
+.top a{color:#1E3A8A;text-decoration:none;font-weight:800;font-size:.82rem}
+.badge{background:#eff6ff;color:#1E3A8A;font-size:.68rem;font-weight:800;padding:.2rem .55rem;border-radius:.5rem;margin-right:auto;font-family:monospace;direction:ltr}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:1rem;padding:1.1rem;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:1rem}
+h1{font-size:1.15rem;font-weight:900;color:#111827;line-height:1.5;margin-bottom:.35rem}
+.sub{font-size:.8rem;color:#6b7280;line-height:1.7}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:1rem 0}
+.stat{background:#f9fafb;border:1px solid #eef2f7;border-radius:.75rem;padding:.6rem .4rem;text-align:center}
+.stat b{display:block;font-size:1.1rem;color:#1E3A8A;font-weight:900}
+.stat span{font-size:.66rem;color:#6b7280}
+.btn{display:block;width:100%;background:#1E3A8A;color:#fff;border:0;border-radius:.8rem;padding:.9rem;font-family:inherit;font-weight:800;font-size:.95rem;cursor:pointer}
+.btn.ghost{background:transparent;color:#1E3A8A;border:2px solid #1E3A8A;margin-top:.6rem}
+.btn.small{padding:.6rem;font-size:.85rem}
+.sec-list{display:flex;flex-direction:column;gap:.4rem;margin-top:.9rem}
+.sec-row{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;padding:.45rem .6rem;background:#f9fafb;border-radius:.6rem}
+.sec-row b{color:#1E3A8A}
+/* question screen */
+.prog{height:.45rem;background:#e5e7eb;border-radius:9999px;overflow:hidden;margin:.2rem 0 .9rem}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#1E3A8A,#3b82f6);border-radius:9999px;transition:width .25s}
+.qmeta{display:flex;justify-content:space-between;font-size:.7rem;color:#6b7280;margin-bottom:.7rem}
+.qmeta .chip{background:#eff6ff;color:#1E3A8A;font-weight:800;padding:.15rem .55rem;border-radius:.45rem}
+.qtext{font-size:1rem;font-weight:800;line-height:1.8;color:#111827;margin-bottom:1rem}
+.opt{display:flex;align-items:flex-start;gap:.6rem;width:100%;text-align:right;background:#fff;border:2px solid #e5e7eb;border-radius:.8rem;padding:.8rem .9rem;margin-bottom:.6rem;font-family:inherit;font-size:.88rem;font-weight:600;color:#374151;cursor:pointer;line-height:1.7;transition:.15s}
+.opt .k{flex-shrink:0;width:1.5rem;height:1.5rem;border-radius:50%;background:#f3f4f6;color:#6b7280;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800}
+.opt.sel{border-color:#1E3A8A;background:#eff6ff}
+.opt.sel .k{background:#1E3A8A;color:#fff}
+.opt.ok{border-color:#16a34a;background:#f0fdf4}
+.opt.ok .k{background:#16a34a;color:#fff}
+.opt.bad{border-color:#dc2626;background:#fef2f2}
+.opt.bad .k{background:#dc2626;color:#fff}
+.num-in{width:100%;border:2px solid #e5e7eb;border-radius:.8rem;padding:.85rem;font-family:inherit;font-size:1rem;font-weight:800;text-align:center;outline:none;margin-bottom:.6rem}
+.num-in:focus{border-color:#1E3A8A}
+.feedback{margin-top:.4rem;border-radius:.8rem;padding:.8rem .9rem;font-size:.8rem;line-height:1.8;display:none}
+.feedback.show{display:block}
+.feedback.good{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534}
+.feedback.bad{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
+.feedback .src,.rev .meta a{display:inline-flex;align-items:center;gap:.25rem;margin-top:.4rem;font-size:.72rem;font-weight:800;color:#1E3A8A;text-decoration:none;background:#eff6ff;border:1px solid #bfdbfe;border-radius:.45rem;padding:.2rem .55rem}
+.feedback .src:active,.rev .meta a:active{background:#dbeafe}
+/* result */
+.score{text-align:center;padding:.6rem 0 .4rem}
+.score b{display:block;font-size:2.6rem;font-weight:900;color:#1E3A8A;line-height:1.2}
+.score span{font-size:.8rem;color:#6b7280}
+.bar{height:.6rem;background:#e5e7eb;border-radius:9999px;overflow:hidden;margin:.8rem 0}
+.bar i{display:block;height:100%;background:#16a34a}
+.rev{border-top:1px solid #f3f4f6;padding:.8rem 0;font-size:.82rem;line-height:1.8}
+.rev .qn{font-weight:900;color:#dc2626;font-size:.72rem}
+.rev .qt{font-weight:700;margin:.2rem 0 .35rem}
+.rev .ya{color:#dc2626}
+.rev .ca{color:#16a34a;font-weight:800}
+.rev .meta{font-size:.7rem;color:#6b7280;margin-top:.25rem}
+.rev .ex{font-size:.74rem;color:#4b5563;margin-top:.2rem}
+.hide{display:none!important}
+
+/* ===== ثيم موحّد: سؤال بنمط A (كروت واضحة) + نتيجة بنمط B (شريط كحلي + عمودين) ===== */
+body{background:#f1f5f9}
+.wrap{max-width:34rem}
+.card{border-radius:1.25rem;border:1px solid #dbe3ee;box-shadow:0 6px 24px rgba(30,58,138,.08)}
+.qtext{font-size:1.22rem;line-height:1.9;font-weight:900;color:#0f172a}
+.opt{border-width:2px;border-radius:1rem;padding:1rem 1.05rem;font-size:.98rem;font-weight:700;border-color:#e2e8f0;background:#fff}
+.opt .k{width:1.9rem;height:1.9rem;font-size:.85rem;background:#eef2ff;color:#1E3A8A}
+.opt.ok{background:#dcfce7;border-color:#16a34a;color:#14532d;box-shadow:0 0 0 3px rgba(22,163,74,.15)}
+.opt.ok .k{background:#16a34a;color:#fff}
+.opt.bad{background:#fee2e2;border-color:#dc2626;color:#7f1d1d;box-shadow:0 0 0 3px rgba(220,38,38,.15)}
+.opt.bad .k{background:#dc2626;color:#fff}
+.feedback{border-radius:1rem;font-size:.92rem;line-height:1.9;padding:1rem}
+.feedback.bad{background:#fef2f2;border:1.5px solid #fecaca;color:#7f1d1d}
+.feedback.good{background:#f0fdf4;border:1.5px solid #bbf7d0;color:#14532d}
+.feedback .src{font-size:.8rem;padding:.3rem .7rem}
+.rev{border-inline-start:5px solid #dc2626;border-radius:.9rem;background:#fff;padding:1rem;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+.rev .qn{font-size:.8rem;color:#b91c1c}
+.rev .ca{color:#15803d;font-weight:800}
+.rev .ya{color:#b91c1c;font-weight:700}
+#resultView .card{border:1px solid #cbd5e1;border-inline-start:6px solid #1E3A8A;border-radius:.85rem;box-shadow:none}
+#resultView .score{background:#1E3A8A;color:#fff;border-radius:.8rem;padding:1.1rem;margin:-1.1rem -1.1rem 1rem;display:flex;align-items:baseline;gap:.6rem;justify-content:center}
+#resultView .score b{color:#fff;font-size:3.4rem;line-height:1}
+#resultView .score span{color:#dbeafe;font-size:.85rem}
+#resultView .bar{background:#e2e8f0}
+#resultView .bar i{background:#22c55e}
+#secScore{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+#secScore .sec-row{background:#f8fafc;border:1px solid #e2e8f0;border-inline-start:4px solid #1E3A8A}
+
+
+.mt-hint{font-size:.74rem;color:#6b7280;margin-bottom:.7rem;line-height:1.6}
+.mt-row{display:flex;align-items:center;gap:.5rem;margin-bottom:.55rem}
+.mt-l{flex:1;font-size:.82rem;font-weight:700;color:#1f2937;line-height:1.6}
+.mt-s{flex:1;min-width:0;font-family:inherit;font-size:.78rem;font-weight:700;color:#1f2937;background:#fff;
+      border:2px solid #e5e7eb;border-radius:.6rem;padding:.55rem .45rem;outline:none}
+.mt-s:focus{border-color:#1E3A8A}
+.mt-s.ok{border-color:#16a34a;background:#f0fdf4;color:#166534}
+.mt-s.bad{border-color:#dc2626;background:#fef2f2;color:#991b1b}
+
+/* ── السؤال بعرض الشاشة على الفون ── */
+#quizView{display:flex;flex-direction:column}
+#quizView .card{display:flex;flex-direction:column}
+@media (max-width:520px){
+  .wrap{padding:.7rem .8rem 1.1rem}
+  #quizView{min-height:calc(100vh - 122px);justify-content:center;gap:.5rem}
+  #quizView .card{min-height:80vh;width:100%;padding:1.05rem 1rem 1.15rem;margin-bottom:0;justify-content:flex-start}
+  #fb:not(:empty){margin-bottom:3.4rem}
+  .qtext{font-size:1.16rem;line-height:1.95;margin-bottom:1.05rem}
+  .opt{padding:1.05rem .9rem;margin-bottom:.35rem;font-size:.97rem;line-height:1.75;gap:.7rem;align-items:center}
+  .opt .k{width:1.95rem;height:1.95rem;font-size:.92rem}
+  #qBody{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-evenly;gap:.15rem}
+  #nextBtn,.btn.small{padding:1rem;font-size:1rem;min-height:3.3rem}
+  #quizView #nextBtn{position:sticky;bottom:.5rem;box-shadow:0 8px 20px rgba(30,58,138,.28);z-index:6}
+  .btn{min-height:3.3rem;font-size:1rem;padding:1rem}
+  .mt-row{margin-bottom:.7rem}
+  .mt-l{font-size:.92rem}
+  .mt-s{padding:.75rem .5rem;font-size:.9rem}
+  .num-in{padding:1rem;font-size:1.1rem}
+}
+
+.feedback .src{display:flex!important;width:fit-content;margin-top:.5rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="../index.html">← المنصة</a>
+    <span class="badge">ASTM D6926</span>
+  </div>
+
+  <!-- START -->
+  <div id="startView">
+    <div class="card">
+      <h1>اختبر نفسك — تحضير عينات الأسفلت بدمك مارشال</h1>
+      <p class="sub">٤٥ سؤال على كل بنود دليل ASTM D6926 (٣٢ صفحة). كل سؤال مربوط ببنده ورقم صفحته، وكل إجابة معاها شرح سطر واحد من النص.</p>
+      <div class="stats">
+        <div class="stat"><b id="stTotal">39</b><span>سؤال</span></div>
+        <div class="stat"><b id="stClauses">0</b><span>بند</span></div>
+        <div class="stat"><b>٣٢</b><span>صفحة</span></div>
+      </div>
+      <button class="btn" onclick="startQuiz()">ابدأ الأسئلة</button>
+      <div class="sec-list" id="secList"></div>
+    </div>
+  </div>
+
+  <!-- QUESTION -->
+  <div id="quizView" class="hide">
+    <div class="prog"><i id="progBar" style="width:0%"></i></div>
+    <div class="qmeta"><span id="qCounter">سؤال 1 من 39</span><span class="chip" id="qType">اختيار</span></div>
+    <div class="card">
+      <div class="qtext" id="qText"></div>
+      <div id="qBody"></div>
+      <div class="feedback" id="fb"></div>
+      <button class="btn small" id="nextBtn" style="margin-top:.8rem;display:none" onclick="nextQ()">السؤال اللي بعده</button>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="resultView" class="hide">
+    <div class="card">
+      <div class="score"><b id="scorePct">0%</b><span id="scoreLine"></span></div>
+      <div class="bar"><i id="scoreBar" style="width:0%"></i></div>
+      <div class="sec-list" id="secScore"></div>
+      <button class="btn" style="margin-top:1rem" onclick="reviewWrong()" id="revBtn">راجع أخطاءك</button>
+      <button class="btn ghost" onclick="retryWrong()" id="retryBtn">أعد الأسئلة الغلط بس</button>
+      <button class="btn ghost" onclick="restartAll()">من الأول</button>
+    </div>
+    <div id="reviewBox" class="card hide"></div>
+  </div>
+</div>
+
+<script>
+var DATA = [{"sec": "النطاق", "type": "اختيار", "q": "ممارسة D6926 بتغطي إيه؟", "opts": ["المحتوى المائي", "تحضير ودمك عينات أسطوانية من خلطة رصف أسفلتية بقطر 4 بوصة (101.6 مم) وارتفاع اسمي 2.5 بوصة (63.5 مم)", "تحليل النخل", "الكثافة النسبية للركام"], "ans": 1, "clause": "1.1", "page": 2, "ex": "البند 1.1: الممارسة بتغطي تحضير ودمك عينات أسطوانية من خلطة رصف أسفلتية بقطر 4 بوصة (101.6 مم) وارتفاع اسمي 2.5 بوصة (63.5 مم).", "n": 1}, {"sec": "النطاق", "type": "اختيار", "q": "الممارسة معمولة للخلطات اللي أقصى مقاس ركام فيها؟", "opts": ["19 مم", "1 بوصة (25.4 مم)", "9.5 مم", "12.5 مم"], "ans": 1, "clause": "1.1", "page": 2, "ex": "البند 1.1: الممارسة مخصصة للخلطات المنتجة معمليًا وفي المحطة، بركام أقصى مقاس لحد 1 بوصة (25.4 مم)، ولإعادة دمك الخلطات من الرصف الموجود.", "n": 2}, {"sec": "النطاق", "type": "اختيار", "q": "كام نوع من أجهزة دمك مارشال موجودة في الممارسة؟", "opts": ["نوعين", "ثلاثة أنواع", "أربعة", "نوع واحد"], "ans": 1, "clause": "1.2", "page": 2, "ex": "البند 1.2: فيه ثلاثة أنواع من أجهزة دمك مارشال، لكل نوع ترتيب مطرقة مختلف.", "n": 3}, {"sec": "النطاق", "type": "اختيار", "q": "النوع الأول (Type 1) من المطارق مواصفاته؟", "opts": ["بدون زنبرك", "مقبض مطرقة ممسوك يدويًا، متصل بقاعدة دمك مستوية عبر وصلة دوارة بزنبرك، ويُشغل يدويًا (المواصفة الأصلية من سلاح المهندسين الأمريكي)", "مقبض ثابت رأسيًا وميكانيكي", "مقبض ثابت بسطح مائل ودوران للقالب"], "ans": 1, "clause": "1.2.1", "page": 2, "ex": "البند 1.2.1: النوع 1 مقبض ممسوك يدويًا متصل بقاعدة دمك مستوية عبر وصلة دوارة بزنبرك، ويُشغل يدويًا، وهي المواصفة الأصلية اللي طورها سلاح المهندسين بالجيش الأمريكي.", "n": 4}, {"sec": "النطاق", "type": "اختيار", "q": "النوع الثالث (Type 3) من المطارق مواصفاته؟", "opts": ["مقبض ممسوك يدويًا", "مقبض مثبت جانبيًا مع حمل ثابت (surcharge) فوق المطرقة، متصل بقاعدة دمك مائلة على قاعدة قالب دوارة، ويُشغل ميكانيكيًا، ولازم يُستخدم كطريقة مرجعية", "مقبض بدون أي تثبيت", "يُشغل يدويًا فقط"], "ans": 1, "clause": "1.2.3", "page": 3, "ex": "البند 1.2.3: النوع 3 مقبض مثبت جانبيًا مع حمل ثابت فوق المطرقة، متصل بقاعدة دمك مائلة على قاعدة قالب دوارة، ويُشغل ميكانيكيًا، ولازم يُستخدم كطريقة مرجعية (referee).", "n": 5}, {"sec": "النطاق", "type": "اختيار", "q": "الطريقة المرجعية (referee) في الدمك هي؟", "opts": ["النوع 2", "النوع 3", "أي نوع", "النوع 1"], "ans": 1, "clause": "1.2.3", "page": 3, "ex": "البند 1.2.3: النوع 3 لازم يُستخدم كطريقة مرجعية.", "n": 6}, {"sec": "النطاق", "type": "اختيار", "q": "كتلة ارتفاع السقوط متساوية في كل الأجهزة، فالكثافة المتحققة بنفس عدد الضربات؟", "opts": ["متساوية دايمًا", "مختلفة، وعلى المالك أو المحدد للمواصفة تحديد عدد الضربات المطلوب لكل جهاز بالنسبة للموقع", "أقل في النوع 3 بس", "أعلى في النوع 1 بس"], "ans": 1, "clause": "1.3", "page": 3, "ex": "البند 1.3: رغم إن الكتلة وارتفاع السقوط واحد في كل جهاز، الكثافة المتحققة بنفس عدد الضربات مختلفة، وعلى المالك أو المحدد للمواصفة تحديد عدد الضربات المطلوب للدمك بالنسبة للموقع.", "n": 7}, {"sec": "النطاق", "type": "اختيار", "q": "الملاحظات والحواشي في الممارسة؟", "opts": ["متطلبات", "مادة تفسيرية ومش متطلبات (فيما عدا الجداول والأشكال)", "في الجداول بس", "إلزامية"], "ans": 1, "clause": "1.5", "page": 4, "ex": "البند 1.5: الملاحظات والحواشي مادة تفسيرية ومش تُعتبر متطلبات، فيما عدا اللي في الجداول والأشكال.", "n": 8}, {"sec": "المراجع", "type": "اختيار", "q": "طريقة مقاومة مارشال والانسياب لخلطات الأسفلت هي؟", "opts": ["D8", "D6927", "D6926", "D4402"], "ans": 1, "clause": "المراجع", "page": 5, "ex": "قائمة المراجع ذكرت D6927 كطريقة مقاومة مارشال والانسياب لخلطات الأسفلت.", "n": 9}, {"sec": "المراجع", "type": "اختيار", "q": "طريقة تحديد لزوجة الأسفلت عند الحرارة العالية باستخدام اللزوجة الدورانية هي؟", "opts": ["E77", "D4402", "D6927", "E11"], "ans": 1, "clause": "المراجع", "page": 5, "ex": "قائمة المراجع ذكرت D4402 كطريقة تحديد لزوجة الأسفلت عند الحرارة العالية بجهاز اللزوجة الدوراني.", "n": 10}, {"sec": "المراجع", "type": "اختيار", "q": "مواصفة الترمومترات الزجاجية السائلة ASTM هي؟", "opts": ["E77", "E2251", "E1", "E11"], "ans": 2, "clause": "المراجع", "page": 5, "ex": "قائمة المراجع ذكرت E1 كمواصفة الترمومترات الزجاجية السائلة.", "n": 11}, {"sec": "المراجع", "type": "اختيار", "q": "طريقة فحص والتحقق من الترمومترات هي؟", "opts": ["E11", "E2251", "E77", "E1"], "ans": 2, "clause": "5.8.4.1", "page": 16, "ex": "البند 5.8.4.1: يُعاير الترمومتر وفق إحدى طرق طريقة E77.", "n": 12}, {"sec": "المراجع", "type": "اختيار", "q": "مواصفة مناخل السلك المنسوج والمناخل الاختبارية هي؟", "opts": ["E77", "E2251", "E11", "E1"], "ans": 2, "clause": "5.8.5", "page": 17, "ex": "البند 5.8.5: قماش المنخل والمناخل القياسية المذكورة في مواصفة E11 تُركب على إطارات متينة تمنع فقد المادة أثناء النخل.", "n": 13}, {"sec": "المصطلحات", "type": "اختيار", "q": "تعريف LMLC (خلطة أسفلت محضرة ومدمكة معمليًا)؟", "opts": ["خلطة من الرصف تُعاد تسخينها", "خلطة تُدمك في الموقع", "عينات تُحضر في المعمل بوزن وخلط كل مكوّن ثم دمك الخلطة بعد ساعتين معالجة عند حرارة الدمك أو زمن المعالجة اللي يحدده المالك", "خلطة من محطة تُدمك في المعمل"], "ans": 2, "clause": "3.2.1", "page": 5, "ex": "البند 3.2.1: LMLC هي عينات خلطة أسفلت تُحضر في المعمل بوزن وخلط كل مكوّن، ثم تُدمك الخلطة بعد ساعتين معالجة عند حرارة الدمك أو زمن المعالجة المحدد من المالك، باستخدام جهاز دمك معملي.", "n": 14}, {"sec": "المصطلحات", "type": "اختيار", "q": "تعريف PMLC (خلطة محطة مدمكة معمليًا)؟", "opts": ["خلطة تُعاد تسخينها بعد التبريد", "خلطة تُدمك في الموقع", "عينات تُصنع في محطة إنتاج، تُؤخذ قبل الدمك، ثم تُدمك فورًا بجهاز دمك معملي", "خلطة تُصنع وتُدمك في المعمل"], "ans": 2, "clause": "3.2.2", "page": 6, "ex": "البند 3.2.2: PMLC هي عينات خلطة تُصنع في محطة إنتاج، تُؤخذ قبل الدمك، ثم تُدمك فورًا بجهاز دمك معملي.", "n": 15}, {"sec": "المصطلحات", "type": "اختيار", "q": "عينات PMLC تُستخدم غالبًا في إيه؟", "opts": ["اختبارات التحكيم", "أبحاث بس", "ضبط الجودة", "تصميم الخلطة بس"], "ans": 2, "clause": "3.2.2.1", "page": 6, "ex": "البند 3.2.2.1: عينات PMLC تُستخدم غالبًا في اختبارات ضبط الجودة، والتصنيف ده مقصور على عينات ما اتسابتش تبرد بشكل كبير، وممكن تُحط في فرن معملي لمعادلة الخلطة لحرارة الدمك قبل القولبة.", "n": 16}, {"sec": "المصطلحات", "type": "اختيار", "q": "تعريف RPMLC؟", "opts": ["خلطة ميدانية", "خلطة بدون أسفلت", "خلطة محطة تُؤخذ قبل الدمك وتُترك تبرد لدرجة حرارة الغرفة ثم تُعاد تسخينها في فرن معملي وتُدمك", "خلطة معمملية مدمكة"], "ans": 2, "clause": "3.2.3", "page": 7, "ex": "البند 3.2.3: RPMLC هي عينات خلطة تُصنع في محطة إنتاج، تُؤخذ قبل الدمك، تُترك تبرد لدرجة حرارة الغرفة، ثم تُعاد تسخينها في فرن معملي وتُدمك بجهاز دمك معملي.", "n": 17}, {"sec": "المصطلحات", "type": "اختيار", "q": "عينات RPMLC تُستخدم غالبًا في إيه؟", "opts": ["أبحاث بس", "ضبط الجودة بس", "اختبارات قبول وتحقق الجودة", "تصميم الخلطة بس"], "ans": 2, "clause": "3.2.3.1", "page": 7, "ex": "البند 3.2.3.1: عينات RPMLC تُستخدم غالبًا في اختبارات قبول وتحقق الجودة، وإعادة التسخين تكون بأقصر فترة ممكنة للحصول على حرارة منتظمة مع تجنب التقادم الصناعي للعينات.", "n": 18}, {"sec": "الاستخدام", "type": "اختيار", "q": "العينات المدمكة بالإجراء ده تُستخدم لاختبارات زي؟", "opts": ["التدرج بس", "الامتصاص بس", "الثبات والانسياب ومقاومة الشد غير المباشر والتعب والزحف والمعامل", "النفاذية بس"], "ans": 2, "clause": "4.1", "page": 7, "ex": "البند 4.1: العينات المدمكة بالإجراء ده تُستخدم لاختبارات فيزيائية مختلفة زي الثبات والانسياب ومقاومة الشد غير المباشر والتعب والزحف والمعامل، وكذلك تحليل الكثافة والفراغات لتصميم الخلطة وتقييم دمك الموقع.", "n": 19}, {"sec": "الأجهزة", "type": "اختيار", "q": "قرص الصلب في مستخرج العينة (specimen extractor) أبعاده؟", "opts": ["قطر 6 بوصة وسُمك 2 بوصة", "قطر 4 بوصة وسُمك 3 بوصة", "قطر لا يقل عن 3.95 بوصة (100.3 مم) وسُمك 0.5 بوصة (12.7 مم)", "قطر 2 بوصة وسُمك 1 بوصة"], "ans": 2, "clause": "5.2", "page": 9, "ex": "البند 5.2: مستخرج العينة فيه قرص صلب يدخل القالب بدون تعشيق، قطره لا يقل عن 3.95 بوصة (100.3 مم) وسُمكه 0.5 بوصة (12.7 مم).", "n": 20}, {"sec": "الأجهزة", "type": "اختيار", "q": "كتلة المطرقة المنزلقة في النوع 1 و2؟", "opts": ["10 ± 0.02 رطل (4.545 ± 0.009 كجم) بارتفاع سقوط حر 18 ± 0.06 بوصة (457.2 ± 1.5 مم)", "8 رطل بارتفاع 12 بوصة", "15 رطل بارتفاع 24 بوصة", "5 رطل بارتفاع 18 بوصة"], "ans": 0, "clause": "5.3.1", "page": 9, "ex": "البند 5.3.1: مطارق النوع 1 و2 بكتلة منزلقة 10 ± 0.02 رطل (4.545 ± 0.009 كجم) وارتفاع سقوط حر 18 ± 0.06 بوصة (457.2 ± 1.5 مم).", "n": 21}, {"sec": "الأجهزة", "type": "اختيار", "q": "كتلة المطرقة في النوع 3؟", "opts": ["10 ± 0.02 رطل (4.536 ± 0.009 كجم) بارتفاع سقوط حر 18 ± 0.06 بوصة", "12 رطل", "8 رطل", "10 رطل بارتفاع 12 بوصة"], "ans": 0, "clause": "5.3.2", "page": 10, "ex": "البند 5.3.2: مطارق النوع 3 بكتلة منزلقة 10 ± 0.02 رطل (4.536 ± 0.009 كجم) وارتفاع سقوط حر 18 ± 0.06 بوصة (457.2 ± 1.5 مم)، بقاعدة دمك دائرية مائلة.", "n": 22}, {"sec": "الأجهزة", "type": "اختيار", "q": "قاعدة الدمك (pedestal) تتكون من؟", "opts": ["عمود خشبي 7.5 × 8.0 بوصة (191 × 203.2 مم) بطول حوالي 18 بوصة، مغطى بلوح صلب حوالي 12 × 12 بوصة وسُمك 1 بوصة", "عمود صلب 6 × 6 بوصة", "قاعدة خرسانية 20 × 20 بوصة", "صفيحة ألومنيوم 10 × 10 بوصة"], "ans": 0, "clause": "5.4", "page": 10, "ex": "البند 5.4: قاعدة الدمك عمود خشبي 7.5 × 8.0 بوصة (191 × 203.2 مم) بطول حوالي 18 بوصة (457.2 مم)، مغطى بلوح صلب حوالي 12 × 12 بوصة (304.8 × 304.8 مم) وسُمكه 1 بوصة (25.4 مم).", "n": 23}, {"sec": "الأجهزة", "type": "اختيار", "q": "نوع الخشب المستخدم في قاعدة الدمك وكثافته الجافة المتوسطة؟", "opts": ["بلوط أو صنوبر أصفر أو خشب تاني بكثافة جافة متوسطة 42 إلى 48 رطل/قدم³ (674.2 إلى 770.5 كجم/م³)", "خشب موسكي بس", "خشب صناعي مضغوط", "أي خشب"], "ans": 0, "clause": "5.4", "page": 10, "ex": "البند 5.4: العمود الخشبي يكون بلوط أو صنوبر أصفر أو خشب تاني بكثافة جافة متوسطة 42 إلى 48 رطل/قدم³ (674.2 إلى 770.5 كجم/م³).", "n": 24}, {"sec": "الأجهزة", "type": "اختيار", "q": "دقة الميزان المطلوبة لوزن الخلطات؟", "opts": ["على الأقل 0.1 جم", "1 جم", "10 جم", "0.01 جم"], "ans": 0, "clause": "5.8.6", "page": 17, "ex": "البند 5.8.6: ميزان يُقرأ على الأقل 0.1 جم لوزن الخلطات.", "n": 25}, {"sec": "الأجهزة", "type": "اختيار", "q": "الترمومتر الزجاجي السائل المطلوب، أقصى خطأ في التدريج؟", "opts": ["1.0°ف (0.5°م)", "2°ف (1°م)", "5°ف (2.5°م)", "0.1°ف (0.05°م)"], "ans": 0, "clause": "5.8.4.1", "page": 16, "ex": "البند 5.8.4.1: ترمومتر زجاجي سائل بمدى مناسب وتدريجات وأقصى خطأ في المقياس 1.0°ف (0.5°م)، مطابق لمواصفة E1، ويُعاير وفق طريقة E77.", "n": 26}, {"sec": "الخلط والحرارة", "type": "اختيار", "q": "حرارة الخلط للرابط الأسفلتي بتُحدد على أساس لزوجة؟", "opts": ["170 ± 20 سنتي بواز (0.17 ± 0.02 باسكال.ثانية)", "280 ± 30 سنتي بواز", "500 سنتي بواز", "85 ± 10 سنتي بواز"], "ans": 0, "clause": "6.2.1", "page": 24, "ex": "البند 6.2.1: الرابط يُسخن لمدى حرارة الخلط الموصى به من المُصنّع أو المورد، أو لمدى حرارة ينتج لزوجة 170 ± 20 سنتي بواز (0.17 ± 0.02 باسكال.ث) للخلط.", "n": 27}, {"sec": "الخلط والحرارة", "type": "اختيار", "q": "حرارة الدمك بتُحدد على أساس لزوجة؟", "opts": ["280 ± 30 سنتي بواز (0.28 ± 0.03 باسكال.ث)", "400 سنتي بواز", "50 سنتي بواز", "170 ± 20 سنتي بواز"], "ans": 0, "clause": "6.2.1", "page": 24, "ex": "البند 6.2.1: حرارة الدمك هي اللي تنتج لزوجة 280 ± 30 سنتي بواز (0.28 ± 0.03 باسكال.ث)، ولزوجة الرابط تُقاس وفق طريقة D4402.", "n": 28}, {"sec": "الخلط والحرارة", "type": "اختيار", "q": "في خلطات الأسفلت المقطّر (cutback)، حرارة الدمك بتُحدد من؟", "opts": ["جدول التركيب (لزوجة مقابل نسبة المذيب) لنفس الأسفلت المقطّر، عند لزوجة 280 ± 30 سنتي بواز بعد فقد كمية المذيب المحددة", "الجدول العام للأسفلت الصلب", "حرارة الجو", "تجربة عشوائية"], "ans": 0, "clause": "6.2.2", "page": 25, "ex": "البند 6.2.2: حرارة الخلط هي الحرارة اللي تنتج لزوجة 170 ± 20 سنتي بواز، وحرارة الدمك تُحدد من جدول التركيب (لزوجة مقابل نسبة المذيب) عند لزوجة 280 ± 30 سنتي بواز بعد فقد الكمية المحددة من المذيب الأصلي (20% للبطيء الشفاء).", "n": 29}, {"sec": "الخلط والحرارة", "type": "اختيار", "q": "الخلطات المُعاد دمكها من رصف موجود تُسخن إزاي؟", "opts": ["في أوعية مغطاة في فرن لحرارة في حدود 65°ف (63°م) من حرارة الدمك المطلوبة، والتسخين يكون لمدة كافية للوصول لحرارة الدمك فقط", "على نار مباشرة", "في ماء مغلي", "في فرن عند 200°م"], "ans": 0, "clause": "6.2.3", "page": 26, "ex": "البند 6.2.3: المواد من الرصف الموجود تُسخن في أوعية مغطاة في فرن لحرارة في حدود 65°ف (63°م) من حرارة الدمك المطلوبة، والتسخين يكون بطول كافي للوصول لحرارة الدمك فقط.", "n": 30}, {"sec": "التحضير", "type": "اختيار", "q": "في تحضير LMLC، الكميات التقريبية للعينات بطول 2.5 بوصة؟", "opts": ["حوالي 1200 أو 2400 أو 3600 أو 4800 جم لعينة أو اتنين أو تلاتة أو أربعة على الترتيب", "5000 جم لكل عينة", "2000 جم لكل عينة", "600 جم للعينة الواحدة"], "ans": 0, "clause": "6.3.1", "page": 26, "ex": "البند 6.3.1: تُوزن كميات كل كسر مقاس في أوعية منفصلة لتنتج عينة أو اتنين أو تلاتة أو أربعة بطول 2.5 ± 0.1 بوصة (حوالي 1200 أو 2400 أو 3600 أو 4800 جم على الترتيب).", "n": 31}, {"sec": "التحضير", "type": "اختيار", "q": "زمن الخلط التقريبي للدفعات المفردة والمتعددة؟", "opts": ["5 دقايق للاتنين", "10 دقايق", "30 ثانية للمفردة و60 للمتعددة", "حوالي 60 ثانية للدفعات المفردة وحوالي 120 ثانية للدفعات المتعددة"], "ans": 3, "clause": "6.3.1", "page": 26, "ex": "البند 6.3.1: تُخلط الخلطة والرابط بسرعة لحد التغليف الكامل لمدة حوالي 60 ثانية للدفعات المفردة وحوالي 120 ثانية للدفعات المتعددة.", "n": 32}, {"sec": "التحضير", "type": "اختيار", "q": "المعالجة قصيرة المدى للخلطة المفككة بتتم لمدة؟", "opts": ["24 ساعة", "نصف ساعة ± 5 دقايق", "ساعة ± 5 دقايق", "2 ساعة ± 5 دقايق عند حرارة الدمك ± 5°ف (63°م) مع تقليب بعد 60 ± 5 دقيقة"], "ans": 3, "clause": "6.3.2", "page": 27, "ex": "البند 6.3.2: بعد الخلط، تُعالج الخلطة المفككة معالجة قصيرة المدى لمدة 2 ساعة ± 5 دقايق في صواني أو أوعية معدنية مغطاة عند حرارة الدمك ± 5°ف (63°م)، مع تقليب الخلطة بعد 60 ± 5 دقيقة للحفاظ على معالجة منتظمة.", "n": 33}, {"sec": "التحضير", "type": "اختيار", "q": "حرارة تنظيف وتسخين قالب العينة ووجه المطرقة؟", "opts": ["350 إلى 400°ف", "بين 50 و70°م", "100 إلى 150°ف", "200 إلى 300°ف (90 إلى 150°م)"], "ans": 3, "clause": "6.4.1", "page": 29, "ex": "البند 6.4.1: يُنظف قالب العينة ووجه مطرقة الدمك كويس ويُسخنوا في ماء مغلي أو فرن أو على سخان لحرارة بين 200 و300°ف (90 و150°م).", "n": 34}, {"sec": "الدمك", "type": "اختيار", "q": "قبل إدخال الخلطة للقالب، يُوضع إيه في قاع القالب؟", "opts": ["شريط لاصق", "ماء", "زيت", "قطعة ورق غير ماص مقصوصة على المقاس"], "ans": 3, "clause": "6.4.1", "page": 29, "ex": "البند 6.4.1: تُوضع قطعة ورق غير ماصة مقصوصة على المقاس في قاع القالب قبل إدخال الخلطة.", "n": 35}, {"sec": "الدمك", "type": "اختيار", "q": "الدمك بيتم إزاي على العينة؟", "opts": ["ضربات مستمرة لحد الرفض", "بالضغط الهيدروليكي", "ضربات على وش واحد بس", "عدد الضربات المطلوب على وش، ثم إزالة القاعدة والطوق وعكس القالب وإعادة تجميعه وضرب نفس العدد على الوش المعكوس"], "ans": 3, "clause": "6.4.2", "page": 29, "ex": "البند 6.4.2: يُطبق عدد الضربات المطلوب بمطرقة الدمك المحددة، ثم تُزال القاعدة والطوق ويُعكس القالب ويُعاد تجميعه، ويُطبق نفس عدد الضربات على الوش المعكوس.", "n": 36}, {"sec": "الدمك", "type": "اختيار", "q": "لما الدمك بمطرقة يدوية، محور المطرقة يكون؟", "opts": ["مائل 45°", "أي وضع", "أفقي", "عمودي بأكبر قدر ممكن على قاعدة القالب أثناء الدمك، وممنوع أي جهاز يقيد مقبض المطرقة في الوضع الرأسي"], "ans": 3, "clause": "6.4.2.1", "page": 30, "ex": "البند 6.4.2.1: في الدمك بمطرقة يدوية، يُمسك محور المطرقة باليد بأكبر قدر ممكن من العمودية على قاعدة القالب، وممنوع استخدام أي جهاز لتقييد مقبض المطرقة في الوضع الرأسي أثناء الدمك.", "n": 37}, {"sec": "التقرير", "type": "اختيار", "q": "التقرير لازم يشمل تعريف العينة من حيث؟", "opts": ["لون الخلطة", "سعر الخلطة", "اسم السائق", "رقم العينة ونوعها (LMLC أو PMLC أو RPMLC)"], "ans": 3, "clause": "7.1.1", "page": 30, "ex": "البند 7.1.1: التقرير يشمل تعريف العينة (الرقم، ونوعها LMLC أو PMLC أو RPMLC).", "n": 38}, {"sec": "التقرير", "type": "اختيار", "q": "التقرير يشمل نوع المطرقة المستخدمة؟", "opts": ["لا", "فقط لو ميكانيكية", "فقط للعينات RPMLC", "آه، ونوعها (ممسوكة يدويًا أو مثبتة، وميكانيكية أو يدوية، وقاعدة مستوية أو مائلة)"], "ans": 3, "clause": "7.1.5", "page": 31, "ex": "البند 7.1.5: التقرير يشمل نوع المطرقة (ممسوكة يدويًا أو مثبتة، وميكانيكية أو يدوية، وقاعدة مستوية أو مائلة).", "n": 39}, {"sec": "التقرير", "type": "اختيار", "q": "التقرير يشمل نوع وزمن المعالجة قبل الدمك؟", "opts": ["لا", "اختياري", "فقط للعينات المعملية", "آه"], "ans": 3, "clause": "7.1.4", "page": 31, "ex": "البند 7.1.4: التقرير يشمل نوع وزمن المعالجة قبل الدمك.", "n": 40}, {"sec": "التقرير", "type": "اختيار", "q": "في تحديد عينات مارشال للثبات والانسياب وفق D6927، تُستخدم أي عينات مكررة؟", "opts": ["العينات الأثقل بس", "العينات الأخف بس", "كل العينات", "فقط العينات اللي كثافتها النوعية الظاهرية في حدود 0.007 و0.020"], "ans": 3, "clause": "8.1", "page": 31, "ex": "البند 8.1: لتحديد ثبات وانسياب مارشال وفق D6927، تُستخدم فقط العينات المكررة اللي كثافتها النوعية الظاهرية في حدود 0.007 و0.020.", "n": 41}, {"sec": "النطاق", "type": "صح/خطأ", "q": "النوع 3 من المطارق لازم يُستخدم كطريقة مرجعية.", "opts": ["صح", "خطأ"], "ans": 0, "clause": "1.2.3", "page": 3, "ex": "البند 1.2.3: النوع 3 لازم يُستخدم كطريقة مرجعية.", "n": 42}, {"sec": "الأجهزة", "type": "صح/خطأ", "q": "ارتفاع السقوط الحر للمطرقة 24 بوصة.", "opts": ["صح", "خطأ"], "ans": 1, "clause": "5.3.1", "page": 9, "ex": "البند 5.3.1: ارتفاع السقوط الحر 18 ± 0.06 بوصة (457.2 ± 1.5 مم).", "n": 43}, {"sec": "الخلط والحرارة", "type": "صح/خطأ", "q": "لزوجة الخلط المطلوبة 280 ± 30 سنتي بواز.", "opts": ["صح", "خطأ"], "ans": 1, "clause": "6.2.1", "page": 24, "ex": "البند 6.2.1: لزوجة الخلط 170 ± 20 سنتي بواز، و280 ± 30 هي لزوجة الدمك.", "n": 44}, {"sec": "التحضير", "type": "صح/خطأ", "q": "المعالجة قصيرة المدى للخلطة المفككة ساعتين ± 5 دقايق عند حرارة الدمك.", "opts": ["صح", "خطأ"], "ans": 0, "clause": "6.3.2", "page": 27, "ex": "البند 6.3.2: المعالجة قصيرة المدى 2 ساعة ± 5 دقايق عند حرارة الدمك ± 5°ف.", "n": 45}];
+var SECTIONS = ["النطاق", "المراجع", "المصطلحات", "الاستخدام", "الأجهزة", "الخلط والحرارة", "التحضير", "الدمك", "التقرير"];
+var CL = (function(){ var s={}; DATA.forEach(function(q){ s[q.clause]=1; }); return Object.keys(s).length; })();
+document.getElementById('stTotal').textContent = DATA.length;
+document.getElementById('stClauses').textContent = CL;
+document.getElementById('secList').innerHTML = SECTIONS.map(function(sec){
+  var n = DATA.filter(function(q){return q.sec===sec;}).length;
+  return '<div class="sec-row"><span>'+sec+'</span><b>'+n+' سؤال</b></div>';
+}).join('');
+
+var list = [], idx = 0, answers = [], order = [];
+
+function startQuiz(pool){
+  list = pool && pool.length ? pool.slice() : DATA.slice();
+  idx = 0; answers = list.map(function(){ return null; });
+  document.getElementById('startView').classList.add('hide');
+  document.getElementById('resultView').classList.add('hide');
+  document.getElementById('reviewBox').classList.add('hide');
+  document.getElementById('quizView').classList.remove('hide');
+  window.scrollTo(0,0);
+  renderQ();
+}
+
+function renderQ(){
+  var q = list[idx];
+  document.getElementById('progBar').style.width = Math.round((idx/list.length)*100) + '%';
+  document.getElementById('qCounter').textContent = 'سؤال ' + (idx+1) + ' من ' + list.length;
+  document.getElementById('qType').textContent = q.type;
+  document.getElementById('qText').textContent = q.q;
+  var body = document.getElementById('qBody');
+  var fb = document.getElementById('fb');
+  fb.className = 'feedback'; fb.innerHTML = '';
+  var nb = document.getElementById('nextBtn');
+  nb.style.display = 'none';
+  nb.textContent = (idx === list.length-1) ? 'اعرض النتيجة' : 'السؤال اللي بعده';
+  if (q.type === 'توصيل') {
+    body.innerHTML = '<div class="mt-hint">اختار من القايمة اللي جنب كل بند الإجابة اللي تناسبه</div>'
+      + q.pairs.map(function(p, i){
+          return '<div class="mt-row"><span class="mt-l">' + p[0] + '</span>'
+            + '<select class="mt-s" data-i="' + i + '"><option value="">اختار…</option>'
+            + q.rights.map(function(r, k){ return '<option value="' + k + '">' + r + '</option>'; }).join('')
+            + '</select></div>';
+        }).join('')
+      + '<button class="btn small" id="confBtn" onclick="submitMatch()">تأكيد الإجابة</button>';
+  } else if (q.type === 'إكمال رقم') {
+    body.innerHTML = '<input class="num-in" id="numIn" type="text" inputmode="decimal" placeholder="اكتب الرقم" autocomplete="off">'
+      + '<button class="btn small" id="confBtn" onclick="submitNum()">تأكيد</button>';
+    var el = document.getElementById('numIn');
+    el.addEventListener('keydown', function(e){ if(e.key === 'Enter') submitNum(); });
+  } else {
+    body.innerHTML = q.opts.map(function(op, i){
+      return '<button class="opt" data-i="'+i+'" onclick="choose('+i+')"><span class="k">'+ (i+1) +'</span><span>'+op+'</span></button>';
+    }).join('');
+  }
+  window.scrollTo(0,0);
+}
+
+function numEq(a, b){
+  var x = parseFloat(String(a).replace(/[٠-٩]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).replace(/[^0-9.]/g,''));
+  var y = parseFloat(String(b).replace(/[^0-9.]/g,''));
+  if (isNaN(x) || isNaN(y)) return String(a).trim() === String(b).trim();
+  return Math.abs(x - y) < 0.0001;
+}
+
+function submitNum(){
+  var v = document.getElementById('numIn').value;
+  if (!v.trim()) return;
+  answers[idx] = {given: v, ok: numEq(v, list[idx].ans)};
+  reveal();
+}
+
+function choose(i){
+  if (answers[idx]) return;
+  answers[idx] = {given: i, ok: (i === list[idx].ans)};
+  document.querySelectorAll('.opt').forEach(function(b, k){
+    b.disabled = true;
+    if (k === list[idx].ans) b.classList.add('ok');
+    else if (k === i) b.classList.add('bad');
+  });
+  reveal();
+}
+
+var PDF='../D%206926%20-%2016-Mo.elkasaby.pdf';
+function srcLink(q){
+  return '<a class="src" href="'+PDF+'#page='+q.page+'" target="_blank" rel="noopener" title="افتح المواصفة عند صفحة '+q.page+'"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-inline-end:.25rem"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>البند '+q.clause+' · صفحة '+q.page+'</a>';
+}
+function reveal(){
+  var q = list[idx], a = answers[idx];
+  var fb = document.getElementById('fb');
+  var right = (q.type === 'إكمال رقم') ? q.ans
+    : (q.type === 'توصيل' ? q.pairs.map(function(p){ return p[0] + ' ← ' + p[1]; }).join(' · ')
+    : q.opts[q.ans]);
+  fb.className = 'feedback show ' + (a.ok ? 'good' : 'bad');
+  fb.innerHTML = (a.ok ? '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-inline-end:.25rem"><path d="M20 6L9 17l-5-5"/></svg>صح. ' : '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-inline-end:.25rem"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>الإجابة الصح: <b>' + right + '</b>. ')
+    + q.ex
+    + srcLink(q);
+  var nb = document.getElementById('nextBtn');
+  nb.style.display = 'block';
+  if (window.matchMedia('(max-width:520px)').matches){
+    setTimeout(function(){
+      var bar = nb.getBoundingClientRect().height + 18;
+      var r = fb.getBoundingClientRect();
+      var over = r.bottom - (window.innerHeight - bar);
+      if (over > 0) window.scrollBy(0, over);
+    }, 80);
+  }
+}
+
+
+function submitMatch(){
+  var q = list[idx];
+  var sels = document.querySelectorAll('.mt-s');
+  var given = [];
+  for (var i = 0; i < sels.length; i++){
+    if (sels[i].value === '') return;
+    given.push(parseInt(sels[i].value, 10));
+  }
+  var ok = true;
+  for (var j = 0; j < given.length; j++){ if (given[j] !== q.key[j]) ok = false; }
+  answers[idx] = {given: given, ok: ok};
+  for (var k = 0; k < sels.length; k++){
+    sels[k].disabled = true;
+    sels[k].classList.add(given[k] === q.key[k] ? 'ok' : 'bad');
+  }
+  reveal();
+}
+
+function nextQ(){
+  if (idx < list.length - 1) { idx++; renderQ(); }
+  else showResult();
+}
+
+function showResult(){
+  document.getElementById('quizView').classList.add('hide');
+  document.getElementById('resultView').classList.remove('hide');
+  var right = answers.filter(function(a){ return a && a.ok; }).length;
+  var pct = Math.round((right / list.length) * 100);
+  document.getElementById('scorePct').textContent = pct + '%';
+  document.getElementById('scoreLine').textContent = right + ' صح من ' + list.length + ' سؤال';
+  document.getElementById('scoreBar').style.width = pct + '%';
+  var wrong = answers.filter(function(a){ return a && !a.ok; }).length;
+  document.getElementById('revBtn').style.display = wrong ? 'block' : 'none';
+  document.getElementById('retryBtn').style.display = wrong ? 'block' : 'none';
+  document.getElementById('secScore').innerHTML = SECTIONS.map(function(sec){
+    var qs = list.map(function(q,i){ return {q:q, a:answers[i]}; }).filter(function(o){ return o.q.sec === sec; });
+    if (!qs.length) return '';
+    var ok = qs.filter(function(o){ return o.a && o.a.ok; }).length;
+    return '<div class="sec-row"><span>' + sec + '</span><b>' + ok + '/' + qs.length + '</b></div>';
+  }).join('');
+  window.scrollTo(0,0);
+}
+
+function reviewWrong(){
+  var box = document.getElementById('reviewBox');
+  var rows = list.map(function(q,i){ return {q:q, a:answers[i]}; }).filter(function(o){ return o.a && !o.a.ok; });
+  box.innerHTML = '<h3 style="font-size:.95rem;font-weight:900;margin-bottom:.5rem">مراجعة الأخطاء (' + rows.length + ')</h3>'
+    + rows.map(function(o){
+        var q = o.q;
+        var right = (q.type === 'إكمال رقم') ? q.ans
+          : (q.type === 'توصيل' ? q.pairs.map(function(p){ return p[0] + ' ← ' + p[1]; }).join(' · ')
+          : q.opts[q.ans]);
+        var mine = (q.type === 'إكمال رقم') ? o.a.given
+          : (q.type === 'توصيل' ? o.a.given.map(function(g, i){ return q.pairs[i][0] + ' ← ' + (q.rights[g] || '—'); }).join(' · ')
+          : (q.opts[o.a.given] || '—'));
+        return '<div class="rev"><div class="qn">سؤال ' + q.n + ' · ' + q.sec + '</div>'
+          + '<div class="qt">' + q.q + '</div>'
+          + '<div class="ya">إجابتك: ' + mine + '</div>'
+          + '<div class="ca">الصح: ' + right + '</div>'
+          + '<div class="meta">' + srcLink(q) + '</div>'
+          + '<div class="ex">' + q.ex + '</div></div>';
+      }).join('');
+  box.classList.remove('hide');
+  box.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function retryWrong(){
+  var pool = list.filter(function(q,i){ return answers[i] && !answers[i].ok; });
+  if (pool.length) startQuiz(pool);
+}
+
+function restartAll(){ startQuiz(null); }
+
+window.__quiz = {startQuiz:startQuiz, choose:choose, nextQ:nextQ, submitNum:submitNum, list:function(){return list;}, answers:function(){return answers;}};
+</script>
+</body>
+</html>

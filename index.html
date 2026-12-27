@@ -1753,9 +1753,9 @@ function openSpecHelp() {
         src += '<div class="help-src"><span><bdi dir="ltr">' + publisher + '</bdi></span><em>الأحدث عند الناشر</em></div>';
     }
     src += '<div class="help-src"><span>دليل القصبي</span><em>' + (pages || 'الملف المرفوع') + '</em></div>';
-    if (code === 'ASTM C173/C173M-16' || code === 'ASTM C231/C231M-17a') {
-        var quizHref = (code === 'ASTM C173/C173M-16') ? 'quiz/c173.html' : 'quiz/c231.html';
-        src += '<a class="help-src" href="' + quizHref + '" style="text-decoration:none"><span>📝 اختبر نفسك</span><em>' + (code === 'ASTM C173/C173M-16' ? '٧٤ سؤال' : '٥٨ سؤال') + ' مربوطين بالبنود</em></a>';
+    if (typeof QUIZ_MAP !== 'undefined' && QUIZ_MAP[code]) {
+        var qm = QUIZ_MAP[code];
+        src += '<a class="help-src" href="quiz/' + qm[0] + '.html" style="text-decoration:none"><span>📝 اختبر نفسك</span><em>' + qm[1] + ' سؤال مربوطين بالبنود</em></a>';
     }
     if (hasSummary) {
         src += '<div class="help-src"><span>الملخص العربي</span><a href="' + summaryHref(stableId(code)) + '" target="_blank" rel="noopener">افتح PDF</a></div>';
@@ -2554,14 +2554,15 @@ var INFOGRAPHICS = {
     'ASTM C31': 'images/img_18_9eec77e8.webp'
 };
 
+var QUIZ_MAP = {"AASHTO M 145": ["m145", "٢٧"], "ACI 211": ["aci211", "٥٠"], "ACI 211.1-22": ["aci211122", "٣٩"], "ACI 214R-11": ["aci214r11", "٢٠"], "ASTM C1064": ["c1064", "٢٢"], "ASTM C109/C109M-23": ["c109", "٤٤"], "ASTM C117": ["c117", "٢٤"], "ASTM C1202": ["c1202", "٣٠"], "ASTM C1231": ["c1231", "٥٨"], "ASTM C1240": ["c1240", "٣٠"], "ASTM C127": ["c127", "٥٠"], "ASTM C128": ["c128", "٣٤"], "ASTM C131": ["c131", "٥١"], "ASTM C136": ["c136", "٤٧"], "ASTM C138": ["c138", "٣٤"], "ASTM C142": ["c142", "٢٢"], "ASTM C143": ["c143", "٢٢"], "ASTM C1433": ["c1433", "٣١"], "ASTM C150": ["c150", "٣٢"], "ASTM C172": ["c172", "٢٤"], "ASTM C173/C173M-16": ["c173", "٧٤"], "ASTM C230": ["c230", "٢٢"], "ASTM C231/C231M-17a": ["c231", "٥٨"], "ASTM C270": ["c270", "٣٥"], "ASTM C29": ["c29", "٣٢"], "ASTM C31": ["c31", "٣٢"], "ASTM C39": ["c39", "٦٨"], "ASTM C42": ["c42", "٣٢"], "ASTM C478": ["c478", "٦٧"], "ASTM C494": ["c494", "٣٧"], "ASTM C511": ["c511", "٢٤"], "ASTM C597": ["c597", "٣٠"], "ASTM C618": ["c618", "٢١"], "ASTM C702": ["c702", "٣٥"], "ASTM C76": ["c76", "٧٣"], "ASTM C805": ["c805", "٨٦"], "ASTM C913": ["c913", "٣٠"], "ASTM C94": ["c94", "٣٥"], "ASTM C989": ["c989", "٣٠"], "ASTM D1140": ["d1140", "٣٥"], "ASTM D1195": ["d1195", "٢٣"], "ASTM D1196": ["d1196", "١٨"], "ASTM D1556": ["d1556", "٣٦"], "ASTM D1557": ["d1557", "٧٠"], "ASTM D1883": ["d1883", "٣٤"], "ASTM D2041": ["d2041", "٥٤"], "ASTM D2172": ["d2172", "٥٢"], "ASTM D2216": ["d2216", "٥٥"], "ASTM D2419": ["d2419", "٣٦"], "ASTM D2487-25": ["d2487", "٤١"], "ASTM D2488-17ε1": ["d2488", "٤٢"], "ASTM D2726": ["d2726", "٤٠"], "ASTM D3080": ["d3080", "٢٨"], "ASTM D3282": ["d3282", "٣٠"], "ASTM D4318": ["d4318", "٦٨"], "ASTM D4429-09a": ["d4429", "٣٤"], "ASTM D4541-22": ["d4541", "٤١"], "ASTM D4718": ["d4718", "٢٤"], "ASTM D4944": ["d4944", "٢٦"], "ASTM D4959": ["d4959", "٣١"], "ASTM D5444": ["d5444", "٣٨"], "ASTM D6913": ["d6913", "٣٠"], "ASTM D6926": ["d6926", "٤٥"], "ASTM D6927": ["d6927", "٢٩"], "ASTM D7012": ["d7012", "٣٠"], "ASTM D75": ["d75", "٤٨"], "ASTM D854": ["d854", "٣٠"], "BS 7263-1": ["bs72631", "٤٥"], "BS EN 12390-3": ["bsen123903", "٢٧"], "BS EN 12390-8": ["bsen123908", "٢٢"], "DIN 18134": ["din18134", "٢٠"]};
 function openDetail(file) {
     window.__curFile = file;
     try{
-        var isQ1=(file.code==='ASTM C173/C173M-16'), isQ2=(file.code==='ASTM C231/C231M-17a');
-        var qh=isQ1?'quiz/c173.html':(isQ2?'quiz/c231.html':'#');
-        var qn=isQ1?'٧٤ سؤال':(isQ2?'٥٨ سؤال':'');
+        var qm = (typeof QUIZ_MAP !== 'undefined') ? QUIZ_MAP[file.code] : null;
+        var qh = qm ? ('quiz/' + qm[0] + '.html') : '#';
+        var qn = qm ? (qm[1] + ' سؤال') : '';
         var qf=document.getElementById('quizFab');
-        if(qf){ qf.style.display=(isQ1||isQ2)?'inline-block':'none'; qf.href=qh; qf.textContent='📝 بنك الأسئلة'+(qn?' — '+qn:''); }
+        if(qf){ qf.style.display=qm?'inline-block':'none'; qf.href=qh; qf.textContent='📝 بنك الأسئلة'+(qn?' — '+qn:''); }
     }catch(e){}
     if(typeof addToRecent==="function") addToRecent(file.code);
     var icon = TOPIC_ICONS[file.topic] || '📄';

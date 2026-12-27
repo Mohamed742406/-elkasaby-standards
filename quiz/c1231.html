@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>اختبر نفسك — ASTM C1231/C1231M | منصة القصبي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#f8fafc;color:#1f2937;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+.wrap{max-width:32rem;margin:0 auto;padding:1rem}
+.top{display:flex;align-items:center;gap:.6rem;padding:.9rem 0 .6rem}
+.top a{color:#1E3A8A;text-decoration:none;font-weight:800;font-size:.82rem}
+.badge{background:#eff6ff;color:#1E3A8A;font-size:.68rem;font-weight:800;padding:.2rem .55rem;border-radius:.5rem;margin-right:auto;font-family:monospace;direction:ltr}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:1rem;padding:1.1rem;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:1rem}
+h1{font-size:1.15rem;font-weight:900;color:#111827;line-height:1.5;margin-bottom:.35rem}
+.sub{font-size:.8rem;color:#6b7280;line-height:1.7}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:1rem 0}
+.stat{background:#f9fafb;border:1px solid #eef2f7;border-radius:.75rem;padding:.6rem .4rem;text-align:center}
+.stat b{display:block;font-size:1.1rem;color:#1E3A8A;font-weight:900}
+.stat span{font-size:.66rem;color:#6b7280}
+.btn{display:block;width:100%;background:#1E3A8A;color:#fff;border:0;border-radius:.8rem;padding:.9rem;font-family:inherit;font-weight:800;font-size:.95rem;cursor:pointer}
+.btn.ghost{background:transparent;color:#1E3A8A;border:2px solid #1E3A8A;margin-top:.6rem}
+.btn.small{padding:.6rem;font-size:.85rem}
+.sec-list{display:flex;flex-direction:column;gap:.4rem;margin-top:.9rem}
+.sec-row{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;padding:.45rem .6rem;background:#f9fafb;border-radius:.6rem}
+.sec-row b{color:#1E3A8A}
+/* question screen */
+.prog{height:.45rem;background:#e5e7eb;border-radius:9999px;overflow:hidden;margin:.2rem 0 .9rem}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#1E3A8A,#3b82f6);border-radius:9999px;transition:width .25s}
+.qmeta{display:flex;justify-content:space-between;font-size:.7rem;color:#6b7280;margin-bottom:.7rem}
+.qmeta .chip{background:#eff6ff;color:#1E3A8A;font-weight:800;padding:.15rem .55rem;border-radius:.45rem}
+.qtext{font-size:1rem;font-weight:800;line-height:1.8;color:#111827;margin-bottom:1rem}
+.opt{display:flex;align-items:flex-start;gap:.6rem;width:100%;text-align:right;background:#fff;border:2px solid #e5e7eb;border-radius:.8rem;padding:.8rem .9rem;margin-bottom:.6rem;font-family:inherit;font-size:.88rem;font-weight:600;color:#374151;cursor:pointer;line-height:1.7;transition:.15s}
+.opt .k{flex-shrink:0;width:1.5rem;height:1.5rem;border-radius:50%;background:#f3f4f6;color:#6b7280;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800}
+.opt.sel{border-color:#1E3A8A;background:#eff6ff}
+.opt.sel .k{background:#1E3A8A;color:#fff}
+.opt.ok{border-color:#16a34a;background:#f0fdf4}
+.opt.ok .k{background:#16a34a;color:#fff}
+.opt.bad{border-color:#dc2626;background:#fef2f2}
+.opt.bad .k{background:#dc2626;color:#fff}
+.num-in{width:100%;border:2px solid #e5e7eb;border-radius:.8rem;padding:.85rem;font-family:inherit;font-size:1rem;font-weight:800;text-align:center;outline:none;margin-bottom:.6rem}
+.num-in:focus{border-color:#1E3A8A}
+.feedback{margin-top:.4rem;border-radius:.8rem;padding:.8rem .9rem;font-size:.8rem;line-height:1.8;display:none}
+.feedback.show{display:block}
+.feedback.good{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534}
+.feedback.bad{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
+.feedback .src,.rev .meta a{display:inline-flex;align-items:center;gap:.25rem;margin-top:.4rem;font-size:.72rem;font-weight:800;color:#1E3A8A;text-decoration:none;background:#eff6ff;border:1px solid #bfdbfe;border-radius:.45rem;padding:.2rem .55rem}
+.feedback .src:active,.rev .meta a:active{background:#dbeafe}
+/* result */
+.score{text-align:center;padding:.6rem 0 .4rem}
+.score b{display:block;font-size:2.6rem;font-weight:900;color:#1E3A8A;line-height:1.2}
+.score span{font-size:.8rem;color:#6b7280}
+.bar{height:.6rem;background:#e5e7eb;border-radius:9999px;overflow:hidden;margin:.8rem 0}
+.bar i{display:block;height:100%;background:#16a34a}
+.rev{border-top:1px solid #f3f4f6;padding:.8rem 0;font-size:.82rem;line-height:1.8}
+.rev .qn{font-weight:900;color:#dc2626;font-size:.72rem}
+.rev .qt{font-weight:700;margin:.2rem 0 .35rem}
+.rev .ya{color:#dc2626}
+.rev .ca{color:#16a34a;font-weight:800}
+.rev .meta{font-size:.7rem;color:#6b7280;margin-top:.25rem}
+.rev .ex{font-size:.74rem;color:#4b5563;margin-top:.2rem}
+.hide{display:none!important}
+
+/* ===== ثيم موحّد: سؤال بنمط A (كروت واضحة) + نتيجة بنمط B (شريط كحلي + عمودين) ===== */
+body{background:#f1f5f9}
+.wrap{max-width:34rem}
+.card{border-radius:1.25rem;border:1px solid #dbe3ee;box-shadow:0 6px 24px rgba(30,58,138,.08)}
+.qtext{font-size:1.22rem;line-height:1.9;font-weight:900;color:#0f172a}
+.opt{border-width:2px;border-radius:1rem;padding:1rem 1.05rem;font-size:.98rem;font-weight:700;border-color:#e2e8f0;background:#fff}
+.opt .k{width:1.9rem;height:1.9rem;font-size:.85rem;background:#eef2ff;color:#1E3A8A}
+.opt.ok{background:#dcfce7;border-color:#16a34a;color:#14532d;box-shadow:0 0 0 3px rgba(22,163,74,.15)}
+.opt.ok .k{background:#16a34a;color:#fff}
+.opt.bad{background:#fee2e2;border-color:#dc2626;color:#7f1d1d;box-shadow:0 0 0 3px rgba(220,38,38,.15)}
+.opt.bad .k{background:#dc2626;color:#fff}
+.feedback{border-radius:1rem;font-size:.92rem;line-height:1.9;padding:1rem}
+.feedback.bad{background:#fef2f2;border:1.5px solid #fecaca;color:#7f1d1d}
+.feedback.good{background:#f0fdf4;border:1.5px solid #bbf7d0;color:#14532d}
+.feedback .src{font-size:.8rem;padding:.3rem .7rem}
+.rev{border-inline-start:5px solid #dc2626;border-radius:.9rem;background:#fff;padding:1rem;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+.rev .qn{font-size:.8rem;color:#b91c1c}
+.rev .ca{color:#15803d;font-weight:800}
+.rev .ya{color:#b91c1c;font-weight:700}
+#resultView .card{border:1px solid #cbd5e1;border-inline-start:6px solid #1E3A8A;border-radius:.85rem;box-shadow:none}
+#resultView .score{background:#1E3A8A;color:#fff;border-radius:.8rem;padding:1.1rem;margin:-1.1rem -1.1rem 1rem;display:flex;align-items:baseline;gap:.6rem;justify-content:center}
+#resultView .score b{color:#fff;font-size:3.4rem;line-height:1}
+#resultView .score span{color:#dbeafe;font-size:.85rem}
+#resultView .bar{background:#e2e8f0}
+#resultView .bar i{background:#22c55e}
+#secScore{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+#secScore .sec-row{background:#f8fafc;border:1px solid #e2e8f0;border-inline-start:4px solid #1E3A8A}
+
+
+.mt-hint{font-size:.74rem;color:#6b7280;margin-bottom:.7rem;line-height:1.6}
+.mt-row{display:flex;align-items:center;gap:.5rem;margin-bottom:.55rem}
+.mt-l{flex:1;font-size:.82rem;font-weight:700;color:#1f2937;line-height:1.6}
+.mt-s{flex:1;min-width:0;font-family:inherit;font-size:.78rem;font-weight:700;color:#1f2937;background:#fff;
+      border:2px solid #e5e7eb;border-radius:.6rem;padding:.55rem .45rem;outline:none}
+.mt-s:focus{border-color:#1E3A8A}
+.mt-s.ok{border-color:#16a34a;background:#f0fdf4;color:#166534}
+.mt-s.bad{border-color:#dc2626;background:#fef2f2;color:#991b1b}
+
+/* ── السؤال بعرض الشاشة على الفون ── */
+#quizView{display:flex;flex-direction:column}
+#quizView .card{display:flex;flex-direction:column}
+@media (max-width:520px){
+  .wrap{padding:.7rem .8rem 1.1rem}
+  #quizView{min-height:calc(100vh - 122px);justify-content:center;gap:.5rem}
+  #quizView .card{min-height:80vh;width:100%;padding:1.05rem 1rem 1.15rem;margin-bottom:0;justify-content:flex-start}
+  #fb:not(:empty){margin-bottom:3.4rem}
+  .qtext{font-size:1.16rem;line-height:1.95;margin-bottom:1.05rem}
+  .opt{padding:1.05rem .9rem;margin-bottom:.35rem;font-size:.97rem;line-height:1.75;gap:.7rem;align-items:center}
+  .opt .k{width:1.95rem;height:1.95rem;font-size:.92rem}
+  #qBody{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-evenly;gap:.15rem}
+  #nextBtn,.btn.small{padding:1rem;font-size:1rem;min-height:3.3rem}
+  #quizView #nextBtn{position:sticky;bottom:.5rem;box-shadow:0 8px 20px rgba(30,58,138,.28);z-index:6}
+  .btn{min-height:3.3rem;font-size:1rem;padding:1rem}
+  .mt-row{margin-bottom:.7rem}
+  .mt-l{font-size:.92rem}
+  .mt-s{padding:.75rem .5rem;font-size:.9rem}
+  .num-in{padding:1rem;font-size:1.1rem}
+}
+
+.feedback .src{display:flex!important;width:fit-content;margin-top:.5rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="../index.html">← المنصة</a>
+    <span class="badge">ASTM C1231/C1231M</span>
+  </div>
+
+  <!-- START -->
+  <div id="startView">
+    <div class="card">
+      <h1>اختبر نفسك — الأغطية غير الملتصقة لأسطوانات الخرسانة</h1>
+      <p class="sub">٥٨ سؤال على كل بنود دليل ASTM C1231/C1231M (٤٠ صفحة). كل سؤال مربوط ببنده ورقم صفحته، وكل إجابة معاها شرح سطر واحد من النص.</p>
+      <div class="stats">
+        <div class="stat"><b id="stTotal">39</b><span>سؤال</span></div>
+        <div class="stat"><b id="stClauses">0</b><span>بند</span></div>
+        <div class="stat"><b>٤٠</b><span>صفحة</span></div>
+      </div>
+      <button class="btn" onclick="startQuiz()">ابدأ الأسئلة</button>
+      <div class="sec-list" id="secList"></div>
+    </div>
+  </div>
+
+  <!-- QUESTION -->
+  <div id="quizView" class="hide">
+    <div class="prog"><i id="progBar" style="width:0%"></i></div>
+    <div class="qmeta"><span id="qCounter">سؤال 1 من 39</span><span class="chip" id="qType">اختيار</span></div>
+    <div class="card">
+      <div class="qtext" id="qText"></div>
+      <div id="qBody"></div>
+      <div class="feedback" id="fb"></div>
+      <button class="btn small" id="nextBtn" style="margin-top:.8rem;display:none" onclick="nextQ()">السؤال اللي بعده</button>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="resultView" class="hide">
+    <div class="card">
+      <div class="score"><b id="scorePct">0%</b><span id="scoreLine"></span></div>
+      <div class="bar"><i id="scoreBar" style="width:0%"></i></div>
+      <div class="sec-list" id="secScore"></div>
+      <button class="btn" style="margin-top:1rem" onclick="reviewWrong()" id="revBtn">راجع أخطاءك</button>
+      <button class="btn ghost" onclick="retryWrong()" id="retryBtn">أعد الأسئلة الغلط بس</button>
+      <button class="btn ghost" onclick="restartAll()">من الأول</button>
+    </div>
+    <div id="reviewBox" class="card hide"></div>
+  </div>
+</div>
+
+<script>
+var DATA = [{"sec": "النطاق", "type": "اختيار", "q": "ممارسة C1231 بتغطي إيه؟", "opts": ["أخذ العينات", "نظام تغطية (capping) بوسائد غير ملتصقة لاختبار الأسطوانات الخرسانية والقلوب", "تحليل النخل", "الكثافة النسبية"], "ans": 1, "clause": "1.1", "page": 2, "ex": "البند 1.1: الممارسة بتغطي متطلبات نظام تغطية بوسائد غير ملتصقة (unbonded caps) لاختبار أسطوانات خرسانية مصبوبة وفق C31/C31M أو C192/C192M، أو قلوب مأخوذة وفق C42/C42M.", "n": 1}, {"sec": "النطاق", "type": "اختيار", "q": "وسائد النيوبرين غير الملتصقة تُستخدم لعدد محدد من مرات إعادة الاستخدام بدون تأهيل لحد مستوى مقاومة معين، وفوق المستوى ده؟", "opts": ["برضه بدون تأهيل", "تتطلب اختبار تأهيل", "تترمي", "تُستخدم للقلوب بس"], "ans": 1, "clause": "1.1", "page": 2, "ex": "البند 1.1: وسائد النيوبرين بصلادة محددة مسموح استخدامها لعدد محدد من مرات إعادة الاستخدام بدون تأهيل لحد مستوى مقاومة معين، وفوق المستوى ده تحتاج اختبار تأهيل.", "n": 2}, {"sec": "النطاق", "type": "اختيار", "q": "اختبار التأهيل مطلوب لكل المواد الإيلاستومرية غير النيوبرين؟", "opts": ["لا، اختياري", "آه، مطلوب لكل المواد الإيلاستومرية التانية غير النيوبرين", "للنيوبرين بس", "للركام بس"], "ans": 1, "clause": "1.1", "page": 2, "ex": "البند 1.1: اختبار التأهيل مطلوب لكل المواد الإيلاستومرية غير النيوبرين.", "n": 3}, {"sec": "النطاق", "type": "اختيار", "q": "الوسائد غير الملتصقة ممنوعة لاختبارات القبول للخرسانة بمقاومة أقل من؟", "opts": ["5 ميجاباسكال", "10 ميجاباسكال [1500 رطل/بوصة²]", "20 ميجاباسكال", "50 ميجاباسكال"], "ans": 1, "clause": "1.2", "page": 2, "ex": "البند 1.2: الوسائد غير الملتصقة ممنوعة لاختبارات القبول للخرسانة بمقاومة ضغط أقل من 10 ميجاباسكال [1500 psi] أو أعلى من 80 ميجاباسكال [12000 psi].", "n": 4}, {"sec": "النطاق", "type": "اختيار", "q": "الحد الأعلى لمقاومة الخرسانة المسموح فيها بالوسائد غير الملتصقة لاختبارات القبول؟", "opts": ["70 ميجاباسكال", "80 ميجاباسكال [12000 psi]", "100 ميجاباسكال", "60 ميجاباسكال"], "ans": 1, "clause": "1.2", "page": 2, "ex": "البند 1.2: الحدود 10 إلى 80 ميجاباسكال [1500 إلى 12000 psi].", "n": 5}, {"sec": "النطاق", "type": "اختيار", "q": "الملاحظات والحواشي في الممارسة؟", "opts": ["متطلبات", "مادة تفسيرية ومش متطلبات (فيما عدا الجداول والأشكال)", "في الجداول بس", "إلزامية في القبول"], "ans": 1, "clause": "1.3", "page": 3, "ex": "البند 1.3: الملاحظات والحواشي مادة تفسيرية ومش تُعتبر متطلبات، فيما عدا اللي في الجداول والأشكال.", "n": 6}, {"sec": "النطاق", "type": "اختيار", "q": "الوحدات في الممارسة دي؟", "opts": ["لا وحدات", "تُستخدم منفصلة، وممنوع دمج القيم من النظامين", "تُحوَّل دايمًا", "الإنجليزي أساسي"], "ans": 1, "clause": "1.4", "page": 3, "ex": "البند 1.4: كل نظام وحدات يُعتبر منفصل، وكل نظام يُستخدم باستقلال، ودمج القيم من النظامين ممكن يؤدي لعدم مطابقة.", "n": 7}, {"sec": "المراجع", "type": "اختيار", "q": "طريقة مقاومة الضغط للأسطوانات الخرسانية هي؟", "opts": ["D2000", "C39/C39M", "C31/C31M", "C617/C617M"], "ans": 1, "clause": "2.1", "page": 5, "ex": "قائمة المراجع ذكرت C39/C39M كطريقة مقاومة الضغط للأسطوانات الخرسانية.", "n": 8}, {"sec": "المراجع", "type": "اختيار", "q": "ممارسة صنع ومعالجة عينات الاختبار الخرسانية في الموقع هي؟", "opts": ["C39/C39M", "C31/C31M", "C192/C192M", "C42/C42M"], "ans": 1, "clause": "2.1", "page": 5, "ex": "قائمة المراجع ذكرت C31/C31M كممارسة صنع ومعالجة عينات الاختبار في الموقع.", "n": 9}, {"sec": "المراجع", "type": "اختيار", "q": "طريقة الحصول على قلوب مثقوبة واختبارها هي؟", "opts": ["C617/C617M", "C42/C42M", "C39/C39M", "C31/C31M"], "ans": 1, "clause": "2.1", "page": 5, "ex": "قائمة المراجع ذكرت C42/C42M كطريقة الحصول على القلوب المثقوبة واختبارها.", "n": 10}, {"sec": "المراجع", "type": "اختيار", "q": "نظام تصنيف منتجات المطاط في تطبيقات السيارات المستخدم لمواصفة النيوبرين هو؟", "opts": ["C192", "D2000", "C617", "C39"], "ans": 1, "clause": "2.1", "page": 5, "ex": "قائمة المراجع ذكرت D2000 كنظام تصنيف منتجات المطاط، وهو المرجع لصلادة Shore A للوسائد.", "n": 11}, {"sec": "المبدأ", "type": "اختيار", "q": "الوسادة (pad) تُعرَّف كـ؟", "opts": ["قرص خرساني", "وسادة إيلاستومرية غير ملتصقة", "حلقة معدنية", "غطاء كبريتي"], "ans": 1, "clause": "3.1.1", "page": 5, "ex": "البند 3.1.1: الوسادة (pad) هي وسادة إيلاستومرية غير ملتصقة.", "n": 12}, {"sec": "المبدأ", "type": "اختيار", "q": "الغطاء غير الملتصق (unbonded cap) يتكون من إيه؟", "opts": ["صفيحة فولاذ بس", "حلقة معدنية حاملة ووسادة إيلاستومرية", "وسادة مطاط بس", "قرص كبريت"], "ans": 1, "clause": "3.1.2", "page": 6, "ex": "البند 3.1.2: الغطاء غير الملتصق يتكون من حلقة معدنية حاملة (retainer) ووسادة إيلاستومرية.", "n": 13}, {"sec": "المبدأ", "type": "اختيار", "q": "الممارسة بتتيح استخدام نظام التغطية غير الملتصقة بدلًا من أي نظام؟", "opts": ["نظام D2000", "نظام C617/C617M", "نظام C39", "نظام C42"], "ans": 1, "clause": "4.1", "page": 6, "ex": "البند 4.1: الممارسة توفر استخدام نظام تغطية غير ملتصق لاختبار الأسطوانات المتصلدة، بدلًا من أنظمة التغطية الموصوفة في الممارسة C617/C617M.", "n": 14}, {"sec": "المبدأ", "type": "اختيار", "q": "الوسائد الإيلاستومرية بتتشكل في التحميل المبدئي لـ إيه؟", "opts": ["تتصلب", "تنكسر", "تتوافق مع محيط نهايات العينة", "تزيد سماكتها"], "ans": 2, "clause": "4.2", "page": 6, "ex": "البند 4.2: الوسائد الإيلاستومرية تتشكل في التحميل المبدئي لتتوافق مع محيط نهايات عينات الاختبار.", "n": 15}, {"sec": "المبدأ", "type": "اختيار", "q": "الوسائد تُمنع من الانتشار الجانبي الزائد بواسطة؟", "opts": ["الشد", "الضغط المائي", "ألواح وحلقات معدنية، لتوفير توزيع منتظم للحمل من قواعد تحميل الماكينة لنهايات العينة", "اللاصق"], "ans": 2, "clause": "4.2", "page": 6, "ex": "البند 4.2: الوسائد تُمنع من الانتشار الجانبي الزائد بواسطة ألواح وحلقات معدنية لتوفير توزيع منتظم للحمل من قواعد تحميل ماكينة الاختبار لنهايات عينة الخرسانة أو المونة.", "n": 16}, {"sec": "المواد والوسائد", "type": "اختيار", "q": "سماكة الوسائد المطلوبة؟", "opts": ["25 مم ± 3 مم", "6 مم ± 1 مم", "13 مم ± 2 مم [½ بوصة ± 1/16 بوصة]", "20 مم ± 2 مم"], "ans": 2, "clause": "5.2.1", "page": 8, "ex": "البند 5.2.1: سماكة الوسائد 13 مم ± 2 مم [½ بوصة ± 1/16 بوصة].", "n": 17}, {"sec": "المواد والوسائد", "type": "اختيار", "q": "قطر الوسادة بالنسبة للقطر الداخلي لحلقة الاحتجاز؟", "opts": ["أصغر بـ 10 مم", "أكبر منه", "لا يزيد عن 2 مم [1/16 بوصة] أصغر من القطر الداخلي للحلقة", "يساويه بالظبط"], "ans": 2, "clause": "5.2.1", "page": 8, "ex": "البند 5.2.1: قطر الوسادة لا يكون أكبر من 2 مم [1/16 بوصة] أصغر من القطر الداخلي لحلقة الاحتجاز.", "n": 18}, {"sec": "المواد والوسائد", "type": "اختيار", "q": "مادة الوسائد الأساسية؟", "opts": ["سيليكون", "بولي يوريثان", "بولي كلوروبرين (نيوبرين) مطابق لمتطلبات تصنيف D2000", "مطاط طبيعي"], "ans": 2, "clause": "5.2.2", "page": 9, "ex": "البند 5.2.2: الوسائد تُصنع من بولي كلوروبرين (نيوبرين) مطابق لمتطلبات تصنيف D2000، بصلادة Shore A محددة.", "n": 19}, {"sec": "المواد والوسائد", "type": "اختيار", "q": "المواد الإيلاستومرية التانية مسموحة لو؟", "opts": ["كانت أسمك", "أرخص", "استوفت متطلبات الأداء في اختبارات التأهيل في القسم 8", "كانت أصلب"], "ans": 2, "clause": "5.2.3", "page": 9, "ex": "البند 5.2.3: المواد الإيلاستومرية التانية اللي تستوفي متطلبات الأداء في اختبارات التأهيل في القسم 8 مسموحة.", "n": 20}, {"sec": "المواد والوسائد", "type": "اختيار", "q": "الوسائد لازم تُورَّد مع معلومات منها؟", "opts": ["اسم السائق", "رقم الفاتورة", "اسم المُصنّع أو المورد، ومدى مقاومة الخرسانة المطبق من الجدول 1 أو من اختبار التأهيل", "سعر الوسادة"], "ans": 2, "clause": "5.2.4", "page": 10, "ex": "البند 5.2.4 والبنود الفرعية: الوسائد تُورَّد مع اسم المُصنّع أو المورد ومدى مقاومة الخرسانة المطبق من الجدول 1 أو من اختبار التأهيل.", "n": 21}, {"sec": "المواد والوسائد", "type": "اختيار", "q": "المستخدم لازم يحتفظ بسجل فيه إيه؟", "opts": ["اسم المورد بس", "تاريخ الشراء بس", "تاريخ وضع الوسائد في الخدمة، وصلادة الوسادة (durometer)، وعدد مرات الاستخدام", "سعر الوسادة"], "ans": 2, "clause": "5.2.5", "page": 11, "ex": "البند 5.2.5: المستخدم يحتفظ بسجل يوضح تاريخ وضع الوسائد في الخدمة وصلادة الوسادة وعدد المرات اللي استُخدمت فيها.", "n": 22}, {"sec": "الحلقات المعدنية", "type": "اختيار", "q": "الحلقة المعدنية الحاملة (retainer) بتوفر إيه؟", "opts": ["التسخين", "قياس الحمل", "دعم ومحاذاة وسائد النيوبرين ونهايات العينة", "اللصق"], "ans": 2, "clause": "5.3", "page": 11, "ex": "البند 5.3: الحلقة الحاملة هي زوج من التجهيزات المعدنية لتوفير الدعم والمحاذاة لوسائد النيوبرين ونهايات عينات الاختبار.", "n": 23}, {"sec": "الحلقات المعدنية", "type": "اختيار", "q": "ارتفاع حلقة الاحتجاز؟", "opts": ["10 مم ± 1 مم", "13 مم ± 2 مم", "25 مم ± 3 مم [1.0 بوصة ± 0.1 بوصة]", "40 مم ± 5 مم"], "ans": 2, "clause": "5.3", "page": 11, "ex": "البند 5.3: ارتفاع حلقة الاحتجاز 25 مم ± 3 مم [1.0 بوصة ± 0.1 بوصة].", "n": 24}, {"sec": "الحلقات المعدنية", "type": "اختيار", "q": "القطر الداخلي لحلقة الاحتجاز بالنسبة لقطر العينة؟", "opts": ["110% إلى 120%", "أقل من 100%", "لا يقل عن 102% ولا يزيد عن 107% من قطر العينة", "100% بالظبط"], "ans": 2, "clause": "5.3", "page": 11, "ex": "البند 5.3: القطر الداخلي لحلقة الاحتجاز لا يقل عن 102% ولا يزيد عن 107% من قطر العينة.", "n": 25}, {"sec": "الحلقات المعدنية", "type": "اختيار", "q": "للعينات بقطر اسمي 100 مم أو أقل، أقل سماكة لحلقة الاحتجاز والقاعدة؟", "opts": ["20 مم", "6 مم", "9 مم [0.35 بوصة]", "12 مم"], "ans": 2, "clause": "5.3", "page": 11, "ex": "البند 5.3: للعينات بقطر اسمي 100 مم [4 بوصة] أو أقل، سماكة حلقة الاحتجاز والقاعدة لا تقل عن 9 مم [0.35 بوصة].", "n": 26}, {"sec": "الحلقات المعدنية", "type": "اختيار", "q": "للعينات بقطر أكبر من 100 مم، أقل سماكة للحلقة والقاعدة؟", "opts": ["25 مم", "9 مم", "12 مم [0.47 بوصة]", "15 مم"], "ans": 2, "clause": "5.3", "page": 11, "ex": "البند 5.3: للعينات بقطر أكبر من 100 مم [4 بوصة]، سماكة الحلقة والقاعدة لا تقل عن 12 مم [0.47 بوصة].", "n": 27}, {"sec": "الحلقات المعدنية", "type": "اختيار", "q": "سطح القاعدة الملامس لقاعدة تحميل الماكينة يكون مستوي بحدود؟", "opts": ["0.05 مم [0.002 بوصة]", "1 مم", "0.5 مم", "0.1 مم"], "ans": 0, "clause": "5.3", "page": 11, "ex": "البند 5.3: سطح القاعدة الملامس لقاعدة تحميل الماكينة يكون مستويًا في حدود 0.05 مم [0.002 بوصة].", "n": 28}, {"sec": "الحلقات المعدنية", "type": "اختيار", "q": "أسطح التحميل للحلقات الحاملة يُسمح فيها بـ؟", "opts": ["لا خدوش ولا أخاديد ولا نتوءات ولا انبعاجات تزيد مساحتها عن 32 مم² [0.05 بوصة²]", "أي عيب أقل من 100 مم²", "خدوش وأخاديد", "نتوءات صغيرة"], "ans": 0, "clause": "5.3", "page": 11, "ex": "البند 5.3: أسطح التحميل للحلقات ما يكونش فيها خدوش أو أخاديد أو نتوءات أو انبعاجات تزيد مساحتها عن 32 مم² [0.05 بوصة²].", "n": 29}, {"sec": "العينة", "type": "اختيار", "q": "العينات تكون أسطوانات مصنوعة وفق؟", "opts": ["C31/C31M أو C192/C192M، أو قلوب وفق C42/C42M", "C39 بس", "C617 بس", "C1231 بس"], "ans": 0, "clause": "6.1", "page": 15, "ex": "البند 6.1: العينات أسطوانات مصنوعة وفق C31/C31M أو C192/C192M، أو قلوب مأخوذة وفق C42/C42M.", "n": 30}, {"sec": "العينة", "type": "اختيار", "q": "الانخفاضات تحت المسطرة المقاسة بسلك دائري عبر أي قطر ما تزيدش عن؟", "opts": ["5 مم [0.20 بوصة]", "10 مم", "1 مم", "2 مم"], "ans": 0, "clause": "6.2", "page": 16, "ex": "البند 6.2: الانخفاضات تحت المسطرة المقاسة بسلك دائري مستدير عبر أي قطر ما تزيدش عن 5 مم [0.20 بوصة].", "n": 31}, {"sec": "العينة", "type": "اختيار", "q": "لو نهايات العينة مش مطابقة للتفاوت المسموح؟", "opts": ["ما تُختبرش إلا لو العيوب اتصححت بالنشر أو التجليخ", "تُرمى فورًا", "تُختبر بوسائد أسمك", "تُختبر كما هي"], "ans": 0, "clause": "6.2", "page": 16, "ex": "البند 6.2: لو نهايات العينة مش مطابقة للتفاوت، ما تُختبرش إلا لو العيوب اتصححت بالنشر أو التجليخ.", "n": 32}, {"sec": "الاستخدام", "type": "اختيار", "q": "الوسائد غير الملتصقة مسموح استخدامها على كام نهاية من العينة؟", "opts": ["نهاية أو الاتنين بدلًا من التغطية وفق C617/C617M", "ثلاث نهايات", "ممنوعة", "نهاية واحدة بس"], "ans": 0, "clause": "7.1", "page": 16, "ex": "البند 7.1: مسموح استخدام الوسائد غير الملتصقة على نهاية أو الاتنين بدلًا من غطاء أو أغلفة مطابقة للممارسة C617/C617M، بشرط مطابقة المتطلبات.", "n": 33}, {"sec": "الاستخدام", "type": "اختيار", "q": "في الجدول 1، لمدى مقاومة 10 إلى 40 ميجاباسكال [1500 إلى 6000 psi]، صلادة Shore A المطلوبة؟", "opts": ["50", "60", "70", "80"], "ans": 0, "clause": "Table 1", "page": 17, "ex": "الجدول 1: لمدى 10 إلى 40 ميجاباسكال [1500 إلى 6000 psi]، صلادة Shore A = 50، وبدون تأهيل، وحد أقصى 100 استخدام.", "n": 34}, {"sec": "الاستخدام", "type": "اختيار", "q": "للمدى 17 إلى 50 ميجاباسكال [2500 إلى 7000 psi]، الصلادة المطلوبة؟", "opts": ["60", "70", "80", "50"], "ans": 0, "clause": "Table 1", "page": 17, "ex": "الجدول 1: للمدى 17 إلى 50 ميجاباسكال [2500 إلى 7000 psi]، صلادة Shore A = 60، وبدون تأهيل، وحد أقصى 100 استخدام.", "n": 35}, {"sec": "الاستخدام", "type": "اختيار", "q": "للمدى 28 إلى 50 ميجاباسكال [4000 إلى 7000 psi]، الصلادة المطلوبة؟", "opts": ["70", "80", "50", "60"], "ans": 0, "clause": "Table 1", "page": 17, "ex": "الجدول 1: للمدى 28 إلى 50 ميجاباسكال [4000 إلى 7000 psi]، صلادة Shore A = 70، وبدون تأهيل، وحد أقصى 100 استخدام.", "n": 36}, {"sec": "الاستخدام", "type": "اختيار", "q": "للمدى 50 إلى 80 ميجاباسكال [7000 إلى 12000 psi]، إيه المطلوب؟", "opts": ["صلادة 70 مع تأهيل مطلوب وحد أقصى 50 استخدام", "صلادة 80 بدون تأهيل", "غير مسموح", "صلادة 50 بدون تأهيل"], "ans": 0, "clause": "Table 1", "page": 17, "ex": "الجدول 1: للمدى 50 إلى 80 ميجاباسكال [7000 إلى 12000 psi]، صلادة Shore A = 70 مع تأهيل مطلوب، وحد أقصى 50 استخدام.", "n": 37}, {"sec": "الاستخدام", "type": "اختيار", "q": "لمقاومة أكبر من 80 ميجاباسكال [12000 psi]، الوسائد غير الملتصقة؟", "opts": ["غير مسموحة", "مسموحة بحد 10 استخدامات", "مسموحة بصلادة 80", "مسموحة مع تأهيل"], "ans": 0, "clause": "Table 1", "page": 17, "ex": "الجدول 1: لمقاومة أكبر من 80 ميجاباسكال [12000 psi]، الوسائد غير مسموحة.", "n": 38}, {"sec": "الاستخدام", "type": "اختيار", "q": "اختيار الوسادة بيتم على أساس إيه؟", "opts": ["مقاومة الخرسانة المطلوبة للمرحلة المحددة من التنفيذ (زي فك الشدات أو تحرير الإجهاد المسبق، بالإضافة لمتطلبات التحقق من مقاومة الضغط المحددة)", "لون الوسادة", "سعرها", "عدد العينات"], "ans": 0, "clause": "NOTE 2", "page": 18, "ex": "الملاحظة بعد الجدول 1: اختيار الوسادة بيتم على أساس متطلب المقاومة للمرحلة المحددة من التنفيذ، اللي ممكن تشمل متطلبات لفك الشدات أو تحرير الإجهاد المسبق بالإضافة لمتطلبات التحقق.", "n": 39}, {"sec": "الاستخدام", "type": "اختيار", "q": "الوسائد اللي مش مطابقة للمتطلبات الأبعادية أو اللي تجاوزت حدود إعادة الاستخدام؟", "opts": ["تُستبدل", "تُغسل", "تُقلب", "تُستخدم بحذر"], "ans": 0, "clause": "7.2", "page": 18, "ex": "البند 7.2: تُستبدل الوسائد اللي مش مطابقة للمتطلبات الأبعادية في 5.2 أو اللي تجاوزت حدود إعادة الاستخدام في الجدول 1.", "n": 40}, {"sec": "الاستخدام", "type": "اختيار", "q": "تحميل العينة والحساب والتقرير تتم وفق؟", "opts": ["C39/C39M", "C617/C617M", "C31/C31M", "D2000"], "ans": 0, "clause": "7.3", "page": 19, "ex": "البند 7.3: إتمام تطبيق الحمل والاختبار والحساب والتقرير تتم وفق طريقة C39/C39M.", "n": 41}, {"sec": "التأهيل", "type": "اختيار", "q": "الجدول 1 بيحدد شروط تأهيل وسائد النيوبرين حسب؟", "opts": ["لون الوسادة", "عمر الخرسانة", "عدد العينات", "مقاومة الخرسانة وصلادة Shore A"], "ans": 3, "clause": "8.1", "page": 20, "ex": "البند 8.1: الجدول 1 بيحدد الشروط اللي لازم فيها وسائد النيوبرين تُؤهل تحت القسم ده حسب مقاومة الخرسانة وصلادة Shore A.", "n": 42}, {"sec": "التأهيل", "type": "اختيار", "q": "اختبارات التأهيل بتعملها مين؟", "opts": ["المالك", "الجهة الرقابية", "المقاول", "المُصنّع أو المستخدم للوسائد، والمستخدم يحتفظ بنسخة من تقرير التأهيل الساري"], "ans": 3, "clause": "8.2", "page": 21, "ex": "البند 8.2: اختبارات التأهيل بتعملها جهة التوريد أو مستخدم الوسائد، ومستخدم الوسائد يحتفظ بنسخة من تقرير اختبار التأهيل الساري لإثبات المطابقة.", "n": 43}, {"sec": "التأهيل", "type": "اختيار", "q": "مقاومة الأسطوانات المختبرة بالوسائد غير الملتصقة تُقارن بـ؟", "opts": ["أسطوانات مكعبة", "أسطوانات بدون أي معالجة", "أسطوانات مكسورة", "أسطوانات مصاحبة نهاياتها متجلخة أو مغطاة وفق C39/C39M وC617/C617M"], "ans": 3, "clause": "8.3", "page": 21, "ex": "البند 8.3: مقاومة الأسطوانات المصبوبة المختبرة بالوسائد غير الملتصقة تُقارن بمقاومة أسطوانات مصاحبة نهاياتها متجلخة أو مغطاة لاستيفاء متطلبات C39/C39M وC617/C617M.", "n": 44}, {"sec": "التأهيل", "type": "اختيار", "q": "شرط القبول في التأهيل عند مستوى ثقة 95%؟", "opts": ["لا يقل عن 100%", "لا يقل عن 90%", "لا يقل عن 105%", "متوسط المقاومة بالوسائد غير الملتصقة لا يقل عن 98% من متوسط مقاومة الأسطوانات المصاحبة"], "ans": 3, "clause": "8.4", "page": 22, "ex": "البند 8.4: للقبول، الاختبارات لازم تُثبت عند مستوى ثقة 95% (α = 0.05) إن متوسط المقاومة بالوسائد غير الملتصقة لا يقل عن 98% من متوسط مقاومة الأسطوانات المصاحبة المغطاة أو المتجلخة.", "n": 45}, {"sec": "التأهيل", "type": "اختيار", "q": "اختبارات التأهيل على الاستخدام الأول للوسادة بتتم عند؟", "opts": ["متوسط المستوى بس", "أي مستوى", "أعلى مستوى مقاومة بس", "أعلى وأقل مستوى مقاومة متوقع لتحديد مدى مقاومة مقبول"], "ans": 3, "clause": "8.4.1", "page": 23, "ex": "البند 8.4.1: اختبارات التأهيل تُعمل عند الاستخدام الأول للوسادة عند أعلى وأقل مستويات المقاومة المتوقعة لتحديد مدى مقاومة الأسطوانات المقبول.", "n": 46}, {"sec": "التأهيل", "type": "اختيار", "q": "في التطبيق العملي، الأسطوانات الفردية ما يكونش فيها مقاومة تزيد أكثر من 10% عن المستوى الأعلى أو تقل أكثر من 10% عن المستوى الأدنى؟", "opts": ["لا، بدون حدود", "آه، بحد 50%", "فقط في القلوب", "آه، ده الشرط"], "ans": 3, "clause": "8.4.1", "page": 23, "ex": "البند 8.4.1: عمليًا، الأسطوانات الفردية ما يكونش فيها مقاومة تزيد أكثر من 10% عن المستوى الأعلى ولا تقل أكثر من 10% عن المستوى الأدنى.", "n": 47}, {"sec": "التأهيل", "type": "اختيار", "q": "لما الاختبارات تعمل لتحديد عدد استخدامات مسموح أكبر من الجدول 1، الاستخدامات اللي تُحسب هي اللي في حدود؟", "opts": ["5 ميجاباسكال", "20 ميجاباسكال", "بدون حد", "14 ميجاباسكال [2000 psi] من أعلى مستوى مقاومة مطلوب تأهيله"], "ans": 3, "clause": "8.4.2", "page": 24, "ex": "البند 8.4.2: لما تُعمل اختبارات لتحديد عدد استخدامات مسموح أكبر من الجدول 1، تُحسب فقط الاختبارات أو الاستخدامات اللي في حدود 14 ميجاباسكال [2000 psi] من أعلى مستوى مقاومة مطلوب تأهيله.", "n": 48}, {"sec": "التأهيل", "type": "اختيار", "q": "في تحضير العينات للتأهيل، كل زوج أسطوانات بيتكون إزاي؟", "opts": ["الاتنين بالوسائد", "الاتنين متجلختين", "الاتنين بدون معالجة", "أسطوانة تُختبر بعد التجليخ أو التغطية وفق 8.3، والتانية تُختبر بنظام الوسائد غير الملتصقة"], "ans": 3, "clause": "8.5.1", "page": 25, "ex": "البند 8.5.1: أزواج الأسطوانات تُصنع من نفس عينة الخرسانة وتُعالج بأقرب ما يمكن للتشابه: أسطوانة من كل زوج تُختبر بعد التجليخ أو التغطية وفق 8.3 والتانية بنظام الوسائد غير الملتصقة.", "n": 49}, {"sec": "التأهيل", "type": "اختيار", "q": "أقل عدد أزواج أسطوانات مطلوب عند أعلى وأقل مستوى مقاومة؟", "opts": ["20 زوج", "30 زوج", "5 أزواج", "10 أزواج"], "ans": 3, "clause": "8.5.2", "page": 26, "ex": "البند 8.5.2: أقل عدد 10 أزواج من الأسطوانات عند أعلى وأقل مستوى مقاومة مطلوب أو متوقع.", "n": 50}, {"sec": "التأهيل", "type": "اختيار", "q": "تعريف \"مستوى المقاومة\" في البند 8.5.2؟", "opts": ["أعلى مقاومة مسجلة", "أقل مقاومة مسجلة", "مقاومة أسطوانة واحدة", "متوسط مقاومة 20 أسطوانة أو أكثر اللي مقاومتهم في مدى 7 ميجاباسكال [1000 psi]"], "ans": 3, "clause": "8.5.2", "page": 26, "ex": "البند 8.5.2: مستوى المقاومة هو متوسط مقاومة 20 أسطوانة أو أكثر اللي مقاومتهم في مدى 7 ميجاباسكال [1000 psi].", "n": 51}, {"sec": "الحساب", "type": "اختيار", "q": "في الحساب، فرق المقاومة لكل زوج =؟", "opts": ["Di = xpi + xsi", "Di = xsi / xpi", "Di = xpi × xsi", "Di = xpi − xsi"], "ans": 3, "clause": "9.1", "page": 28, "ex": "البند 9.1: لكل مستوى مقاومة يُحسب فرق المقاومة لكل زوج: Di = xpi − xsi، مع حساب متوسط مقاومة الأسطوانات بالأغطية المرجعية ومتوسط مقاومة الأسطوانات بالوسائد غير الملتصقة.", "n": 52}, {"sec": "الحساب", "type": "اختيار", "q": "بعد حساب الفروق، الخطوة التالية؟", "opts": ["حساب الوسيط", "رسم بياني", "تكرار الاختبار", "حساب متوسط الفرق والانحراف المعياري للفرق لكل مستوى مقاومة"], "ans": 3, "clause": "9.2", "page": 30, "ex": "البند 9.2: يُحسب متوسط الفرق والانحراف المعياري للفرق لكل مستوى مقاومة.", "n": 53}, {"sec": "ملاحظات", "type": "اختيار", "q": "من الكلمات المفتاحية للممارسة؟", "opts": ["sieve، grading", "relative density", "sampling", "cap، compressive strength، concrete، elastomeric، neoprene، pad cap، rubber، unbonded cap"], "ans": 3, "clause": "10.1", "page": 32, "ex": "البند 10.1 (الكلمات المفتاحية): cap، compressive strength، concrete، concrete test، elastomeric، neoprene، pad cap، rubber، unbonded cap.", "n": 54}, {"sec": "النطاق", "type": "صح/خطأ", "q": "الوسائد غير الملتصقة مسموحة لاختبارات القبول لخرسانة مقاومتها 5 ميجاباسكال.", "opts": ["صح", "خطأ"], "ans": 1, "clause": "1.2", "page": 2, "ex": "البند 1.2: ممنوعة تحت 10 ميجاباسكال.", "n": 55}, {"sec": "المواد والوسائد", "type": "صح/خطأ", "q": "سماكة الوسادة المطلوبة 25 مم.", "opts": ["صح", "خطأ"], "ans": 1, "clause": "5.2.1", "page": 8, "ex": "البند 5.2.1: السماكة 13 مم ± 2 مم، و25 مم هي ارتفاع حلقة الاحتجاز في 5.3.", "n": 56}, {"sec": "التأهيل", "type": "صح/خطأ", "q": "شرط القبول في التأهيل إن المتوسط بالوسائد لا يقل عن 98% من متوسط الأسطوانات المصاحبة عند مستوى ثقة 95%.", "opts": ["صح", "خطأ"], "ans": 0, "clause": "8.4", "page": 22, "ex": "البند 8.4: ده شرط القبول بالظبط.", "n": 57}, {"sec": "الحلقات المعدنية", "type": "صح/خطأ", "q": "القطر الداخلي لحلقة الاحتجاز ممكن يكون 90% من قطر العينة.", "opts": ["صح", "خطأ"], "ans": 1, "clause": "5.3", "page": 11, "ex": "البند 5.3: لا يقل عن 102% ولا يزيد عن 107% من قطر العينة.", "n": 58}];
+var SECTIONS = ["النطاق", "المراجع", "المبدأ", "المواد والوسائد", "الحلقات المعدنية", "العينة", "الاستخدام", "التأهيل", "الحساب", "ملاحظات"];
+var CL = (function(){ var s={}; DATA.forEach(function(q){ s[q.clause]=1; }); return Object.keys(s).length; })();
+document.getElementById('stTotal').textContent = DATA.length;
+document.getElementById('stClauses').textContent = CL;
+document.getElementById('secList').innerHTML = SECTIONS.map(function(sec){
+  var n = DATA.filter(function(q){return q.sec===sec;}).length;
+  return '<div class="sec-row"><span>'+sec+'</span><b>'+n+' سؤال</b></div>';
+}).join('');
+
+var list = [], idx = 0, answers = [], order = [];
+
+function startQuiz(pool){
+  list = pool && pool.length ? pool.slice() : DATA.slice();
+  idx = 0; answers = list.map(function(){ return null; });
+  document.getElementById('startView').classList.add('hide');
+  document.getElementById('resultView').classList.add('hide');
+  document.getElementById('reviewBox').classList.add('hide');
+  document.getElementById('quizView').classList.remove('hide');
+  window.scrollTo(0,0);
+  renderQ();
+}
+
+function renderQ(){
+  var q = list[idx];
+  document.getElementById('progBar').style.width = Math.round((idx/list.length)*100) + '%';
+  document.getElementById('qCounter').textContent = 'سؤال ' + (idx+1) + ' من ' + list.length;
+  document.getElementById('qType').textContent = q.type;
+  document.getElementById('qText').textContent = q.q;
+  var body = document.getElementById('qBody');
+  var fb = document.getElementById('fb');
+  fb.className = 'feedback'; fb.innerHTML = '';
+  var nb = document.getElementById('nextBtn');
+  nb.style.display = 'none';
+  nb.textContent = (idx === list.length-1) ? 'اعرض النتيجة' : 'السؤال اللي بعده';
+  if (q.type === 'توصيل') {
+    body.innerHTML = '<div class="mt-hint">اختار من القايمة اللي جنب كل بند الإجابة اللي تناسبه</div>'
+      + q.pairs.map(function(p, i){
+          return '<div class="mt-row"><span class="mt-l">' + p[0] + '</span>'
+            + '<select class="mt-s" data-i="' + i + '"><option value="">اختار…</option>'
+            + q.rights.map(function(r, k){ return '<option value="' + k + '">' + r + '</option>'; }).join('')
+            + '</select></div>';
+        }).join('')
+      + '<button class="btn small" id="confBtn" onclick="submitMatch()">تأكيد الإجابة</button>';
+  } else if (q.type === 'إكمال رقم') {
+    body.innerHTML = '<input class="num-in" id="numIn" type="text" inputmode="decimal" placeholder="اكتب الرقم" autocomplete="off">'
+      + '<button class="btn small" id="confBtn" onclick="submitNum()">تأكيد</button>';
+    var el = document.getElementById('numIn');
+    el.addEventListener('keydown', function(e){ if(e.key === 'Enter') submitNum(); });
+  } else {
+    body.innerHTML = q.opts.map(function(op, i){
+      return '<button class="opt" data-i="'+i+'" onclick="choose('+i+')"><span class="k">'+ (i+1) +'</span><span>'+op+'</span></button>';
+    }).join('');
+  }
+  window.scrollTo(0,0);
+}
+
+function numEq(a, b){
+  var x = parseFloat(String(a).replace(/[٠-٩]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).replace(/[^0-9.]/g,''));
+  var y = parseFloat(String(b).replace(/[^0-9.]/g,''));
+  if (isNaN(x) || isNaN(y)) return String(a).trim() === String(b).trim();
+  return Math.abs(x - y) < 0.0001;
+}
+
+function submitNum(){
+  var v = document.getElementById('numIn').value;
+  if (!v.trim()) return;
+  answers[idx] = {given: v, ok: numEq(v, list[idx].ans)};
+  reveal();
+}
+
+function choose(i){
+  if (answers[idx]) return;
+  answers[idx] = {given: i, ok: (i === list[idx].ans)};
+  document.querySelectorAll('.opt').forEach(function(b, k){
+    b.disabled = true;
+    if (k === list[idx].ans) b.classList.add('ok');
+    else if (k === i) b.classList.add('bad');
+  });
+  reveal();
+}
+
+var PDF='../C1231-Mo.elkasaby%20-%D9%85%D8%AA%D8%B1%D8%AC%D9%85.pdf';
+function srcLink(q){
+  return '<a class="src" href="'+PDF+'#page='+q.page+'" target="_blank" rel="noopener" title="افتح المواصفة عند صفحة '+q.page+'"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-inline-end:.25rem"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>البند '+q.clause+' · صفحة '+q.page+'</a>';
+}
+function reveal(){
+  var q = list[idx], a = answers[idx];
+  var fb = document.getElementById('fb');
+  var right = (q.type === 'إكمال رقم') ? q.ans
+    : (q.type === 'توصيل' ? q.pairs.map(function(p){ return p[0] + ' ← ' + p[1]; }).join(' · ')
+    : q.opts[q.ans]);
+  fb.className = 'feedback show ' + (a.ok ? 'good' : 'bad');
+  fb.innerHTML = (a.ok ? '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-inline-end:.25rem"><path d="M20 6L9 17l-5-5"/></svg>صح. ' : '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-inline-end:.25rem"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>الإجابة الصح: <b>' + right + '</b>. ')
+    + q.ex
+    + srcLink(q);
+  var nb = document.getElementById('nextBtn');
+  nb.style.display = 'block';
+  if (window.matchMedia('(max-width:520px)').matches){
+    setTimeout(function(){
+      var bar = nb.getBoundingClientRect().height + 18;
+      var r = fb.getBoundingClientRect();
+      var over = r.bottom - (window.innerHeight - bar);
+      if (over > 0) window.scrollBy(0, over);
+    }, 80);
+  }
+}
+
+
+function submitMatch(){
+  var q = list[idx];
+  var sels = document.querySelectorAll('.mt-s');
+  var given = [];
+  for (var i = 0; i < sels.length; i++){
+    if (sels[i].value === '') return;
+    given.push(parseInt(sels[i].value, 10));
+  }
+  var ok = true;
+  for (var j = 0; j < given.length; j++){ if (given[j] !== q.key[j]) ok = false; }
+  answers[idx] = {given: given, ok: ok};
+  for (var k = 0; k < sels.length; k++){
+    sels[k].disabled = true;
+    sels[k].classList.add(given[k] === q.key[k] ? 'ok' : 'bad');
+  }
+  reveal();
+}
+
+function nextQ(){
+  if (idx < list.length - 1) { idx++; renderQ(); }
+  else showResult();
+}
+
+function showResult(){
+  document.getElementById('quizView').classList.add('hide');
+  document.getElementById('resultView').classList.remove('hide');
+  var right = answers.filter(function(a){ return a && a.ok; }).length;
+  var pct = Math.round((right / list.length) * 100);
+  document.getElementById('scorePct').textContent = pct + '%';
+  document.getElementById('scoreLine').textContent = right + ' صح من ' + list.length + ' سؤال';
+  document.getElementById('scoreBar').style.width = pct + '%';
+  var wrong = answers.filter(function(a){ return a && !a.ok; }).length;
+  document.getElementById('revBtn').style.display = wrong ? 'block' : 'none';
+  document.getElementById('retryBtn').style.display = wrong ? 'block' : 'none';
+  document.getElementById('secScore').innerHTML = SECTIONS.map(function(sec){
+    var qs = list.map(function(q,i){ return {q:q, a:answers[i]}; }).filter(function(o){ return o.q.sec === sec; });
+    if (!qs.length) return '';
+    var ok = qs.filter(function(o){ return o.a && o.a.ok; }).length;
+    return '<div class="sec-row"><span>' + sec + '</span><b>' + ok + '/' + qs.length + '</b></div>';
+  }).join('');
+  window.scrollTo(0,0);
+}
+
+function reviewWrong(){
+  var box = document.getElementById('reviewBox');
+  var rows = list.map(function(q,i){ return {q:q, a:answers[i]}; }).filter(function(o){ return o.a && !o.a.ok; });
+  box.innerHTML = '<h3 style="font-size:.95rem;font-weight:900;margin-bottom:.5rem">مراجعة الأخطاء (' + rows.length + ')</h3>'
+    + rows.map(function(o){
+        var q = o.q;
+        var right = (q.type === 'إكمال رقم') ? q.ans
+          : (q.type === 'توصيل' ? q.pairs.map(function(p){ return p[0] + ' ← ' + p[1]; }).join(' · ')
+          : q.opts[q.ans]);
+        var mine = (q.type === 'إكمال رقم') ? o.a.given
+          : (q.type === 'توصيل' ? o.a.given.map(function(g, i){ return q.pairs[i][0] + ' ← ' + (q.rights[g] || '—'); }).join(' · ')
+          : (q.opts[o.a.given] || '—'));
+        return '<div class="rev"><div class="qn">سؤال ' + q.n + ' · ' + q.sec + '</div>'
+          + '<div class="qt">' + q.q + '</div>'
+          + '<div class="ya">إجابتك: ' + mine + '</div>'
+          + '<div class="ca">الصح: ' + right + '</div>'
+          + '<div class="meta">' + srcLink(q) + '</div>'
+          + '<div class="ex">' + q.ex + '</div></div>';
+      }).join('');
+  box.classList.remove('hide');
+  box.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function retryWrong(){
+  var pool = list.filter(function(q,i){ return answers[i] && !answers[i].ok; });
+  if (pool.length) startQuiz(pool);
+}
+
+function restartAll(){ startQuiz(null); }
+
+window.__quiz = {startQuiz:startQuiz, choose:choose, nextQ:nextQ, submitNum:submitNum, list:function(){return list;}, answers:function(){return answers;}};
+</script>
+</body>
+</html>

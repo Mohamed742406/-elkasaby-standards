@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>اختبر نفسك — ASTM C989/C989M | منصة القصبي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#f8fafc;color:#1f2937;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+.wrap{max-width:32rem;margin:0 auto;padding:1rem}
+.top{display:flex;align-items:center;gap:.6rem;padding:.9rem 0 .6rem}
+.top a{color:#1E3A8A;text-decoration:none;font-weight:800;font-size:.82rem}
+.badge{background:#eff6ff;color:#1E3A8A;font-size:.68rem;font-weight:800;padding:.2rem .55rem;border-radius:.5rem;margin-right:auto;font-family:monospace;direction:ltr}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:1rem;padding:1.1rem;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:1rem}
+h1{font-size:1.15rem;font-weight:900;color:#111827;line-height:1.5;margin-bottom:.35rem}
+.sub{font-size:.8rem;color:#6b7280;line-height:1.7}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:1rem 0}
+.stat{background:#f9fafb;border:1px solid #eef2f7;border-radius:.75rem;padding:.6rem .4rem;text-align:center}
+.stat b{display:block;font-size:1.1rem;color:#1E3A8A;font-weight:900}
+.stat span{font-size:.66rem;color:#6b7280}
+.btn{display:block;width:100%;background:#1E3A8A;color:#fff;border:0;border-radius:.8rem;padding:.9rem;font-family:inherit;font-weight:800;font-size:.95rem;cursor:pointer}
+.btn.ghost{background:transparent;color:#1E3A8A;border:2px solid #1E3A8A;margin-top:.6rem}
+.btn.small{padding:.6rem;font-size:.85rem}
+.sec-list{display:flex;flex-direction:column;gap:.4rem;margin-top:.9rem}
+.sec-row{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;padding:.45rem .6rem;background:#f9fafb;border-radius:.6rem}
+.sec-row b{color:#1E3A8A}
+/* question screen */
+.prog{height:.45rem;background:#e5e7eb;border-radius:9999px;overflow:hidden;margin:.2rem 0 .9rem}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#1E3A8A,#3b82f6);border-radius:9999px;transition:width .25s}
+.qmeta{display:flex;justify-content:space-between;font-size:.7rem;color:#6b7280;margin-bottom:.7rem}
+.qmeta .chip{background:#eff6ff;color:#1E3A8A;font-weight:800;padding:.15rem .55rem;border-radius:.45rem}
+.qtext{font-size:1rem;font-weight:800;line-height:1.8;color:#111827;margin-bottom:1rem}
+.opt{display:flex;align-items:flex-start;gap:.6rem;width:100%;text-align:right;background:#fff;border:2px solid #e5e7eb;border-radius:.8rem;padding:.8rem .9rem;margin-bottom:.6rem;font-family:inherit;font-size:.88rem;font-weight:600;color:#374151;cursor:pointer;line-height:1.7;transition:.15s}
+.opt .k{flex-shrink:0;width:1.5rem;height:1.5rem;border-radius:50%;background:#f3f4f6;color:#6b7280;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800}
+.opt.sel{border-color:#1E3A8A;background:#eff6ff}
+.opt.sel .k{background:#1E3A8A;color:#fff}
+.opt.ok{border-color:#16a34a;background:#f0fdf4}
+.opt.ok .k{background:#16a34a;color:#fff}
+.opt.bad{border-color:#dc2626;background:#fef2f2}
+.opt.bad .k{background:#dc2626;color:#fff}
+.num-in{width:100%;border:2px solid #e5e7eb;border-radius:.8rem;padding:.85rem;font-family:inherit;font-size:1rem;font-weight:800;text-align:center;outline:none;margin-bottom:.6rem}
+.num-in:focus{border-color:#1E3A8A}
+.feedback{margin-top:.4rem;border-radius:.8rem;padding:.8rem .9rem;font-size:.8rem;line-height:1.8;display:none}
+.feedback.show{display:block}
+.feedback.good{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534}
+.feedback.bad{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
+.feedback .src,.rev .meta a{display:inline-flex;align-items:center;gap:.25rem;margin-top:.4rem;font-size:.72rem;font-weight:800;color:#1E3A8A;text-decoration:none;background:#eff6ff;border:1px solid #bfdbfe;border-radius:.45rem;padding:.2rem .55rem}
+.feedback .src:active,.rev .meta a:active{background:#dbeafe}
+/* result */
+.score{text-align:center;padding:.6rem 0 .4rem}
+.score b{display:block;font-size:2.6rem;font-weight:900;color:#1E3A8A;line-height:1.2}
+.score span{font-size:.8rem;color:#6b7280}
+.bar{height:.6rem;background:#e5e7eb;border-radius:9999px;overflow:hidden;margin:.8rem 0}
+.bar i{display:block;height:100%;background:#16a34a}
+.rev{border-top:1px solid #f3f4f6;padding:.8rem 0;font-size:.82rem;line-height:1.8}
+.rev .qn{font-weight:900;color:#dc2626;font-size:.72rem}
+.rev .qt{font-weight:700;margin:.2rem 0 .35rem}
+.rev .ya{color:#dc2626}
+.rev .ca{color:#16a34a;font-weight:800}
+.rev .meta{font-size:.7rem;color:#6b7280;margin-top:.25rem}
+.rev .ex{font-size:.74rem;color:#4b5563;margin-top:.2rem}
+.hide{display:none!important}
+
+/* ===== ثيم موحّد: سؤال بنمط A (كروت واضحة) + نتيجة بنمط B (شريط كحلي + عمودين) ===== */
+body{background:#f1f5f9}
+.wrap{max-width:34rem}
+.card{border-radius:1.25rem;border:1px solid #dbe3ee;box-shadow:0 6px 24px rgba(30,58,138,.08)}
+.qtext{font-size:1.22rem;line-height:1.9;font-weight:900;color:#0f172a}
+.opt{border-width:2px;border-radius:1rem;padding:1rem 1.05rem;font-size:.98rem;font-weight:700;border-color:#e2e8f0;background:#fff}
+.opt .k{width:1.9rem;height:1.9rem;font-size:.85rem;background:#eef2ff;color:#1E3A8A}
+.opt.ok{background:#dcfce7;border-color:#16a34a;color:#14532d;box-shadow:0 0 0 3px rgba(22,163,74,.15)}
+.opt.ok .k{background:#16a34a;color:#fff}
+.opt.bad{background:#fee2e2;border-color:#dc2626;color:#7f1d1d;box-shadow:0 0 0 3px rgba(220,38,38,.15)}
+.opt.bad .k{background:#dc2626;color:#fff}
+.feedback{border-radius:1rem;font-size:.92rem;line-height:1.9;padding:1rem}
+.feedback.bad{background:#fef2f2;border:1.5px solid #fecaca;color:#7f1d1d}
+.feedback.good{background:#f0fdf4;border:1.5px solid #bbf7d0;color:#14532d}
+.feedback .src{font-size:.8rem;padding:.3rem .7rem}
+.rev{border-inline-start:5px solid #dc2626;border-radius:.9rem;background:#fff;padding:1rem;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+.rev .qn{font-size:.8rem;color:#b91c1c}
+.rev .ca{color:#15803d;font-weight:800}
+.rev .ya{color:#b91c1c;font-weight:700}
+#resultView .card{border:1px solid #cbd5e1;border-inline-start:6px solid #1E3A8A;border-radius:.85rem;box-shadow:none}
+#resultView .score{background:#1E3A8A;color:#fff;border-radius:.8rem;padding:1.1rem;margin:-1.1rem -1.1rem 1rem;display:flex;align-items:baseline;gap:.6rem;justify-content:center}
+#resultView .score b{color:#fff;font-size:3.4rem;line-height:1}
+#resultView .score span{color:#dbeafe;font-size:.85rem}
+#resultView .bar{background:#e2e8f0}
+#resultView .bar i{background:#22c55e}
+#secScore{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+#secScore .sec-row{background:#f8fafc;border:1px solid #e2e8f0;border-inline-start:4px solid #1E3A8A}
+
+
+.mt-hint{font-size:.74rem;color:#6b7280;margin-bottom:.7rem;line-height:1.6}
+.mt-row{display:flex;align-items:center;gap:.5rem;margin-bottom:.55rem}
+.mt-l{flex:1;font-size:.82rem;font-weight:700;color:#1f2937;line-height:1.6}
+.mt-s{flex:1;min-width:0;font-family:inherit;font-size:.78rem;font-weight:700;color:#1f2937;background:#fff;
+      border:2px solid #e5e7eb;border-radius:.6rem;padding:.55rem .45rem;outline:none}
+.mt-s:focus{border-color:#1E3A8A}
+.mt-s.ok{border-color:#16a34a;background:#f0fdf4;color:#166534}
+.mt-s.bad{border-color:#dc2626;background:#fef2f2;color:#991b1b}
+
+/* ── السؤال بعرض الشاشة على الفون ── */
+#quizView{display:flex;flex-direction:column}
+#quizView .card{display:flex;flex-direction:column}
+@media (max-width:520px){
+  .wrap{padding:.7rem .8rem 1.1rem}
+  #quizView{min-height:calc(100vh - 122px);justify-content:center;gap:.5rem}
+  #quizView .card{min-height:80vh;width:100%;padding:1.05rem 1rem 1.15rem;margin-bottom:0;justify-content:flex-start}
+  #fb:not(:empty){margin-bottom:3.4rem}
+  .qtext{font-size:1.16rem;line-height:1.95;margin-bottom:1.05rem}
+  .opt{padding:1.05rem .9rem;margin-bottom:.35rem;font-size:.97rem;line-height:1.75;gap:.7rem;align-items:center}
+  .opt .k{width:1.95rem;height:1.95rem;font-size:.92rem}
+  #qBody{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-evenly;gap:.15rem}
+  #nextBtn,.btn.small{padding:1rem;font-size:1rem;min-height:3.3rem}
+  #quizView #nextBtn{position:sticky;bottom:.5rem;box-shadow:0 8px 20px rgba(30,58,138,.28);z-index:6}
+  .btn{min-height:3.3rem;font-size:1rem;padding:1rem}
+  .mt-row{margin-bottom:.7rem}
+  .mt-l{font-size:.92rem}
+  .mt-s{padding:.75rem .5rem;font-size:.9rem}
+  .num-in{padding:1rem;font-size:1.1rem}
+}
+
+.feedback .src{display:flex!important;width:fit-content;margin-top:.5rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="../index.html">← المنصة</a>
+    <span class="badge">ASTM C989/C989M</span>
+  </div>
+
+  <!-- START -->
+  <div id="startView">
+    <div class="card">
+      <h1>اختبر نفسك — أسمنت الخبث (Slag Cement) المستخدم في الخرسانة والمونة</h1>
+      <p class="sub">٣٠ سؤال على كل بنود دليل ASTM C989/C989M (٤٧ صفحة). كل سؤال مربوط ببنده ورقم صفحته، وكل إجابة معاها شرح سطر واحد من النص.</p>
+      <div class="stats">
+        <div class="stat"><b id="stTotal">39</b><span>سؤال</span></div>
+        <div class="stat"><b id="stClauses">0</b><span>بند</span></div>
+        <div class="stat"><b>٤٧</b><span>صفحة</span></div>
+      </div>
+      <button class="btn" onclick="startQuiz()">ابدأ الأسئلة</button>
+      <div class="sec-list" id="secList"></div>
+    </div>
+  </div>
+
+  <!-- QUESTION -->
+  <div id="quizView" class="hide">
+    <div class="prog"><i id="progBar" style="width:0%"></i></div>
+    <div class="qmeta"><span id="qCounter">سؤال 1 من 39</span><span class="chip" id="qType">اختيار</span></div>
+    <div class="card">
+      <div class="qtext" id="qText"></div>
+      <div id="qBody"></div>
+      <div class="feedback" id="fb"></div>
+      <button class="btn small" id="nextBtn" style="margin-top:.8rem;display:none" onclick="nextQ()">السؤال اللي بعده</button>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="resultView" class="hide">
+    <div class="card">
+      <div class="score"><b id="scorePct">0%</b><span id="scoreLine"></span></div>
+      <div class="bar"><i id="scoreBar" style="width:0%"></i></div>
+      <div class="sec-list" id="secScore"></div>
+      <button class="btn" style="margin-top:1rem" onclick="reviewWrong()" id="revBtn">راجع أخطاءك</button>
+      <button class="btn ghost" onclick="retryWrong()" id="retryBtn">أعد الأسئلة الغلط بس</button>
+      <button class="btn ghost" onclick="restartAll()">من الأول</button>
+    </div>
+    <div id="reviewBox" class="card hide"></div>
+  </div>
+</div>
+
+<script>
+var DATA = [{"n": 1, "sec": "النطاق والمراجع", "type": "اختيار", "q": "المواصفة دي بتغطي إيه؟", "opts": ["الإضافات الكيميائية", "أسمنت الخبث (slag cement) للاستخدام كمادة أسمنتية في الخرسانة والمونة", "الأسمنت البورتالندي العادي", "ركام الخرسانة"], "ans": 1, "clause": "1.1", "page": 2, "ex": "بند 1.1: المواصفة بتغطي أسمنت الخبث للاستخدام كمادة أسمنتية في الخرسانة والمونة."}, {"n": 2, "sec": "النطاق والمراجع", "type": "اختيار", "q": "تعريفات المصطلحات ترجع لأي مواصفة؟", "opts": ["C114", "C125", "C150", "C595"], "ans": 1, "clause": "3.1", "page": 6, "ex": "بند 3.1: الرجوع لمواصفة المصطلحات C125."}, {"n": 3, "sec": "النطاق والمراجع", "type": "اختيار", "q": "درجة أسمنت الخبث بتتحدد على أساس إيه؟", "opts": ["نسبة الجير", "الأداء في اختبار نشاط الخبث (slag activity test)", "اللون", "النعومة بس"], "ans": 1, "clause": "4.1", "page": 6, "ex": "بند 4.1: التصنيف بالأداء في اختبار نشاط الخبث إلى ثلاث درجات: 80 و100 و120."}, {"n": 4, "sec": "النطاق والمراجع", "type": "اختيار", "q": "مين اللي بيحدد درجة أسمنت الخبث المطلوبة؟", "opts": ["المقاول", "المشتري", "المصنع", "المعمل"], "ans": 1, "clause": "5.1", "page": 6, "ex": "بند 5.1: المشتري يحدد الدرجة المطلوبة والبيانات الكيميائية أو الفيزيائية الاختيارية المطلوب الإبلاغ عنها."}, {"n": 5, "sec": "المتطلبات", "type": "اختيار", "q": "إضافة كبريتات الكالسيوم لأسمنت الخبث مسموحة بشرط إيه؟", "opts": ["ممنوعة تمامًا", "إثبات عدم حدوث تمدد في الماء يزيد على 0.020% عند 14 يوم بطريقة C1038", "موافقة المقاول", "أي كمية بدون شرط"], "ans": 1, "clause": "6.1.1", "page": 7, "ex": "بند 6.1.1: يُسمح بإضافة كبريتات الكالسيوم لو ثبت بطريقة C1038/C1038M إن التمدد في الماء ما يزيدش على 0.020% عند 14 يوم."}, {"n": 6, "sec": "المتطلبات", "type": "إكمال رقم", "q": "نسبة أسمنت الخبث في خليط الاختبار لتمدد الكبريتات (٪ من كتلة الأسمنت البورتالندي المستبدلة)؟", "opts": [], "ans": "50", "clause": "6.1.1", "page": 7, "ex": "بند 6.1.1: في خليط الاختبار يُستبدل 50% من كتلة الأسمنت البورتالندي بكتلة مساوية من أسمنت الخبث."}, {"n": 7, "sec": "المتطلبات", "type": "اختيار", "q": "إضافات التصنيع (processing additions) بتخضع لأي مواصفة؟", "opts": ["C114", "C465", "C595", "C150"], "ans": 1, "clause": "6.1.2", "page": 8, "ex": "بند 6.1.2: الكمية القصوى لإضافات التصنيع تُطابق متطلبات C465 عند الاختبار بخليط 50% خبث و50% بورتالندي بالكتلة."}, {"n": 8, "sec": "المتطلبات", "type": "اختيار", "q": "المتطلبات الكيميائية موجودة في أي جدول؟", "opts": ["الجدول 4", "الجدول 2", "الجدول 1", "الجدول 3"], "ans": 1, "clause": "7.1", "page": 8, "ex": "بند 7.1: المتطلبات الكيميائية حسب الجدول 2."}, {"n": 9, "sec": "المتطلبات", "type": "اختيار", "q": "المتطلبات الفيزيائية موجودة في أي جدول؟", "opts": ["الجدول 3", "الجدول 4", "الجدول 1", "الجدول 2"], "ans": 2, "clause": "8.1", "page": 10, "ex": "بند 8.1: المتطلبات الفيزيائية حسب الجدول 1."}, {"n": 10, "sec": "أخذ العينات", "type": "اختيار", "q": "العينات العشوائية بتتاخد بحيث ما تمثلش أكتر من كام من المادة؟", "opts": ["500 طن", "115 كجم", "115 ميجاجرام (125 طن)", "10 أطنان"], "ans": 2, "clause": "9.2", "page": 12, "ex": "بند 9.2: عينات عشوائية بحيث ما تمثلش العينة الواحدة أكثر من 115 ميجاجرام (125 طن)."}, {"n": 11, "sec": "أخذ العينات", "type": "إكمال رقم", "q": "أقل وزن للجزء الواحد المأخوذ من عربات القطار أو الشاحنات (كجم)؟", "opts": [], "ans": "2", "clause": "9.2", "page": 12, "ex": "بند 9.2: على الأقل جزئين منفصلين وزن كل واحد 2 كجم (5 رطل) وتخلط جيدًا للحصول على عينة الاختبار."}, {"n": 12, "sec": "اختبار النشاط", "type": "اختيار", "q": "نشاط الخبث بيتقيّم إزاي؟", "opts": ["باللون", "بزمن الشك", "بمقاومة الضغط لمونة أسمنت بورتالندي ومونة خليط 50% خبث + 50% بورتالندي بنفس الكتلة", "بالنعومة"], "ans": 2, "clause": "10.1.1", "page": 14, "ex": "بند 10.1.1: تقييم نشاط الخبث بمقارنة مقاومة الضغط لمونة بورتالندي مع مونة خليط 50% خبث و50% بورتالندي بالكتلة."}, {"n": 13, "sec": "اختبار النشاط", "type": "اختيار", "q": "الأسمنت المرجعي المستخدم في اختبار النشاط؟", "opts": ["أسمنت مقاوم للكبريتات", "أسمنت أبيض", "أسمنت مرجعي من CCRL مطابق لـC150 Type I أو II", "أي أسمنت بورتالندي متاح"], "ans": 2, "clause": "10.1.2", "page": 15, "ex": "بند 10.1.2: الأسمنت المرجعي من CCRL مطابق لمتطلبات C150/C150M Type I أو Type II مع شروط إضافية للقلويات والمقاومة."}, {"n": 14, "sec": "اختبار النشاط", "type": "اختيار", "q": "المونة بتتجهز وفق أي طريقة، وبانسياب كام؟", "opts": ["C1437 بانسياب 100%", "C185 بانسياب 120%", "C109/C109M مع مياه كافية لانسياب من 105 إلى 115%", "C305 بانسياب 110%"], "ans": 2, "clause": "10.1.2", "page": 18, "ex": "بند 10.1.2: تجهيز المونة وفق C109/C109M مع مياه كافية لانسياب من 105 إلى 115% حسب C1437."}, {"n": 15, "sec": "اختبار النشاط", "type": "اختيار", "q": "كل قد إيه بيتعمل خلطة أسمنت مرجعي؟", "opts": ["كل ساعة", "مرة واحدة بس", "كل يوم بيتعمل فيه خلطة خبث مرجعي لحد 5 خلطات على الأقل، وبعدها مرة أسبوعيًا على الأقل", "كل شهر"], "ans": 2, "clause": "10.1.2.1", "page": 19, "ex": "بند 10.1.2.1: خلطة مرجعية كل يوم لحد ما يتم 5 خلطات على الأقل، وبعدها مرة أسبوعيًا على الأقل."}, {"n": 16, "sec": "اختبار النشاط", "type": "اختيار", "q": "أعمار الاختبار المطلوبة؟", "opts": ["7 و28 يوم", "3 و7 أيام", "1 و3 و28 يوم", "28 و90 يوم"], "ans": 0, "clause": "10.1.3", "page": 19, "ex": "بند 10.1.3: تعيين مقاومة الضغط عند 7 و28 يوم وفق C109/C109M."}, {"n": 17, "sec": "اختبار النشاط", "type": "اختيار", "q": "معامل نشاط الخبث بيتحسب إزاي؟", "opts": ["(مقاومة مونة الخبث والمرجعي ÷ مقاومة مونة الأسمنت المرجعي) × 100", "مقاومة الخبث × 100", "الفرق بين المقاومتين", "مقاومة المرجعي ÷ مقاومة الخبث"], "ans": 0, "clause": "10.1.4", "page": 20, "ex": "بند 10.1.4: معامل النشاط % = SP ÷ P × 100 عند الأعمار المحددة."}, {"n": 18, "sec": "اختبار النشاط", "type": "اختيار", "q": "من بيانات التقرير المطلوبة في اختبار النشاط؟", "opts": ["المقاومة عند 7 و28 يوم لمونة الخبث والمرجعي والقلويات الكلية للأسمنت المرجعي", "سعر الأسمنت", "اسم المقاول", "لون الخبث"], "ans": 0, "clause": "10.1.6", "page": 21, "ex": "بند 10.1.6: المقاومة عند 7 و28 يوم للمونتين والقلويات الكلية (Na2O + 0.658 K2O) ونعومة المرجعي وتركيبه المحتمل."}, {"n": 19, "sec": "اختبار النشاط", "type": "إكمال رقم", "q": "عدد المعامل المشاركة في بيان الدقة؟", "opts": [], "ans": "22", "clause": "10.1.7", "page": 22, "ex": "بند 10.1.7: نفس الخبث والأسمنت المرجعي استُخدموا في 22 معملًا."}, {"n": 20, "sec": "اختبار النشاط", "type": "اختيار", "q": "الانحراف المعياري داخل المعمل الواحد عند 7 أيام؟", "opts": ["1.65%", "2.62%", "6.88%", "4.78%"], "ans": 0, "clause": "10.1.7.3", "page": 22, "ex": "بند 10.1.7.3: الانحراف المعياري داخل المعمل 1.65% عند 7 أيام و2.62% عند 28 يوم."}, {"n": 21, "sec": "اختبار النشاط", "type": "اختيار", "q": "حد التكرارية داخل المعمل عند 28 يوم؟", "opts": ["7.3%", "4.6%", "19.3%", "13.4%"], "ans": 0, "clause": "10.1.7.3", "page": 22, "ex": "بند 10.1.7.3: معاملات النشاط لاختبارات سليمة في نفس المعمل ما تختلفش بأكثر من 4.6% عند 7 أيام و7.3% عند 28 يوم في أكثر من حالة واحدة من 20."}, {"n": 22, "sec": "اختبار النشاط", "type": "اختيار", "q": "حد التكرارية بين المعامل عند 7 أيام؟", "opts": ["19.3%", "13.4%", "7.3%", "4.6%"], "ans": 0, "clause": "10.1.7.4", "page": 23, "ex": "بند 10.1.7.4: بين المعامل ما تختلفش بأكثر من 19.3% عند 7 أيام و13.4% عند 28 يوم."}, {"n": 23, "sec": "اختبارات أخرى", "type": "اختيار", "q": "كثافة أسمنت الخبث بتتعين وفق أي طريقة؟", "opts": ["C188", "C204", "C430", "C185"], "ans": 0, "clause": "10.2", "page": 24, "ex": "بند 10.2: الكثافة وفق طريقة الاختبار C188."}, {"n": 24, "sec": "اختبارات أخرى", "type": "اختيار", "q": "المتبقي على منخل 45 ميكرومتر بيتعين وفق أي طريقة؟", "opts": ["C204", "C188", "C114", "C430"], "ans": 3, "clause": "10.3", "page": 25, "ex": "بند 10.3: المتبقي على منخل 45 ميكرومتر (رقم 325) وفق C430."}, {"n": 25, "sec": "اختبارات أخرى", "type": "اختيار", "q": "نعومة أسمنت الخبث بجهاز نفاذية الهواء بتتعين وفق أي طريقة؟", "opts": ["C430", "C188", "C185", "C204"], "ans": 3, "clause": "10.4", "page": 25, "ex": "بند 10.4: النعومة بنفاذية الهواء وفق C204."}, {"n": 26, "sec": "الملاحق", "type": "إكمال رقم", "q": "أقل مقاومة عند 28 يوم للأسمنت المرجعي في اختبار النشاط (ميجاباسكال)؟", "opts": [], "ans": "35", "clause": "X1.2", "page": 33, "ex": "ملحق X1.2: الأسمنت المرجعي لازم مقاومته عند 28 يوم 35 ميجاباسكال (5000 psi) على الأقل، ومكافئ القلويات بين 0.6 و0.9%."}, {"n": 27, "sec": "الملاحق", "type": "اختيار", "q": "نسب خبث أكبر من 60 لـ65% بيدي إيه؟", "opts": ["مقاومة أقل للكبريتات", "مفيش فرق", "ضعف في المقاومة دايمًا", "مقاومة عالية للكبريتات أفضل من الأسمنت البورتالندي لوحده"], "ans": 3, "clause": "X2.3.1", "page": 38, "ex": "ملحق X2.3.1: خلائط فيها خبث أكثر من 60-65% ليها مقاومة عالية للكبريتات أفضل من الأسمنت البورتالندي لوحده."}, {"n": 28, "sec": "الملاحق", "type": "اختيار", "q": "حد التمدد للمقاومة المتوسطة للكبريتات عند 6 شهور (وفق C1012)؟", "opts": ["0.05% كحد أقصى", "0.50% كحد أقصى", "1.0% كحد أقصى", "0.10% كحد أقصى"], "ans": 3, "clause": "X2.4", "page": 39, "ex": "ملحق X2.4: مقاومة متوسطة للكبريتات 0.10% كحد أقصى، ومقاومة عالية 0.05% كحد أقصى عند 6 شهور."}, {"n": 29, "sec": "الملاحق", "type": "اختيار", "q": "أسمنت الخبث بيساعد في مقاومة أي تفاعل ضار؟", "opts": ["تفاعل الكبريتات بس", "الصدأ", "الانكماش", "تفاعل القلويات مع السيليكا (ASR)"], "ans": 3, "clause": "X3.1", "page": 41, "ex": "ملحق X3.1: أسمنت الخبث بنسب مناسبة بيمنع التمدد الزائد بسبب تفاعل القلويات مع السيليكا."}, {"n": 30, "sec": "الملاحق", "type": "اختيار", "q": "أي كلمة من دول مش من الكلمات المفتاحية؟", "opts": ["slag cement", "blast furnace slag", "slag activity index", "air entrainment"], "ans": 3, "clause": "16.1", "page": 32, "ex": "بند 16.1: الكلمات المفتاحية blast furnace slag وgranulated blast furnace slag وslag activity index وslag cement."}];
+var SECTIONS = ["النطاق والمراجع", "المتطلبات", "أخذ العينات", "اختبار النشاط", "اختبارات أخرى", "الملاحق"];
+var CL = (function(){ var s={}; DATA.forEach(function(q){ s[q.clause]=1; }); return Object.keys(s).length; })();
+document.getElementById('stTotal').textContent = DATA.length;
+document.getElementById('stClauses').textContent = CL;
+document.getElementById('secList').innerHTML = SECTIONS.map(function(sec){
+  var n = DATA.filter(function(q){return q.sec===sec;}).length;
+  return '<div class="sec-row"><span>'+sec+'</span><b>'+n+' سؤال</b></div>';
+}).join('');
+
+var list = [], idx = 0, answers = [], order = [];
+
+function startQuiz(pool){
+  list = pool && pool.length ? pool.slice() : DATA.slice();
+  idx = 0; answers = list.map(function(){ return null; });
+  document.getElementById('startView').classList.add('hide');
+  document.getElementById('resultView').classList.add('hide');
+  document.getElementById('reviewBox').classList.add('hide');
+  document.getElementById('quizView').classList.remove('hide');
+  window.scrollTo(0,0);
+  renderQ();
+}
+
+function renderQ(){
+  var q = list[idx];
+  document.getElementById('progBar').style.width = Math.round((idx/list.length)*100) + '%';
+  document.getElementById('qCounter').textContent = 'سؤال ' + (idx+1) + ' من ' + list.length;
+  document.getElementById('qType').textContent = q.type;
+  document.getElementById('qText').textContent = q.q;
+  var body = document.getElementById('qBody');
+  var fb = document.getElementById('fb');
+  fb.className = 'feedback'; fb.innerHTML = '';
+  var nb = document.getElementById('nextBtn');
+  nb.style.display = 'none';
+  nb.textContent = (idx === list.length-1) ? 'اعرض النتيجة' : 'السؤال اللي بعده';
+  if (q.type === 'توصيل') {
+    body.innerHTML = '<div class="mt-hint">اختار من القايمة اللي جنب كل بند الإجابة اللي تناسبه</div>'
+      + q.pairs.map(function(p, i){
+          return '<div class="mt-row"><span class="mt-l">' + p[0] + '</span>'
+            + '<select class="mt-s" data-i="' + i + '"><option value="">اختار…</option>'
+            + q.rights.map(function(r, k){ return '<option value="' + k + '">' + r + '</option>'; }).join('')
+            + '</select></div>';
+        }).join('')
+      + '<button class="btn small" id="confBtn" onclick="submitMatch()">تأكيد الإجابة</button>';
+  } else if (q.type === 'إكمال رقم') {
+    body.innerHTML = '<input class="num-in" id="numIn" type="text" inputmode="decimal" placeholder="اكتب الرقم" autocomplete="off">'
+      + '<button class="btn small" id="confBtn" onclick="submitNum()">تأكيد</button>';
+    var el = document.getElementById('numIn');
+    el.addEventListener('keydown', function(e){ if(e.key === 'Enter') submitNum(); });
+  } else {
+    body.innerHTML = q.opts.map(function(op, i){
+      return '<button class="opt" data-i="'+i+'" onclick="choose('+i+')"><span class="k">'+ (i+1) +'</span><span>'+op+'</span></button>';
+    }).join('');
+  }
+  window.scrollTo(0,0);
+}
+
+function numEq(a, b){
+  var x = parseFloat(String(a).replace(/[٠-٩]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).replace(/[^0-9.]/g,''));
+  var y = parseFloat(String(b).replace(/[^0-9.]/g,''));
+  if (isNaN(x) || isNaN(y)) return String(a).trim() === String(b).trim();
+  return Math.abs(x - y) < 0.0001;
+}
+
+function submitNum(){
+  var v = document.getElementById('numIn').value;
+  if (!v.trim()) return;
+  answers[idx] = {given: v, ok: numEq(v, list[idx].ans)};
+  reveal();
+}
+
+function choose(i){
+  if (answers[idx]) return;
+  answers[idx] = {given: i, ok: (i === list[idx].ans)};
+  document.querySelectorAll('.opt').forEach(function(b, k){
+    b.disabled = true;
+    if (k === list[idx].ans) b.classList.add('ok');
+    else if (k === i) b.classList.add('bad');
+  });
+  reveal();
+}
+
+var PDF='../ASTEM%20C989%20-%20Mo.elkasaby.pdf';
+function srcLink(q){
+  return '<a class="src" href="'+PDF+'#page='+q.page+'" target="_blank" rel="noopener" title="افتح المواصفة عند صفحة '+q.page+'"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-inline-end:.25rem"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>البند '+q.clause+' · صفحة '+q.page+'</a>';
+}
+function reveal(){
+  var q = list[idx], a = answers[idx];
+  var fb = document.getElementById('fb');
+  var right = (q.type === 'إكمال رقم') ? q.ans
+    : (q.type === 'توصيل' ? q.pairs.map(function(p){ return p[0] + ' ← ' + p[1]; }).join(' · ')
+    : q.opts[q.ans]);
+  fb.className = 'feedback show ' + (a.ok ? 'good' : 'bad');
+  fb.innerHTML = (a.ok ? '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-inline-end:.25rem"><path d="M20 6L9 17l-5-5"/></svg>صح. ' : '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-inline-end:.25rem"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>الإجابة الصح: <b>' + right + '</b>. ')
+    + q.ex
+    + srcLink(q);
+  var nb = document.getElementById('nextBtn');
+  nb.style.display = 'block';
+  if (window.matchMedia('(max-width:520px)').matches){
+    setTimeout(function(){
+      var bar = nb.getBoundingClientRect().height + 18;
+      var r = fb.getBoundingClientRect();
+      var over = r.bottom - (window.innerHeight - bar);
+      if (over > 0) window.scrollBy(0, over);
+    }, 80);
+  }
+}
+
+
+function submitMatch(){
+  var q = list[idx];
+  var sels = document.querySelectorAll('.mt-s');
+  var given = [];
+  for (var i = 0; i < sels.length; i++){
+    if (sels[i].value === '') return;
+    given.push(parseInt(sels[i].value, 10));
+  }
+  var ok = true;
+  for (var j = 0; j < given.length; j++){ if (given[j] !== q.key[j]) ok = false; }
+  answers[idx] = {given: given, ok: ok};
+  for (var k = 0; k < sels.length; k++){
+    sels[k].disabled = true;
+    sels[k].classList.add(given[k] === q.key[k] ? 'ok' : 'bad');
+  }
+  reveal();
+}
+
+function nextQ(){
+  if (idx < list.length - 1) { idx++; renderQ(); }
+  else showResult();
+}
+
+function showResult(){
+  document.getElementById('quizView').classList.add('hide');
+  document.getElementById('resultView').classList.remove('hide');
+  var right = answers.filter(function(a){ return a && a.ok; }).length;
+  var pct = Math.round((right / list.length) * 100);
+  document.getElementById('scorePct').textContent = pct + '%';
+  document.getElementById('scoreLine').textContent = right + ' صح من ' + list.length + ' سؤال';
+  document.getElementById('scoreBar').style.width = pct + '%';
+  var wrong = answers.filter(function(a){ return a && !a.ok; }).length;
+  document.getElementById('revBtn').style.display = wrong ? 'block' : 'none';
+  document.getElementById('retryBtn').style.display = wrong ? 'block' : 'none';
+  document.getElementById('secScore').innerHTML = SECTIONS.map(function(sec){
+    var qs = list.map(function(q,i){ return {q:q, a:answers[i]}; }).filter(function(o){ return o.q.sec === sec; });
+    if (!qs.length) return '';
+    var ok = qs.filter(function(o){ return o.a && o.a.ok; }).length;
+    return '<div class="sec-row"><span>' + sec + '</span><b>' + ok + '/' + qs.length + '</b></div>';
+  }).join('');
+  window.scrollTo(0,0);
+}
+
+function reviewWrong(){
+  var box = document.getElementById('reviewBox');
+  var rows = list.map(function(q,i){ return {q:q, a:answers[i]}; }).filter(function(o){ return o.a && !o.a.ok; });
+  box.innerHTML = '<h3 style="font-size:.95rem;font-weight:900;margin-bottom:.5rem">مراجعة الأخطاء (' + rows.length + ')</h3>'
+    + rows.map(function(o){
+        var q = o.q;
+        var right = (q.type === 'إكمال رقم') ? q.ans
+          : (q.type === 'توصيل' ? q.pairs.map(function(p){ return p[0] + ' ← ' + p[1]; }).join(' · ')
+          : q.opts[q.ans]);
+        var mine = (q.type === 'إكمال رقم') ? o.a.given
+          : (q.type === 'توصيل' ? o.a.given.map(function(g, i){ return q.pairs[i][0] + ' ← ' + (q.rights[g] || '—'); }).join(' · ')
+          : (q.opts[o.a.given] || '—'));
+        return '<div class="rev"><div class="qn">سؤال ' + q.n + ' · ' + q.sec + '</div>'
+          + '<div class="qt">' + q.q + '</div>'
+          + '<div class="ya">إجابتك: ' + mine + '</div>'
+          + '<div class="ca">الصح: ' + right + '</div>'
+          + '<div class="meta">' + srcLink(q) + '</div>'
+          + '<div class="ex">' + q.ex + '</div></div>';
+      }).join('');
+  box.classList.remove('hide');
+  box.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function retryWrong(){
+  var pool = list.filter(function(q,i){ return answers[i] && !answers[i].ok; });
+  if (pool.length) startQuiz(pool);
+}
+
+function restartAll(){ startQuiz(null); }
+
+window.__quiz = {startQuiz:startQuiz, choose:choose, nextQ:nextQ, submitNum:submitNum, list:function(){return list;}, answers:function(){return answers;}};
+</script>
+</body>
+</html>
