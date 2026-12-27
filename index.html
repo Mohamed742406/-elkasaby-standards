@@ -2586,7 +2586,7 @@ function openDetail(file) {
         + '<button class="btn-primary" onclick="openCommentModal(\'' + fn + '\',\'' + fc + '\',\'' + ft + '\');closeModal(\'detailModal\');" style="padding:.875rem;border-radius:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:.4rem;">⬇️ تحميل الملف</button>'
         + '<button class="d-action-btn" onclick="openShare(\'' + fc + '\',\'' + ft + '\',\'' + fn + '\');closeModal(\'detailModal\');" style="padding:.875rem;border-radius:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:.4rem;border:2px solid #d1d5db;background:transparent;color:#4b5563;cursor:pointer;">↗️ مشاركة</button>'
         + '</div>'
-        + ((file.code === 'ASTM C173/C173M-16' || file.code === 'ASTM C231/C231M-17a') ? '<a href="quiz/' + (file.code === 'ASTM C173/C173M-16' ? 'c173' : 'c231') + '.html" style="margin-bottom:.625rem;padding:.875rem;border-radius:.75rem;font-weight:800;display:flex;align-items:center;justify-content:center;gap:.4rem;text-decoration:none;border:2px solid #16a34a;color:#15803d;background:#f0fdf4;">📝 اختبر نفسك — ' + (file.code === 'ASTM C173/C173M-16' ? '٧٤' : '٥٨') + ' سؤال على المواصفة</a>' : '')
+        + (qm ? '<a href="quiz/' + qm[0] + '.html" style="margin-bottom:.625rem;padding:.875rem;border-radius:.75rem;font-weight:800;display:flex;align-items:center;justify-content:center;gap:.4rem;text-decoration:none;border:2px solid #16a34a;color:#15803d;background:#f0fdf4;">📝 اختبر نفسك — ' + qm[1] + ' سؤال على المواصفة</a>' : '')
         + summarySlot(file.code)
         + (file.alsoFiles ? file.alsoFiles.map(function(v){
             var vfn = v.fileName.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
