@@ -9,8 +9,9 @@
   "pages": 113,
   "dateAdded": "2026-12",
   "summary": {
-   "id": "aci-305r-20",
-   "verified": true
+   "id": "aci-305r",
+   "verified": true,
+   "file": "aci-305r-20"
   },
   "edition": {
    "designation": "ACI 305R-20",
