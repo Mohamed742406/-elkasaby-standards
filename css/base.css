@@ -382,3 +382,15 @@ body.dark .tour-card p{color:#9ca3af;}
 .tour-hl{outline:3px solid #1E3A8A;outline-offset:4px;border-radius:1rem;transition:outline-color .2s;animation:tourPulse 1.6s infinite;}
 @keyframes tourPulse{0%,100%{outline-color:#1E3A8A}50%{outline-color:#60a5fa}}
 @media(min-width:720px){.tour-ov{align-items:center;padding:1rem;}}
+
+/* ── موبايل: شريط «جديد» يبقى شارة فوق الكارت بدل الشريط المايل، عشان مايتداخلش مع شريط «هام» ── */
+@media (max-width:640px){
+  .file-card.has-ribbon .new-badge,
+  .file-card.has-ribbon .soon-badge,
+  .file-card.has-ribbon .hot-badge{
+    position:static; transform:none; left:auto; top:auto; width:auto;
+    display:inline-block; padding:.15rem .6rem; border-radius:.4rem;
+    font-size:.68rem; line-height:1.35; text-align:center; margin-bottom:.45rem;
+  }
+  .file-card.has-ribbon .tags-row{ margin-left:0; }
+}
