@@ -1,1933 +1,1960 @@
 [
-  {
-    "code": "ASTM C173/C173M-16",
-    "title": "نسبة الهواء في الخرسانة الطازجة — الطريقة الحجمية (Volumetric Air Content)",
-    "desc": "دليل ASTM C173/C173M-16 بيشرح قياس نسبة الهواء في الخرسانة الطازجة بالطريقة الحجمية خطوة بخطوة: وعاء القياس والجزء العلوي بالعنق المدرج والغطاء المحكم وقضيب الدمك وقضيب التسوية والشاكوش والكحول، ومعايرة الوعاء والجزء العلوي، وأخذ العينة والنخل الرطب على منخل 25 مم، والدمك والتسوية والقلب والرج، وقراية قاع الهلال وتصحيح الكحول وعدد الأكواب المعايرة، والحساب والتقرير والدقة والانحياز. ومعاه مخطط انسيابي متعاد رسمه بالعربي في الملخص.",
-    "group": "ASTM",
-    "topic": "خرسانة",
-    "fileName": "specs/ASTM/ASTM C173-C173M-16-Mo.elkasaby.pdf",
-    "pages": 34,
-    "dateAdded": "2026-12",
-    "isNew": true,
-    "strip": "💨 اختبار الهواء بالحجم — 34 صفحة شرح + ملخص عربي 13 صفحة",
-    "summary": {
-      "id": "astm-c173-c173m",
-      "verified": true,
-      "file": "astm-c173"
-    },
-    "edition": {
-      "designation": "ASTM C173/C173M-26",
-      "status": "active",
-      "src": "store.astm.org/c0173_c0173m-26.html"
-    },
-    "fileEdition": "C173/C173M-16",
-    "infographic": "images/ASTM C173_infographic.webp",
-    "quiz": {
-      "slug": "c173",
-      "count": "٧٤"
-    },
-    "related": [
-      "ASTM C231/C231M-17a",
-      "ASTM C138",
-      "ASTM C172"
-    ]
+ {
+  "code": "ACI 305R-20",
+  "title": "صب الخرسانة في الجو الحار (Guide to Hot Weather Concreting)",
+  "desc": "الجو الحار بيغيّر قواعد اللعبة في الخرسانة: تبخر أسرع، شك أسرع، تشقق لدن، ومقاومة أقل. الدليل ده بيمشي معاك من أول حساب معدل التبخر وتحديد أقصى حرارة للخرسانة، لحد تبريد المكونات والنقل والصب والمعالجة — بند بند، بترجمة وشرح ومثال وخلاصة لكل بند، ومعاه ملخص عربي و٢٤٤ سؤال تقيس بيهم فهمك قبل ما تنزل الموقع.",
+  "group": "ACI",
+  "topic": "خرسانة",
+  "fileName": "specs/ACI/ACI 305R-20-Mo.elkasaby.pdf",
+  "pages": 113,
+  "dateAdded": "2026-12",
+  "summary": {
+   "id": "aci-305r-20",
+   "verified": true
   },
-  {
-    "code": "ASTM C231/C231M-17a",
-    "title": "نسبة الهواء في الخرسانة الطازجة — طريقة الضغط (Pressure Method)",
-    "desc": "دليل ASTM C231/C231M-17a بيشرح قياس نسبة الهواء في الخرسانة الطازجة بطريقة الضغط خطوة بخطوة: جهاز النوع A (عنق مدرج ونزول مية) وجهاز النوع B (غرفة هوا وعداد مدرج)، والمعايرة وضغوط التشغيل، ومعامل تصحيح الركام وطريقة تعيينه، وأخذ العينة وتجهيزها، وخطوات الاختبار للنوعين، والحساب والتقرير والدقة والانحياز.",
-    "group": "ASTM",
-    "topic": "خرسانة",
-    "fileName": "specs/ASTM/ASTM C231-C231M-17a-Mo.elkasaby.pdf",
-    "pages": 42,
-    "dateAdded": "2026-12",
-    "isNew": true,
-    "strip": "💨 اختبار الهواء بالضغط — 42 صفحة شرح + ملخص عربي 10 صفحات",
-    "summary": {
-      "id": "astm-c231-c231m",
-      "verified": true,
-      "file": "astm-c231"
-    },
-    "edition": {
-      "designation": "ASTM C231/C231M-26",
-      "status": "active",
-      "src": "store.astm.org/c0231_c0231m-26.html"
-    },
-    "fileEdition": "C231/C231M-17a",
-    "infographic": "images/ASTM C231_infographic.webp",
-    "quiz": {
-      "slug": "c231",
-      "count": "٥٨"
-    },
-    "related": [
-      "ASTM C173/C173M-16",
-      "ASTM C138",
-      "ASTM C172"
-    ]
+  "edition": {
+   "designation": "ACI 305R-20",
+   "status": "active",
+   "src": "concrete.org"
   },
-  {
-    "code": "ASTM C805",
-    "title": "اختبار رقم الارتداد للخرسانة المتصلدة بمطرقة الارتداد — الشميدت هامر (Rebound Number of Hardened Concrete)",
-    "desc": "دليل ASTM C805/C805M-25 بيشرح اختبار رقم الارتداد (الشميدت هامر) خطوة بخطوة: تجهيز السطح بالحجر الساحج، عشر قراءات في كل منطقة اختبار بمسافات لا تقل عن 25 مم بين النقاط و50 مم من الحواف، حساب المتوسط واستبعاد القراءة اللي بتفرق أكتر من 6.0 وحدة، معامل تصحيح اتجاه الجهاز، وتقرير النتائج، وإزاي تبني علاقة ارتباط بين رقم الارتداد ومقاومة الضغط من الكورات. الاختبار غير متلف والرقم الناتج مؤشر مقارن مش مقاومة مباشرة.",
-    "group": "ASTM",
-    "topic": "خرسانة",
-    "fileName": "specs/ASTM/ASTM C805-Mo.elkasaby.pdf",
-    "pages": 19,
-    "dateAdded": "2026-12",
-    "strip": "🆕 اختبار غير متلف — 19 صفحة شرح + ملخص عربي + إنفوجرافيك",
-    "summary": {
-      "id": "astm-c805",
-      "verified": true,
-      "file": "ملخص-ASTM-C805"
-    },
-    "edition": {
-      "designation": "ASTM C805/C805M-25",
-      "status": "active",
-      "src": "store.astm.org/c0805_c0805m-25.html"
-    },
-    "fileEdition": "C805/C805M-25",
-    "infographic": "images/astm_c805_infographic.jpg",
-    "quiz": {
-      "slug": "c805",
-      "count": "٨٦"
-    },
-    "related": [
-      "ASTM C42",
-      "ASTM C39",
-      "ASTM C597"
-    ]
+  "fileEdition": "305R-20",
+  "infographic": "images/ACI 305R-20_infographic.png",
+  "quiz": {
+   "slug": "aci305",
+   "count": "٢٤٤"
   },
-  {
-    "code": "BS 7263-1",
-    "title": "البلاطات والبردورات والقنوات والحواف والأرباع الخرسانية سابقة الصب (Precast Concrete Flags, Kerbs, Channels, Edgings and Quadrants - Part 1: Specification)",
-    "desc": "مواصفة BS 7263-1:1990 هي مرجع البلاطات والبردورات والقنوات والحواف والأرباع الخرسانية سابقة الصب: المقاسات والتفاوتات المسموحة، ومواد الخلطة ونسبة الهواء المحبوس، ومقاومة الانحناء والامتصاص، وإزاي تستلم الشحنة في المصنع أو الموقع وترفض اللي مش مطابق.",
-    "group": "BS",
-    "topic": "خرسانة",
-    "fileName": "specs/BS/BS 7263-1-1990.Mo.elkasaby.pdf",
-    "pages": 67,
-    "dateAdded": "2026-12",
-    "isNew": true,
-    "summary": {
-      "id": "bs-7263-1"
-    },
-    "edition": {
-      "designation": "BS 7263-1:1990",
-      "status": "withdrawn",
-      "note": "مسحوبة 15 مارس 1994 — بديلها في الخط BS EN 1339:2003 للبلاطات وBS EN 1340:2003 للبردورات",
-      "src": "knowledge.bsigroup.com — BS 7263-1:1990 (Published 31 May 1990; withdrawal 15 Mar 1994); successors BS EN 1339:2003 / BS EN 1340:2003"
-    },
-    "fileEdition": "BS 7263-1:1990",
-    "infographic": "images/bs_7263_1_infographic.png",
-    "quiz": {
-      "slug": "bs72631",
-      "count": "٤٥"
-    },
-    "related": [
-      "ASTM C1433",
-      "ASTM C76",
-      "ASTM C913"
-    ]
+  "related": [
+   "ACI 211.1-22",
+   "ASTM C94",
+   "ASTM C1064"
+  ],
+  "isNew": true,
+  "strip": "🔥 هام — دليل صب الخرسانة في الجو الحار · ١١٣ صفحة شرح + ملخص + ٢٤٤ سؤال"
+ },
+ {
+  "code": "ASTM C173/C173M-16",
+  "title": "نسبة الهواء في الخرسانة الطازجة — الطريقة الحجمية (Volumetric Air Content)",
+  "desc": "دليل ASTM C173/C173M-16 بيشرح قياس نسبة الهواء في الخرسانة الطازجة بالطريقة الحجمية خطوة بخطوة: وعاء القياس والجزء العلوي بالعنق المدرج والغطاء المحكم وقضيب الدمك وقضيب التسوية والشاكوش والكحول، ومعايرة الوعاء والجزء العلوي، وأخذ العينة والنخل الرطب على منخل 25 مم، والدمك والتسوية والقلب والرج، وقراية قاع الهلال وتصحيح الكحول وعدد الأكواب المعايرة، والحساب والتقرير والدقة والانحياز. ومعاه مخطط انسيابي متعاد رسمه بالعربي في الملخص.",
+  "group": "ASTM",
+  "topic": "خرسانة",
+  "fileName": "specs/ASTM/ASTM C173-C173M-16-Mo.elkasaby.pdf",
+  "pages": 34,
+  "dateAdded": "2026-12",
+  "strip": "💨 اختبار الهواء بالحجم — 34 صفحة شرح + ملخص عربي 13 صفحة",
+  "summary": {
+   "id": "astm-c173-c173m",
+   "verified": true,
+   "file": "astm-c173"
   },
-  {
-    "code": "ASTM C109/C109M-23",
-    "title": "اختبار مقاومة الضغط لمونة الأسمنت الهيدروليكي باستخدام مكعبات 50 مم (Compressive Strength of Hydraulic Cement Mortars - 2-in. or 50-mm Cube Specimens)",
-    "desc": "دليل ASTM C109/C109M-23 بيشرح إزاي تختبر مقاومة الضغط لمونة الأسمنت الهيدروليكي على مكعبات 50 مم، من تحضير العينات لحد الكسر وحساب النتيجة، بشرح خطوة خطوة تمشي عليه في المعمل.",
-    "group": "ASTM",
-    "topic": "أسمنت",
-    "fileName": "specs/ASTM/ASTM_C109-Mo.elkasaby.pdf",
-    "pages": 80,
-    "dateAdded": "2026-12",
-    "strip": "🤝 أُضيفت بناءً على طلب الزملاء — 80 صفحة",
-    "summary": {
-      "id": "astm-c109-c109m",
-      "verified": true,
-      "file": "ملخص-ASTM-C109"
-    },
-    "edition": {
-      "designation": "ASTM C109/C109M-26a",
-      "status": "active",
-      "src": "store.astm.org/c0109_c0109m-26a.html"
-    },
-    "fileEdition": "C109/C109M-23",
-    "infographic": "images/C109-infographic.jpg",
-    "quiz": {
-      "slug": "c109",
-      "count": "٤٤"
-    }
+  "edition": {
+   "designation": "ASTM C173/C173M-26",
+   "status": "active",
+   "src": "store.astm.org/c0173_c0173m-26.html"
   },
-  {
-    "code": "ASTM D4541-22",
-    "title": "اختبار قوة الاقتلاع لالتصاق الطلاءات باستخدام أجهزة الالتصاق المحمولة (Pull-Off Strength of Coatings Using Portable Adhesion Testers)",
-    "desc": "دليل ASTM D4541-22 (يوليو 2022) بيشرح إزاي تقيس قوة التصاق نظام الطلاء بالأسطح المعدنية بطريقة الاقتلاع بجهاز محمول، خطوة بخطوة من تجهيز السطح لحد قراءة النتيجة.",
-    "group": "ASTM",
-    "topic": "طلاءات",
-    "fileName": "specs/ASTM/ASTM_D4541-Mo.elkasaby.pdf",
-    "pages": 76,
-    "dateAdded": "2026-12",
-    "strip": "🤝 أُضيفت بناءً على طلب الزملاء — 76 صفحة",
-    "summary": {
-      "id": "astm-d4541",
-      "verified": true,
-      "file": "ملخص-ASTM-D4541"
-    },
-    "edition": {
-      "designation": "ASTM D4541-22",
-      "status": "active",
-      "src": "store.astm.org/d4541-22.html"
-    },
-    "fileEdition": "D4541-22",
-    "infographic": "images/D4541-infographic.jpg",
-    "quiz": {
-      "slug": "d4541",
-      "count": "٤١"
-    }
+  "fileEdition": "C173/C173M-16",
+  "infographic": "images/ASTM C173_infographic.webp",
+  "quiz": {
+   "slug": "c173",
+   "count": "٧٤"
   },
-  {
-    "code": "ASTM D2488-17ε1",
-    "title": "وصف التربة والتعرف عليها بالعين والإيد في الموقع (Description and Identification of Soils - Visual-Manual)",
-    "desc": "دليل ASTM D2488-17ε1 بيشرح إزاي توصف التربة في الموقع بالعين والإيد من غير معمل: تقدير نسب الحبيبات، وصف الحجم والشكل والزوايا، اللون والرائحة والرطوبة، واختبارات اللدونة وقوة الجفاف والتتميع. الوصف الميداني لا يغني عن التصنيف المعملي وفق D2487، والدليل يشرح إصدار 17ε1 مع تنبيه بوجود إصدار أحدث D2488-26.",
-    "group": "ASTM",
-    "topic": "تربة",
-    "fileName": "specs/ASTM/ASTM D2488- Mo.elkasaby.pdf",
-    "pages": 74,
-    "dateAdded": "2026-11",
-    "strip": "🆕 وصف التربة الميداني بالعين والإيد — 74 صفحة شرح كامل",
-    "summary": {
-      "id": "astm-d2488",
-      "verified": true
-    },
-    "edition": {
-      "designation": "ASTM D2488-26",
-      "status": "active",
-      "src": "store.astm.org/d2488-26.html"
-    },
-    "fileEdition": "D2488-17ε1",
-    "infographic": "images/elkasaby_astm_d2488_infographic.png",
-    "quiz": {
-      "slug": "d2488",
-      "count": "٤٢"
-    },
-    "related": [
-      "AASHTO M 145",
-      "ASTM D2487-25",
-      "ASTM D4318"
-    ]
+  "related": [
+   "ASTM C231/C231M-17a",
+   "ASTM C138",
+   "ASTM C172"
+  ]
+ },
+ {
+  "code": "ASTM C231/C231M-17a",
+  "title": "نسبة الهواء في الخرسانة الطازجة — طريقة الضغط (Pressure Method)",
+  "desc": "دليل ASTM C231/C231M-17a بيشرح قياس نسبة الهواء في الخرسانة الطازجة بطريقة الضغط خطوة بخطوة: جهاز النوع A (عنق مدرج ونزول مية) وجهاز النوع B (غرفة هوا وعداد مدرج)، والمعايرة وضغوط التشغيل، ومعامل تصحيح الركام وطريقة تعيينه، وأخذ العينة وتجهيزها، وخطوات الاختبار للنوعين، والحساب والتقرير والدقة والانحياز.",
+  "group": "ASTM",
+  "topic": "خرسانة",
+  "fileName": "specs/ASTM/ASTM C231-C231M-17a-Mo.elkasaby.pdf",
+  "pages": 42,
+  "dateAdded": "2026-12",
+  "strip": "💨 اختبار الهواء بالضغط — 42 صفحة شرح + ملخص عربي 10 صفحات",
+  "summary": {
+   "id": "astm-c231-c231m",
+   "verified": true,
+   "file": "astm-c231"
   },
-  {
-    "code": "ASTM D4429-09a",
-    "title": "اختبار نسبة تحمل كاليفورنيا CBR للتربة في موقعها (CBR of Soils in Place)",
-    "desc": "شرح اختبار CBR الحقلي: مكبس 2 بوصة (50.8مم) بمعدل اختراق 0.05 بوصة/دقيقة تحت حمل الشاحنة وأوزان السريتشارج، قراءات الإجهاد والاختراق عند 0.1 و0.2 بوصة، وتصحيح المنحنى وحساب النسبة. تنبيه: الإصدار D4429-09a مسحوب منذ 2018 ويوجد بند عمل لإعادته، فالاستخدام التعاقدي يحتاج مراجعة مواصفات المشروع.",
-    "group": "ASTM",
-    "topic": "تربة",
-    "fileName": "specs/ASTM/ASTM D4429-Mo.elkasaby.pdf",
-    "pages": 23,
-    "dateAdded": "2026-11",
-    "strip": "⚠️ CBR حقلي — مسحوبة 2018 وبند عمل لإعادتها — 23 صفحة شرح",
-    "summary": {
-      "id": "astm-d4429"
-    },
-    "edition": {
-      "designation": "ASTM D4429-09a",
-      "status": "withdrawn",
-      "note": "مسحوبة 2018 — لا بديل، والملخص بيشرحها زي ما هي",
-      "src": "store.astm.org/d4429-09a.html"
-    },
-    "fileEdition": "D4429-09a",
-    "infographic": "images/elkasaby_astm_d4429_infographic.png",
-    "quiz": {
-      "slug": "d4429",
-      "count": "٣٤"
-    },
-    "related": [
-      "ASTM D1883",
-      "ASTM D1557",
-      "ASTM D4318"
-    ]
+  "edition": {
+   "designation": "ASTM C231/C231M-26",
+   "status": "active",
+   "src": "store.astm.org/c0231_c0231m-26.html"
   },
-  {
-    "code": "AASHTO M 145",
-    "title": "مواصفة تصنيف التربة وخلائط التربة والركام لأغراض إنشاء الطرق (Classification of Soils & Soil-Aggregate Mixtures for Highway Construction)",
-    "desc": "مواصفة AASHTO M 145 هي النظام المعتمد لتصنيف التربة وخلائط التربة والركام في أعمال الطرق، وبتقسّمها لمجموعات من A-1 لحد A-7 على أساس التدرج الحبيبي وحدود أتربرج. وبتديك دليل المجموعة (Group Index) اللي بتحكم بيه على صلاحية التربة كطبقة تحت الرصف (Subgrade) من ممتازة لضعيفة.",
-    "group": "AASHTO",
-    "topic": "تربة",
-    "fileName": "specs/AASHTO/AASHTO M 145.Mo.elkasaby.pdf",
-    "pages": 37,
-    "dateAdded": "2026-11",
-    "pinned": true,
-    "strip": "🔥 هام جداً لكل مهندس طرق — تصنيف التربة A-1 → A-7 ودليل المجموعة",
-    "summary": {
-      "id": "aashto-m-145",
-      "verified": true
-    },
-    "edition": {
-      "designation": "AASHTO M 145-91 (2025)",
-      "status": "reapproved",
-      "src": "store.transportation.org 2025 reconfirmation register (DownloadContentFiles id=2552); item M145-91-UL"
-    },
-    "fileEdition": "M 145-91 (2004)",
-    "infographic": "images/elkasaby_aashto_m145_infographic.png",
-    "quiz": {
-      "slug": "m145",
-      "count": "٢٧"
-    },
-    "related": [
-      "ASTM D2487-25",
-      "ASTM D4318",
-      "ASTM D1557"
-    ]
+  "fileEdition": "C231/C231M-17a",
+  "infographic": "images/ASTM C231_infographic.webp",
+  "quiz": {
+   "slug": "c231",
+   "count": "٥٨"
   },
-  {
-    "code": "ASTM D2487-25",
-    "title": "مواصفة تصنيف التربة للأغراض الهندسية — النظام الموحّد USCS (Classification of Soils for Engineering Purposes)",
-    "desc": "مواصفة ASTM D2487-17(2025) هي نظام التصنيف الموحّد للتربة (USCS) للأغراض الهندسية، وبتحدد نوع التربة برمز زي GW وSM وCL وCH من التدرج الحبيبي ولدونة الجزء الناعم. وبتشرح خطوة بخطوة إزاي تقرأ نتايج المعمل (Cu وCc وLL وPI) وتوصل للاسم الصح للتربة اللي تتسمى بيه في التقرير.",
-    "group": "ASTM",
-    "topic": "تربة",
-    "fileName": "specs/ASTM/ASTM D2487-17(2025).Mo.elkasaby.pdf",
-    "pages": 46,
-    "dateAdded": "2026-11",
-    "pinned": true,
-    "strip": "🔥 هام جداً — لازم تكون في إيد كل مهندس · نظام USCS لتصنيف التربة",
-    "summary": {
-      "id": "astm-d2487",
-      "verified": true
-    },
-    "edition": {
-      "designation": "ASTM D2487-17(2025)",
-      "status": "active",
-      "src": "store.astm.org/d2487-17r25.html"
-    },
-    "fileEdition": "D2487-17 (2025)",
-    "infographic": "images/elkasaby_astm_d2487_v2_approved.png",
-    "quiz": {
-      "slug": "d2487",
-      "count": "٤١"
-    },
-    "related": [
-      "AASHTO M 145",
-      "ASTM D4318",
-      "ASTM D6913"
-    ]
+  "related": [
+   "ASTM C173/C173M-16",
+   "ASTM C138",
+   "ASTM C172"
+  ]
+ },
+ {
+  "code": "ASTM C805",
+  "title": "اختبار رقم الارتداد للخرسانة المتصلدة بمطرقة الارتداد — الشميدت هامر (Rebound Number of Hardened Concrete)",
+  "desc": "دليل ASTM C805/C805M-25 بيشرح اختبار رقم الارتداد (الشميدت هامر) خطوة بخطوة: تجهيز السطح بالحجر الساحج، عشر قراءات في كل منطقة اختبار بمسافات لا تقل عن 25 مم بين النقاط و50 مم من الحواف، حساب المتوسط واستبعاد القراءة اللي بتفرق أكتر من 6.0 وحدة، معامل تصحيح اتجاه الجهاز، وتقرير النتائج، وإزاي تبني علاقة ارتباط بين رقم الارتداد ومقاومة الضغط من الكورات. الاختبار غير متلف والرقم الناتج مؤشر مقارن مش مقاومة مباشرة.",
+  "group": "ASTM",
+  "topic": "خرسانة",
+  "fileName": "specs/ASTM/ASTM C805-Mo.elkasaby.pdf",
+  "pages": 19,
+  "dateAdded": "2026-12",
+  "strip": "🆕 اختبار غير متلف — 19 صفحة شرح + ملخص عربي + إنفوجرافيك",
+  "summary": {
+   "id": "astm-c805",
+   "verified": true,
+   "file": "ملخص-ASTM-C805"
   },
-  {
-    "code": "ASTM C597",
-    "title": "مواصفة اختبار سرعة الموجات فوق الصوتية خلال الخرسانة (Pulse Velocity Through Concrete)",
-    "desc": "مواصفة ASTM C597 هي المرجع القياسي لقياس سرعة الموجات فوق الصوتية (Pulse Velocity) خلال الخرسانة، وهو اختبار غير إتلافي بنعرف بيه مدى تجانس الخرسانة وجودتها من غير ما نكسر أو نسحب منها عينة. المواصفة بتشرح إزاي نقيس زمن انتقال النبضة بين المرسل والمستقبل ونحسب السرعة من طول المسار على الزمن، وبتوضح طرق وضع المجسات المباشرة وشبه المباشرة والسطحية، وأهمية استخدام مادة ربط بين المجس وسطح الخرسانة وتأثير حديد التسليح والرطوبة على القراءة، وكمان معايرة الجهاز بقضيب مرجعي قبل الاستخدام. وبتساعد في اكتشاف الفراغات والشروخ الداخلية ومتابعة تغير خواص الخرسانة مع الزمن، عشان تطلع قراءات مظبوطة وموثوقة في المعمل والموقع.",
-    "group": "ASTM",
-    "topic": "خرسانة",
-    "fileName": "specs/ASTM/ASTM C597 - Mo.elkasaby.pdf",
-    "pages": 28,
-    "dateAdded": "2026-11",
-    "pinned": true,
-    "summary": {
-      "id": "astm-c597",
-      "verified": true
-    },
-    "edition": {
-      "designation": "ASTM C597-22",
-      "status": "active",
-      "src": "store.astm.org/c0597-22.html"
-    },
-    "fileEdition": "C597-22",
-    "infographic": "images/elkasaby_astm_c597_infographic.png",
-    "quiz": {
-      "slug": "c597",
-      "count": "٣٠"
-    }
+  "edition": {
+   "designation": "ASTM C805/C805M-25",
+   "status": "active",
+   "src": "store.astm.org/c0805_c0805m-25.html"
   },
-  {
-    "code": "ASTM D3080",
-    "title": "مواصفة اختبار القص المباشر للتربة تحت ظروف التصريف والتماسك (Direct Shear Test)",
-    "desc": "مواصفة ASTM D3080 هي المرجع القياسي لاختبار القص المباشر (Direct Shear Test) للتربة تحت ظروف التصريف بعد التماسك (Consolidated Drained)، واللي بنستخدمه عشان نحدد مقاومة القص للتربة وإزاي بتتصرف تحت أحمال عمودية مختلفة. المواصفة بتشرح تجهيز العينة وتشبيعها وتماسكها داخل صندوق القص (Shear Box)، وإزاي نحدد معدل القص المناسب عشان نضمن تصريف المياه أثناء الاختبار، وبتطلب اختبار ثلاث عينات على الأقل تحت إجهادات عمودية مختلفة. وكمان بتوضح رسم منحنيات إجهاد القص مقابل الإزاحة، ورسم مغلف الانهيار (Failure Envelope) لحساب زاوية الاحتكاك الداخلي وقوة التماسك، وبتأكد على نسبة سُمك العينة لأكبر حجم حبيبات، وأهمية ضبط الأحجار المسامية وأجهزة قياس الإزاحة والحمل عشان تطلع قرايات مظبوطة وموثوقة في المعمل.",
-    "group": "ASTM",
-    "topic": "تربة",
-    "fileName": "specs/ASTM/ASTM D3080 - Mo.elkasaby.pdf",
-    "pages": 81,
-    "dateAdded": "2026-11",
-    "pinned": true,
-    "summary": {
-      "id": "astm-d3080",
-      "verified": true
-    },
-    "edition": {
-      "designation": "ASTM D3080/D3080M-23e1",
-      "status": "active",
-      "src": "store.astm.org/d3080_d3080m-23e01.html"
-    },
-    "fileEdition": "D3080/D3080M-23",
-    "infographic": "images/elkasaby_astm_d3080_infographic.png",
-    "quiz": {
-      "slug": "d3080",
-      "count": "٢٨"
-    }
+  "fileEdition": "C805/C805M-25",
+  "infographic": "images/astm_c805_infographic.jpg",
+  "quiz": {
+   "slug": "c805",
+   "count": "٨٦"
   },
-  {
-    "code": "ASTM D7012",
-    "title": "مواصفة اختبار مقاومة الانضغاط ومعاملات المرونة لعينات الكور الصخري (Rock Core Specimens)",
-    "desc": "مواصفة ASTM D7012 هي المرجع القياسي لاختبار عينات الكور الصخري السليمة اللي بنستخدمها عشان نحدد مقاومة الانضغاط ومعاملات المرونة تحت حالات إجهاد ودرجات حرارة مختلفة. المواصفة بتضم أربع طرق اختبار أساسية بتشمل الضغط البسيط الحر والضغط ثلاثي المحاور المحصور بضغط هيدروليكي عشان نحاكي ظروف باطن الأرض بدقة، وكمان بتشرح إزاي نرسم منحنيات الإجهاد والانفعال ودوائر مور (Mohr Stress Circles) لحساب معامل ينج (Young's Modulus) ونسبة بواسون وزاوية الاحتكاك الداخلي وقوة التماسك. وبتأكد على شروط تجهيز وتسوية أسطوانة الكور ونسبة الطول للقطر، وأهمية استخدام الغشاء المرن (Flexible Membrane) وأجهزة قياس التشوه بدقة عشان تطلع قرايات مظبوطة وموثوقة في المعمل.",
-    "group": "ASTM",
-    "topic": "تربة",
-    "fileName": "specs/ASTM/ASTM D7012 - Mo.elkasaby.pdf",
-    "pages": 87,
-    "dateAdded": "2026-11",
-    "pinned": true,
-    "summary": {
-      "id": "astm-d7012",
-      "verified": true
-    },
-    "edition": {
-      "designation": "ASTM D7012-23",
-      "status": "active",
-      "src": "store.astm.org/d7012-23.html"
-    },
-    "fileEdition": "D7012-23",
-    "infographic": "images/elkasaby_astm_d7012_infographic_final.png",
-    "quiz": {
-      "slug": "d7012",
-      "count": "٣٠"
-    }
+  "related": [
+   "ASTM C42",
+   "ASTM C39",
+   "ASTM C597"
+  ]
+ },
+ {
+  "code": "BS 7263-1",
+  "title": "البلاطات والبردورات والقنوات والحواف والأرباع الخرسانية سابقة الصب (Precast Concrete Flags, Kerbs, Channels, Edgings and Quadrants - Part 1: Specification)",
+  "desc": "مواصفة BS 7263-1:1990 هي مرجع البلاطات والبردورات والقنوات والحواف والأرباع الخرسانية سابقة الصب: المقاسات والتفاوتات المسموحة، ومواد الخلطة ونسبة الهواء المحبوس، ومقاومة الانحناء والامتصاص، وإزاي تستلم الشحنة في المصنع أو الموقع وترفض اللي مش مطابق.",
+  "group": "BS",
+  "topic": "خرسانة",
+  "fileName": "specs/BS/BS 7263-1-1990.Mo.elkasaby.pdf",
+  "pages": 67,
+  "dateAdded": "2026-12",
+  "summary": {
+   "id": "bs-7263-1"
   },
-  {
-    "code": "ASTM C230",
-    "title": "مواصفة ترابيزة الانسياب (Flow Table) لاختبار قوام المونة والأسمنت الهيدروليكي",
-    "desc": "مواصفة ASTM C230 هي المرجع القياسي لترابيزة الانسياب (Flow Table) اللي بنستخدمها عشان نختبر قوام المونة والأسمنت الهيدروليكي. المواصفة بتشرح بالتفصيل مقاسات الترابيزة وآلية رفعها ونزولها مسافة محددة عشان نقيس الانسياب صح، وكمان بتحدد مواصفات القالب النحاس (Flow Mold) والفرجار اللي بنقيس بيه قطر المونة بعد ما تفرش على الترابيزة. وبتأكد على ضرورة تثبيت الترابيزة على قاعدة خرسانة متينة، وأهمية تزييت العمود بتاعها عشان تبقى الحركة ناعمة وتدينا قرايات مظبوطة وموثوقة في المعمل.",
-    "group": "ASTM",
-    "topic": "أسمنت",
-    "fileName": "specs/ASTM/ASTM C230 - Mo.elkasaby.pdf",
-    "pages": 21,
-    "dateAdded": "2026-08",
-    "pinned": true,
-    "summary": {
-      "id": "astm-c230"
-    },
-    "edition": {
-      "designation": "ASTM C230/C230M-23",
-      "status": "active",
-      "src": "store.astm.org/c0230_c0230m-23.html"
-    },
-    "fileEdition": "C230/C230M-14",
-    "infographic": "images/elkasaby_astm_c230_infographic.png",
-    "quiz": {
-      "slug": "c230",
-      "count": "٢٢"
-    }
+  "edition": {
+   "designation": "BS 7263-1:1990",
+   "status": "withdrawn",
+   "note": "مسحوبة 15 مارس 1994 — بديلها في الخط BS EN 1339:2003 للبلاطات وBS EN 1340:2003 للبردورات",
+   "src": "knowledge.bsigroup.com — BS 7263-1:1990 (Published 31 May 1990; withdrawal 15 Mar 1994); successors BS EN 1339:2003 / BS EN 1340:2003"
   },
-  {
-    "code": "ASTM D4718",
-    "title": "تصحيح الكثافة الجافة والمحتوى المائي للتربة المحتوية على حصى خشن",
-    "desc": "مواصفة ASTM D4718 هي الدليل القياسي المحوري لتصحيح نتائج الكثافة الجافة والمحتوى المائي للتربة اللي بتحتوي على حصى خشن بيتجاوز مناخل الفصل القياسية زي منخل رقم 4 أو منخل 3/4 بوصة وبتقدم المواصفة دي حلول ومعادلات حسابية دقيقة لمعالجة مشكلة تأثير الحصى سواء في المعمل لتحويل أقصى كثافة جافة ورطوبة أمثل للجزء الناعم إلى قيم مصححة للتربة الكلية أو في الموقع لعكس قراءات الكثافة الحقلية المأخوذة من الحفرة واستخراج الكثافة الفعلية للجزء الناعم فقط لمقارنتها المباشرة ببروكتور المعمل مع توضيح الحدود القصوى المسموحة لنسب الحصى واشتراطات التقرير الرسمي لضمان أقصى درجات الدقة والعدالة الفنية في ضبط جودة أعمال الدمك",
-    "group": "ASTM",
-    "topic": "تربة",
-    "fileName": "specs/ASTM/ASTM D4718 -Mo.elkasaby.pdf",
-    "pages": 27,
-    "dateAdded": "2026-07",
-    "summary": {
-      "id": "astm-d4718"
-    },
-    "edition": {
-      "designation": "ASTM D4718/D4718M-15(2023)",
-      "status": "active",
-      "src": "store.astm.org/d4718_d4718m-15r23.html"
-    },
-    "fileEdition": "D4718/D4718M-15",
-    "infographic": "images/elkasaby_astm_d4718_infographic.png",
-    "quiz": {
-      "slug": "d4718",
-      "count": "٢٤"
-    }
+  "fileEdition": "BS 7263-1:1990",
+  "infographic": "images/bs_7263_1_infographic.png",
+  "quiz": {
+   "slug": "bs72631",
+   "count": "٤٥"
   },
-  {
-    "code": "ASTM C989",
-    "title": "مواصفة خبث الأفران المحبب المطحون GGBFS كمادة أسمنتية في الخرسانة",
-    "desc": "مواصفة ASTM C989 هي المرجع الأساسي لتقييم واعتماد خبث الأفران المحبب المطحون (Ground Granulated Blast-Furnace Slag - GGBFS) المستخدم كمادة أسمنتية في الخرسانة. في الدليل ده هتتعرف على درجات الخبث Grade 80 وGrade 100 وGrade 120، والمتطلبات الفيزيائية، ومؤشر نشاط الخبث Slag Activity Index، وطريقة قراءة شهادات المصنع Mill Test Report، مع شرح مبسط وأمثلة عملية تساعدك تطبق المواصفة بسهولة داخل المعمل أو في مراجعة واعتماد المواد.",
-    "group": "ASTM",
-    "topic": "أسمنت",
-    "fileName": "specs/ASTM/ASTEM C989 - Mo.elkasaby.pdf",
-    "pages": 47,
-    "dateAdded": "2026-07",
-    "pinned": true,
-    "summary": {
-      "id": "astm-c989"
-    },
-    "edition": {
-      "designation": "ASTM C989/C989M-26",
-      "status": "active",
-      "src": "store.astm.org/c0989_c0989m-26.html"
-    },
-    "fileEdition": "C989/C989M-16ˢ¹",
-    "infographic": "images/astm_c989_infographic.png",
-    "quiz": {
-      "slug": "c989",
-      "count": "٣٠"
-    }
+  "related": [
+   "ASTM C1433",
+   "ASTM C76",
+   "ASTM C913"
+  ]
+ },
+ {
+  "code": "ASTM C109/C109M-23",
+  "title": "اختبار مقاومة الضغط لمونة الأسمنت الهيدروليكي باستخدام مكعبات 50 مم (Compressive Strength of Hydraulic Cement Mortars - 2-in. or 50-mm Cube Specimens)",
+  "desc": "دليل ASTM C109/C109M-23 بيشرح إزاي تختبر مقاومة الضغط لمونة الأسمنت الهيدروليكي على مكعبات 50 مم، من تحضير العينات لحد الكسر وحساب النتيجة، بشرح خطوة خطوة تمشي عليه في المعمل.",
+  "group": "ASTM",
+  "topic": "أسمنت",
+  "fileName": "specs/ASTM/ASTM_C109-Mo.elkasaby.pdf",
+  "pages": 80,
+  "dateAdded": "2026-12",
+  "strip": "🤝 أُضيفت بناءً على طلب الزملاء — 80 صفحة",
+  "summary": {
+   "id": "astm-c109-c109m",
+   "verified": true,
+   "file": "ملخص-ASTM-C109"
   },
-  {
-    "code": "ASTM C1202",
-    "title": "اختبار نفاذية الخرسانة السريعة لأيونات الكلوريد (Rapid Chloride Permeability)",
-    "desc": "المواصفة ASTM C1202 هي المعيار القياسي لتقييم نفاذية الخرسانة لأيونات الكلوريد بطريقة سريعة عن طريق قياس قدرتها على التوصيل الكهربائي. يعتمد الاختبار على تعريض شريحة خرسانية بسمك خمسين مليمتر لفرق جهد كهربائي مستمر قدره ستون فولت لمدة ست ساعات متواصلة بين خليتين تحتويان على محلولي صوديوم كلوريد وصوديوم هيدروكسيد. يتم قياس الشحنة الكهربائية الكلية المارة بالكولوم لتعكس مدى مسامية الخرسانة وحجم الفراغات الداخلية بها، حيث تدل القراءات المنخفضة للكولومات على خرسانة عالية الكثافة والديمومة وقادرة على حماية حديد التسليح من الصدأ والتآكل في البيئات القاسية.",
-    "group": "ASTM",
-    "topic": "خرسانة",
-    "fileName": "specs/ASTM/ASTEM C1202- Mo.elkasaby.pdf",
-    "pages": 62,
-    "dateAdded": "2026-07",
-    "pinned": true,
-    "summary": {
-      "id": "astm-c1202"
-    },
-    "edition": {
-      "designation": "ASTM C1202-25",
-      "status": "active",
-      "src": "store.astm.org/c1202-25.html"
-    },
-    "fileEdition": "C1202-12",
-    "infographic": "images/astm_c1202_infographic.png",
-    "quiz": {
-      "slug": "c1202",
-      "count": "٣٠"
-    }
+  "edition": {
+   "designation": "ASTM C109/C109M-26a",
+   "status": "active",
+   "src": "store.astm.org/c0109_c0109m-26a.html"
   },
-  {
-    "code": "ASTM C1240",
-    "title": "مواصفة غبار السيليكا (Silica Fume) للاستخدام في الخرسانة والمونة",
-    "desc": "المواصفة القياسية ASTM C1240 هي الدستور والمرجع الأول في العالم اللي بيحكم لنا غبار السيليكا (السيلكا فيوم) إضافة إلى رقيقة جداً اللي بنحطها في الخرساني لذلك تطلع بأعلى كفاءة وقوة هندسية للعامة والمواصفة دي بتشرح لنا التفصيل الممل والأرقام الدقيقة كل الاختبارات الفيزيائية والكيميائية اللي بنعملها جوة المعمل من أول قياس الوزن النوعي باستخدام أجهزة البيكنوميتر الفعلية باستخدام أجهزة البيكنوميتر الشفافة في درجة حرارة الحمام بدقة متناهية تصل لـ ±0.5 درجة حرارة فحص الرطوبة والفقد بالاشتعال في الأفران المخصّصة والتباين الجيد لمدة 5 ميكرون، ونضمن إن المادة دي تقفل مسام الخرساني وتمنع نفاذية الكلوريدات وتزيد من عمر المنشأ. وعشان كده إحنا في البناء بنبسط لك كل بند في الكود ده وبنقوله للمحترف وللمبتدئ عشان يفهموا أسرارها ونقفل شغلنا صح وعالم مظبوط أي استشاري في الموقع إن شغلنا مطابق للمواصفة الدولية بالحرف.",
-    "group": "ASTM",
-    "topic": "إضافات",
-    "fileName": "specs/ASTM/ASTM C1240 - Mo.elkasaby.pdf",
-    "pages": 45,
-    "dateAdded": "2026-07",
-    "summary": {
-      "id": "astm-c1240",
-      "verified": true
-    },
-    "edition": {
-      "designation": "ASTM C1240-20",
-      "status": "active",
-      "src": "store.astm.org/c1240-20.html"
-    },
-    "fileEdition": "C1240-15",
-    "infographic": "images/astm_c1240_infographic.png",
-    "quiz": {
-      "slug": "c1240",
-      "count": "٣٠"
-    }
+  "fileEdition": "C109/C109M-23",
+  "infographic": "images/C109-infographic.jpg",
+  "quiz": {
+   "slug": "c109",
+   "count": "٤٤"
+  }
+ },
+ {
+  "code": "ASTM D4541-22",
+  "title": "اختبار قوة الاقتلاع لالتصاق الطلاءات باستخدام أجهزة الالتصاق المحمولة (Pull-Off Strength of Coatings Using Portable Adhesion Testers)",
+  "desc": "دليل ASTM D4541-22 (يوليو 2022) بيشرح إزاي تقيس قوة التصاق نظام الطلاء بالأسطح المعدنية بطريقة الاقتلاع بجهاز محمول، خطوة بخطوة من تجهيز السطح لحد قراءة النتيجة.",
+  "group": "ASTM",
+  "topic": "طلاءات",
+  "fileName": "specs/ASTM/ASTM_D4541-Mo.elkasaby.pdf",
+  "pages": 76,
+  "dateAdded": "2026-12",
+  "strip": "🤝 أُضيفت بناءً على طلب الزملاء — 76 صفحة",
+  "summary": {
+   "id": "astm-d4541",
+   "verified": true,
+   "file": "ملخص-ASTM-D4541"
   },
-  {
-    "code": "ASTM C618",
-    "title": "مواصفة الرماد الطائر والبوزولانا الطبيعية (Fly Ash & Natural Pozzolan)",
-    "desc": "مواصفة ASTM C618 هي الدستور والكتالوج المؤهل اللي بيمشي عليه أي حد عاوز يشتغل صح في الفلاي أش والبوزولانا الطبيعي ويتميز. الكود ده من الآخر جاي يقفل باب الاجتهادات ويديك المفاتيح رسمي تفرق بيها بين الطبقات الثلاثة المطلوبة N وF وC، وتعرف ميكانيكية وظيفة كل فئة. وجوه المواصفة دي هتنديك الفرق بين مادة محققة كيمياء صح ولا مغشوشة عن طريق قياس مجموع الأكاسيد الثلاثة ونسب الكبريت والرطوبة والفقدان بالاشتعال. ومش بس كده — دي بتنزلك المعمل اختبارات برج تنقيط السيولة والنعومة ومؤشر النشاط وثبات الحجم، وتأكدلك إن البودرة دي هتتفاعل وتديك المقاومة الأساسية مش مجرد حشو يملا الخلطة وخلاص. الكود كمان بيديك القوة القانونية إنك كمهندس جودة أو موقع ترفض أي شحنة ناقصة في الوزن أو مخزنة أكتر من 6 شهور، وتطالب المورد بشهادة تحليل معتمدة فيها كل تفاصيل الأكاسيد. من الآخر — ASTM C618 هتخليك فاهم أصول اللعبة ومسيطر على جودة الخرسانة وبتحميها من الكبريتات وتفاعل السيليكا على المدى البعيد بأعلى احترافية هندسية.",
-    "group": "ASTM",
-    "topic": "أسمنت",
-    "fileName": "specs/ASTM/ASTM C618.Mo.elkasaby.pdf",
-    "pages": 27,
-    "dateAdded": "2026-06",
-    "summary": {
-      "id": "astm-c618",
-      "verified": true
-    },
-    "edition": {
-      "designation": "ASTM C618-26",
-      "status": "active",
-      "src": "store.astm.org/c0618-26.html"
-    },
-    "fileEdition": "C618-15",
-    "infographic": "images/astm_c618_infographic.png",
-    "quiz": {
-      "slug": "c618",
-      "count": "٢١"
-    },
-    "related": [
-      "ASTM C150",
-      "ASTM C94",
-      "ACI 211.1-22"
-    ]
+  "edition": {
+   "designation": "ASTM D4541-22",
+   "status": "active",
+   "src": "store.astm.org/d4541-22.html"
   },
-  {
-    "code": "ASTM C143",
-    "title": "اختبار هبوط الخرسانة الطازجة (السلمب)",
-    "desc": "اختبار الهبوط (السلمب) هو أكثر من مجرد خطوات مكررة؛ هو المقياس الحقيقي لمدى النجاح الخرافي في تنفيذ دورها داخل الموقع. المواصفة ASTM C143 ليست مجرد إلكترونيات، بل هي دليل يحتوي على الوصول الخرساني من المحطة إلى مكان الصب بالقوام الصحيح، مما يمنع أي فجوات أو تعشيش مما يسمح بسلامة الهيكل. في هذا الملف، قمت بإنشاء النصوص المواصفة الدولية إلى لغة محددة ومباشرة، بعيدة عن التعقيد، للتركيز على جوهر الاختبار. ستكتشف هنا التعليمات التي تفرق بين النتيجة العشوائية والنتيجة الصغيرة الموثوقة، وتعلم كيف يحدث الكثير من الأسباب وغالباً ما يكون أفضل للخلطة. من الآن، ستكون القراءة التي ستحصل عليها من الموقع هي الأساس الموثوق الذي يعتمد على التكنولوجيا بكل ثقة واحترافية.",
-    "group": "ASTM",
-    "topic": "خرسانة",
-    "fileName": "specs/ASTM/ASTEM C143-Mo.elkasaby.pdf",
-    "pages": 24,
-    "dateAdded": "2026-06",
-    "summary": {
-      "id": "astm-c143",
-      "verified": true
-    },
-    "edition": {
-      "designation": "ASTM C143/C143M-26b",
-      "status": "active",
-      "src": "store.astm.org/c0143_c0143m-26b.html"
-    },
-    "fileEdition": "C143/C143M-15a",
-    "infographic": "images/astm_c143_infographic.png",
-    "quiz": {
-      "slug": "c143",
-      "count": "٢٢"
-    }
+  "fileEdition": "D4541-22",
+  "infographic": "images/D4541-infographic.jpg",
+  "quiz": {
+   "slug": "d4541",
+   "count": "٤١"
+  }
+ },
+ {
+  "code": "ASTM D2488-17ε1",
+  "title": "وصف التربة والتعرف عليها بالعين والإيد في الموقع (Description and Identification of Soils - Visual-Manual)",
+  "desc": "دليل ASTM D2488-17ε1 بيشرح إزاي توصف التربة في الموقع بالعين والإيد من غير معمل: تقدير نسب الحبيبات، وصف الحجم والشكل والزوايا، اللون والرائحة والرطوبة، واختبارات اللدونة وقوة الجفاف والتتميع. الوصف الميداني لا يغني عن التصنيف المعملي وفق D2487، والدليل يشرح إصدار 17ε1 مع تنبيه بوجود إصدار أحدث D2488-26.",
+  "group": "ASTM",
+  "topic": "تربة",
+  "fileName": "specs/ASTM/ASTM D2488- Mo.elkasaby.pdf",
+  "pages": 74,
+  "dateAdded": "2026-11",
+  "strip": "🆕 وصف التربة الميداني بالعين والإيد — 74 صفحة شرح كامل",
+  "summary": {
+   "id": "astm-d2488",
+   "verified": true
   },
-  {
-    "code": "ASTM D4944",
-    "title": "اختبار رطوبة التربة الميداني السريع بالكربيد",
-    "desc": "اختبار الـ Speedy بالمواصفة ASTM D4944 ليس مجرد إجراء روتيني يتم تنفيذه في الموقع — بل هو خط الدفاع الأول الذي يحدد جودة طبقات التربة ومدى جاهزيتها للدمك. الهدف الأساسي من الاختبار هو التقدير السريع والمباشر للمحتوى المائي في التربة من خلال التفاعل الكيميائي لغاز كربيد الكالسيوم، مما يضمن مطابقة التربة لنسبة الرطوبة المثالية قبل بدء عمليات الدمك أو الإنشاءات. في هذا الكارت، قمت بتفكيك المواصفة العالمية لأجزاء صغيرة وشرحها بأسلوب عملي ومبسط بعيداً عن صياغة الكتب المعقدة. هنا ستجد أسرار المهنة التي تفرق بين الفني المحترف وغيره، وكيفية تأمين نتائجك لتجنب أي أخطاء قد تضيع وقتك أو تتسبب في إعادة الاختبار. من الآن، عندما تقدم تقريرك للاستشاري، ستكون واثقاً تماماً في أرقامك وقرارك الفني.",
-    "group": "ASTM",
-    "topic": "تربة",
-    "fileName": "specs/ASTM/ASTEM D4944-Mo.elkasaby.pdf",
-    "pages": 35,
-    "dateAdded": "2026-06",
-    "summary": {
-      "id": "astm-d4944"
-    },
-    "edition": {
-      "designation": "ASTM D4944-25a",
-      "status": "active",
-      "src": "store.astm.org/d4944-25a.html"
-    },
-    "fileEdition": "D4944-18",
-    "infographic": "images/astm_d4944_infographic.png",
-    "quiz": {
-      "slug": "d4944",
-      "count": "٢٦"
-    }
+  "edition": {
+   "designation": "ASTM D2488-26",
+   "status": "active",
+   "src": "store.astm.org/d2488-26.html"
   },
-  {
-    "code": "ASTM D4959",
-    "title": "اختبار الرطوبة بالحرارة المباشرة (التجفيف المباشر)",
-    "desc": "اختبار الرطوبة بالحرارة المباشرة ASTM D4959 هو أكثر من مجرد تجفيف عينة على سخان؛ إنه ترمومتر الجودة الفعلي في مواقع الإنشاءات. يعتمد هذا الاختبار على منهجية دقيقة لتقدير المحتوى المائي، مما يوفر بيانات حاسمة تضمن الوصول إلى الكثافة الجافة المطلوبة للتربة وتجنب مخاطر الفشل الإنشائي. في هذه السلسلة، قمت بإعادة صياغة المواصفة الدولية لتصبح دليلاً عملياً مباشراً، بعيداً عن صياغات الكتب الجامدة. هنا، سنكشف أسرار التعامل مع العينات، وكيفية التحكم في الحرارة والتقليب للوصول إلى الكتلة الثابتة بمعايير دقيقة. بفضل هذه المنهجية، ستتحول نتائجك من مجرد أرقام يومية إلى مستندات فنية قوية تحمي سمعتك المهنية، وتمنحك الثقة الكاملة في كل قرار تتخذه داخل المعمل أو في الموقع أمام الاستشاري.",
-    "group": "ASTM",
-    "topic": "تربة",
-    "fileName": "specs/ASTM/ASTM D4959-Mo.elkasaby.pdf",
-    "pages": 33,
-    "dateAdded": "2026-06",
-    "summary": {
-      "id": "astm-d4959"
-    },
-    "edition": {
-      "designation": "ASTM D4959-24",
-      "status": "active",
-      "src": "store.astm.org/d4959-24.html"
-    },
-    "fileEdition": "D4959-16",
-    "infographic": "images/astm_d4959_infographic.png",
-    "quiz": {
-      "slug": "d4959",
-      "count": "٣١"
-    }
+  "fileEdition": "D2488-17ε1",
+  "infographic": "images/elkasaby_astm_d2488_infographic.png",
+  "quiz": {
+   "slug": "d2488",
+   "count": "٤٢"
   },
-  {
-    "code": "ASTM D1556",
-    "title": "اختبار المخروط الرملي لكثافة التربة في الموقع",
-    "desc": "اختبار المخروط الرملي D1556 مش خطوات بنعملها في الموقع — ده هو الميزان الحقيقي اللي بيقيم جودة طبقات الأرض عندك. وفي المواصفة دي فكتلك المواصفة العالمية الجديدة لأجزاء صغيرة وشرحها الصغير اللي بنستخدمها في مواقعنا، وذلك لصياغة الكتب المعقدة. وتجد هنا تريكات القضاء الخفيف اللي بتفرق بين الفنيين الشاطر والهاوي، وازاي تأمين نتايجك وتتجنب سبب اللي بتضيع وقتك — لذلك لما تقدم تقريرك تكون واثقاً في أرقامك وقرارك الفني أمام أي استشاري.",
-    "group": "ASTM",
-    "topic": "تربة",
-    "fileName": "specs/ASTM/ASTEM D1556-Mo.elkasaby.pdf",
-    "pages": 54,
-    "dateAdded": "2026-06",
-    "summary": {
-      "id": "astm-d1556",
-      "verified": true
-    },
-    "edition": {
-      "designation": "ASTM D1556/D1556M-24",
-      "status": "active",
-      "src": "store.astm.org/d1556_d1556m-24.html"
-    },
-    "fileEdition": "D1556/D1556M-15",
-    "infographic": "images/astm_d1556_infographic.png",
-    "quiz": {
-      "slug": "d1556",
-      "count": "٣٦"
-    }
+  "related": [
+   "AASHTO M 145",
+   "ASTM D2487-25",
+   "ASTM D4318"
+  ]
+ },
+ {
+  "code": "ASTM D4429-09a",
+  "title": "اختبار نسبة تحمل كاليفورنيا CBR للتربة في موقعها (CBR of Soils in Place)",
+  "desc": "شرح اختبار CBR الحقلي: مكبس 2 بوصة (50.8مم) بمعدل اختراق 0.05 بوصة/دقيقة تحت حمل الشاحنة وأوزان السريتشارج، قراءات الإجهاد والاختراق عند 0.1 و0.2 بوصة، وتصحيح المنحنى وحساب النسبة. تنبيه: الإصدار D4429-09a مسحوب منذ 2018 ويوجد بند عمل لإعادته، فالاستخدام التعاقدي يحتاج مراجعة مواصفات المشروع.",
+  "group": "ASTM",
+  "topic": "تربة",
+  "fileName": "specs/ASTM/ASTM D4429-Mo.elkasaby.pdf",
+  "pages": 23,
+  "dateAdded": "2026-11",
+  "strip": "⚠️ CBR حقلي — مسحوبة 2018 وبند عمل لإعادتها — 23 صفحة شرح",
+  "summary": {
+   "id": "astm-d4429"
   },
-  {
-    "code": "ASTM C1064",
-    "title": "قياس درجة حرارة الخرسانة الطازجة",
-    "desc": "قياس درجة حرارة الخرسانة (ASTM C1064) مش مجرد خطوة روتينية في الموقع، دي هي الترمومتر الحقيقي اللي بيطمنك على حالة الخرسانة قبل ما تبدأ صب. الهدف من المواصفة دي إننا نضمن تنفيذ الاختبار باحترافية، ونطلع نتيجة دقيقة بعيدة عن أي تأثيرات خارجية أو أخطاء بشرية ممكن تأثر على قراءة الجهاز. الفكرة إن كل درجة حرارة بتقيسها صح، هي خطوة أساسية بنبني بيها منشأ قوي ومطابق للمعايير العالمية، لأن دقة القراءة دي هي اللي بتحدد استقرار تفاعلات الخرسانة وتضمن جودتها في النهاية.",
-    "group": "ASTM",
-    "topic": "خرسانة",
-    "fileName": "specs/ASTM/ASTM C1064.Mo.elkasaby.pdf",
-    "pages": 13,
-    "dateAdded": "2026-06",
-    "summary": {
-      "id": "astm-c1064",
-      "verified": true
-    },
-    "edition": {
-      "designation": "ASTM C1064/C1064M-23",
-      "status": "active",
-      "src": "store.astm.org/c1064_c1064m-23.html"
-    },
-    "fileEdition": "C1064/C1064M-12",
-    "infographic": "images/astm_c1064_infographic.png",
-    "quiz": {
-      "slug": "c1064",
-      "count": "٢٢"
-    }
+  "edition": {
+   "designation": "ASTM D4429-09a",
+   "status": "withdrawn",
+   "note": "مسحوبة 2018 — لا بديل، والملخص بيشرحها زي ما هي",
+   "src": "store.astm.org/d4429-09a.html"
   },
-  {
-    "code": "ASTM C138",
-    "title": "قياس الكثافة الظاهرية والإنتاجية ونسبة الهواء للخرسانة الطازجة",
-    "desc": "مواصفة ASTM C138 هي ميزان المحطة والترمومتر اللي بيكشف حقيقة الخرسانة الطازجة في الموقع. لو عمرك استلمت خرسانة وحسيت إن الكمية اللي في الخلاطة أقل من المطلوبة، أو شاكك إن الخلطة مليانة هوا هيوقع المقاومة، فالمواصفة دي هي الحل! لأنها بتشرحلك إزاي تقيس الكثافة الفعلية (الوزن الحجمي) وتحسب الإنتاجية عشان تضمن إن المتر المكعب اللي طلبته واصلك كامل بالملي. وكمان بتكشفلك نسبة الهواء جوه الخلطة بالطريقة الوزنية. باختصار دي الأداة اللي بتخليك تراجع ورا محطة الخلط وتتأكد إن تصميم الخلطة اللي على الورق هو نفسه اللي بيتصب قدامك في الموقع، بدون أي تلاعب.",
-    "group": "ASTM",
-    "topic": "خرسانة",
-    "fileName": "specs/ASTM/ASTM C138.Mo.elkasaby.pdf",
-    "pages": 38,
-    "dateAdded": "2026-05",
-    "summary": {
-      "id": "astm-c138",
-      "verified": true
-    },
-    "edition": {
-      "designation": "ASTM C138/C138M-24a",
-      "status": "active",
-      "src": "store.astm.org/c0138_c0138m-24a.html"
-    },
-    "fileEdition": "C138/C138M-17a",
-    "infographic": "images/astm_c138_infographic.png",
-    "quiz": {
-      "slug": "c138",
-      "count": "٣٤"
-    },
-    "related": [
-      "ASTM C94",
-      "ASTM C39",
-      "ACI 211.1-22"
-    ]
+  "fileEdition": "D4429-09a",
+  "infographic": "images/elkasaby_astm_d4429_infographic.png",
+  "quiz": {
+   "slug": "d4429",
+   "count": "٣٤"
   },
-  {
-    "code": "BS EN 12390-3",
-    "title": "اختبار مقاومة الضغط على مكعبات وأسطوانات الخرسانة المتصلدة",
-    "desc": "مواصفة BS EN 12390-3 هي ميزان العدل والكلمة الأخيرة في الخرسانة! تخيل إنك صبيت سقف وتعبت جداً، وبعدين المكعب سقط في المعمل والمقاومة طلعت ضعيفة. هنا المواصفة دي بتنقذك، لأنها بتشرحلك بكل بساطة إزاي اختبار الكسر بيتعمل على أصوله — من أول ما تحط المكعب في المكنة وتظبط معدل التحميل، لحد ما يتكسر. والأهم إنها بتعلمك سر الصنعة وتخليك، أول ما تبص بعينك على شكل المكعب وهو مكسور، تعرف فوراً: هل العيب في الخرسانة بتاعتك؟ ولا المكنة هي اللي كسرت غلط؟ أو المكعب كان محطوط مايل؟ باختصار دي المواصفة اللي هتحميك كمهندس لسه بيبدأ، وتخليك تستلم نتيجة الكسر صح، وتضمن إن محدش يضحك عليك بتقرير معمل مضلل، وتطمن إن مجهودك في الموقع متسجل بالأرقام الحقيقية.",
-    "group": "BS",
-    "topic": "خرسانة",
-    "fileName": "specs/BS/BS EN 12390-3.Mo.elkasaby.pdf",
-    "pages": 54,
-    "dateAdded": "2026-05",
-    "summary": {
-      "id": "bs-en-12390-3"
-    },
-    "edition": {
-      "designation": "BS EN 12390-3:2019",
-      "status": "active",
-      "src": "knowledge.bsigroup.com (Current, 31 Jul 2019)"
-    },
-    "fileEdition": "BS EN 12390-3:2002",
-    "infographic": "images/bs_en_12390_3_infographic.png",
-    "quiz": {
-      "slug": "bsen123903",
-      "count": "٢٧"
-    },
-    "related": [
-      "ASTM C39",
-      "ASTM C42",
-      "ACI 214R-11"
-    ]
+  "related": [
+   "ASTM D1883",
+   "ASTM D1557",
+   "ASTM D4318"
+  ]
+ },
+ {
+  "code": "AASHTO M 145",
+  "title": "مواصفة تصنيف التربة وخلائط التربة والركام لأغراض إنشاء الطرق (Classification of Soils & Soil-Aggregate Mixtures for Highway Construction)",
+  "desc": "مواصفة AASHTO M 145 هي النظام المعتمد لتصنيف التربة وخلائط التربة والركام في أعمال الطرق، وبتقسّمها لمجموعات من A-1 لحد A-7 على أساس التدرج الحبيبي وحدود أتربرج. وبتديك دليل المجموعة (Group Index) اللي بتحكم بيه على صلاحية التربة كطبقة تحت الرصف (Subgrade) من ممتازة لضعيفة.",
+  "group": "AASHTO",
+  "topic": "تربة",
+  "fileName": "specs/AASHTO/AASHTO M 145.Mo.elkasaby.pdf",
+  "pages": 37,
+  "dateAdded": "2026-11",
+  "pinned": true,
+  "strip": "🔥 هام جداً لكل مهندس طرق — تصنيف التربة A-1 → A-7 ودليل المجموعة",
+  "summary": {
+   "id": "aashto-m-145",
+   "verified": true
   },
-  {
-    "code": "ASTM C128",
-    "title": "الوزن النوعي والامتصاص للركام الناعم (الرمال)",
-    "desc": "عمرك سألت نفسك ليه الخلطة بتفصل مية أو بتطلع ناشفة رغم إن أوزانك مظبوطة؟ السر كله مستخبي في الرمال! مواصفة ASTM C128 هي دليلك العملي لفك الشفرة والتغلب على الصدمة الشاملة من الركام الناعم أدق من 4.75 مم. في الملف ده هنبسطك لغز الوصول لحالة SSD باختبار المخروط والمدك خطوة بخطوة، وهنديك الخلاصة اللي تكتشف بيها أي أرقام مضروبة في تقارير المعمل في ثواني. المواصفة بتشرحلك ازاي تحسب 3 أنواع وزن نوعي: جاف في الفرن OD، ومشبع سطح جاف SSD، وظاهري — وكمان نسبة الامتصاص اللي بتفرق معاك في تصميم الخلطة. وبتديك حدود الدقة اللي تقبل بيها الفرق بين نتيجتين في معملك أو بينك وبين معمل تاني، وتأكد عليك تغسل العينة على منخل 75 ميكرون عشان البودرة ميضربوش الأرقام. حمل المواصفة دلوقتي واعرف ازاي تظبط نسبة المية للأسمنت W/C على الشعرة — متخليش حبة رمل تخدعك وتخرب مشروعك!",
-    "group": "ASTM",
-    "topic": "ركام",
-    "fileName": "specs/ASTM/ASTM C128.Mo.elkasaby.pdf",
-    "pages": 40,
-    "dateAdded": "2026-05",
-    "isNew": true,
-    "badgeText": "مهمة جداً 🌟",
-    "summary": {
-      "id": "astm-c128",
-      "verified": true
-    },
-    "edition": {
-      "designation": "ASTM C128-25",
-      "status": "active",
-      "src": "store.astm.org/c0128-25.html"
-    },
-    "fileEdition": "C128-22",
-    "infographic": "images/astm_c128_infographic.png",
-    "quiz": {
-      "slug": "c128",
-      "count": "٣٤"
-    },
-    "related": [
-      "ASTM C127",
-      "ASTM C136",
-      "ASTM C117"
-    ]
+  "edition": {
+   "designation": "AASHTO M 145-91 (2025)",
+   "status": "reapproved",
+   "src": "store.transportation.org 2025 reconfirmation register (DownloadContentFiles id=2552); item M145-91-UL"
   },
-  {
-    "code": "ASTM C270",
-    "title": "مواصفة المونة للبناء بالأحجار والطوب والبلوك",
-    "desc": "مواصفة ASTM C270 هي دستور المونة في المباني — بتقولك تختار Type M أو S أو N أو O إزاي حسب الحيطة شايلة ولا لأ، وفوق الأرض ولا تحتها. وتظبط القوة واحتباس المياه والهواء عشان تتجنب الشروخ والتزهير والتفكك. فيها جدول 2 للنسب الجاهزة تشتغل بيه في الموقع على طول، وجدول 1 لو هتعمل اختبار معمل. ودليل X1.1 يقولك تستخدم أنهي نوع في الأساسات والدروة والبلاط والأرصفة، وتخلص من مشاكل الرطوبة والتزهير من أولها.",
-    "group": "ASTM",
-    "topic": "خرسانة",
-    "fileName": "specs/ASTM/ASTM C270.Mo.elkasaby.pdf",
-    "pages": 107,
-    "dateAdded": "2026-05",
-    "isNew": true,
-    "badgeText": "بناءً على طلب الزملاء 🤝",
-    "summary": {
-      "id": "astm-c270"
-    },
-    "edition": {
-      "designation": "ASTM C270-26",
-      "status": "active",
-      "src": "store.astm.org/c0270-26.html"
-    },
-    "fileEdition": "C270-14a",
-    "infographic": "images/astm_c270_infographic_v3.png",
-    "quiz": {
-      "slug": "c270",
-      "count": "٣٥"
-    },
-    "related": [
-      "ASTM C150",
-      "ASTM C94",
-      "ASTM C39"
-    ]
+  "fileEdition": "M 145-91 (2004)",
+  "infographic": "images/elkasaby_aashto_m145_infographic.png",
+  "quiz": {
+   "slug": "m145",
+   "count": "٢٧"
   },
-  {
-    "code": "ASTM D6927",
-    "title": "اختبار مارشال للخلطات الأسفلتية (Marshall Stability)",
-    "desc": "مواصفة ASTM D6927 هي العمود الفقري لجودة الطرق؛ لأنها بتكشف لنا أسرار خلطة الأسفلت عن طريق اختبار مارشال. من خلال قيم (الثبات والانسياب)، بنقدر نضمن إن الطريق مش بس هيتحمل أوزان النقل التقيل من غير ما يحصل له 'تخدد أو تشوه لدن لكن كمان هيكون فيه النفس أو المرونة الكافية اللي تحميه من التشرخ. هي ببساطة 'تأمين شامل' إن الأسفلت هيعيش ويواجه أصعب ظروف التشغيل بكفاءة عالية.",
-    "group": "ASTM",
-    "topic": "أسفلت",
-    "fileName": "specs/ASTM/ASTM D6927.Mo.elkasaby.pdf",
-    "pages": 29,
-    "dateAdded": "2026-05",
-    "summary": {
-      "id": "astm-d6927"
-    },
-    "edition": {
-      "designation": "ASTM D6927-22",
-      "status": "active",
-      "src": "store.astm.org/d6927-22.html"
-    },
-    "fileEdition": "D6927-15",
-    "infographic": "images/astm_D6927_infographic.png",
-    "quiz": {
-      "slug": "d6927",
-      "count": "٢٩"
-    }
+  "related": [
+   "ASTM D2487-25",
+   "ASTM D4318",
+   "ASTM D1557"
+  ]
+ },
+ {
+  "code": "ASTM D2487-25",
+  "title": "مواصفة تصنيف التربة للأغراض الهندسية — النظام الموحّد USCS (Classification of Soils for Engineering Purposes)",
+  "desc": "مواصفة ASTM D2487-17(2025) هي نظام التصنيف الموحّد للتربة (USCS) للأغراض الهندسية، وبتحدد نوع التربة برمز زي GW وSM وCL وCH من التدرج الحبيبي ولدونة الجزء الناعم. وبتشرح خطوة بخطوة إزاي تقرأ نتايج المعمل (Cu وCc وLL وPI) وتوصل للاسم الصح للتربة اللي تتسمى بيه في التقرير.",
+  "group": "ASTM",
+  "topic": "تربة",
+  "fileName": "specs/ASTM/ASTM D2487-17(2025).Mo.elkasaby.pdf",
+  "pages": 46,
+  "dateAdded": "2026-11",
+  "pinned": true,
+  "strip": "🔥 هام جداً — لازم تكون في إيد كل مهندس · نظام USCS لتصنيف التربة",
+  "summary": {
+   "id": "astm-d2487",
+   "verified": true
   },
-  {
-    "code": "ASTM C31",
-    "title": "صنع وحفظ عينات الخرسانة في الموقع",
-    "desc": "مواصفة ASTM C31 هي دستور صناعة العينات لأنها بتعلمنا إزاي نصب ونعالج أسطوانات وكمرات الخرسانة في الموقع صح. المواصفة دي هي الضمان إن العينة اللي هتتكسر في المعمل بتمثل فعلاً قوة الخرسانة اللي في المنشأ، وبتحمينا من نتايج المقاومة 'الوهمية' اللي ممكن تطلع بسبب سوء التخزين أو النقل. هي ببساطة الأمانة في تجهيز العينة عشان ناخد قرار هندسي سليم بخصوص فك الشدات أو قبول الخلطة.",
-    "group": "ASTM",
-    "topic": "خرسانة",
-    "fileName": "specs/ASTM/ASTM C31.Mo.elkasaby.pdf",
-    "pages": 44,
-    "dateAdded": "2026-05",
-    "summary": {
-      "id": "astm-c31"
-    },
-    "edition": {
-      "designation": "ASTM C31/C31M-26b",
-      "status": "active",
-      "src": "store.astm.org/c0031_c0031m-26b.html"
-    },
-    "fileEdition": "C31/C31M-17",
-    "infographic": "images/img_18_9eec77e8.webp",
-    "quiz": {
-      "slug": "c31",
-      "count": "٣٢"
-    }
+  "edition": {
+   "designation": "ASTM D2487-17(2025)",
+   "status": "active",
+   "src": "store.astm.org/d2487-17r25.html"
   },
-  {
-    "code": "ASTM C172",
-    "title": "أخذ عينات الخرسانة الطازجة",
-    "desc": "مواصفة ASTM C172 هي 'حارس البوابة' لأي اختبار خرسانة؛ لأنها بتعلمنا إزاي ناخد عينة ممثلة وشاملة من قلب الخلاطة أو العربية. الاختبارات اللي بنعملها زي الهبوط أو المقاومة مش هيكون ليها أي قيمة لو العينة نفسها اتأخدت غلط. المواصفة دي بتضمن إن العينة اللي هتروح المعمل بتعبر فعلاً عن جودة الخرسانة اللي اتصبت في الموقع، مع الالتزام التام بتوقيتات الاختبار عشان نحافظ على خواص الخرسانة الطازة.",
-    "group": "ASTM",
-    "topic": "خرسانة",
-    "fileName": "specs/ASTM/ASTM C172.Mo.elkasaby.pdf",
-    "pages": 18,
-    "dateAdded": "2026-05",
-    "summary": {
-      "id": "astm-c172"
-    },
-    "edition": {
-      "designation": "ASTM C172/C172M-25",
-      "status": "active",
-      "src": "store.astm.org/c0172_c0172m-25.html"
-    },
-    "fileEdition": "C172/C172M-14a",
-    "infographic": "images/img_17_5340e537.webp",
-    "quiz": {
-      "slug": "c172",
-      "count": "٢٤"
-    }
+  "fileEdition": "D2487-17 (2025)",
+  "infographic": "images/elkasaby_astm_d2487_v2_approved.png",
+  "quiz": {
+   "slug": "d2487",
+   "count": "٤١"
   },
-  {
-    "code": "ASTM D1140",
-    "title": "المواد الأدق من منخل 75 ميكرون في التربة (بالغسيل)",
-    "desc": "مواصفة ASTM D1140 هي الفلتر الدقيق اللي بيكشف كمية المواد الناعمة (الطمي والطين) المستخبية جوه عينة التربة. وعشان النخل الجاف لوحده مش كفاية عشان يبين الحبيبات اللي بتعدي من منخل رقم 200 (75 ميكرون)، بنستخدم طريقة الغسيل عشان نضمن دقة الحسابات 100%. النتيجة دي هي حجر الزاوية في تصنيف التربة، وعليها بيتبني قرار قبول التربة للردم الإنشائي عشان نتفادى مخاطر الانتفاش وضعف ثبات الأرض مع الرطوبة.",
-    "group": "ASTM",
-    "topic": "تربة",
-    "fileName": "specs/ASTM/ASTM D1140.Mo.elkasaby.pdf",
-    "pages": 28,
-    "dateAdded": "2026-05",
-    "summary": {
-      "id": "astm-d1140"
-    },
-    "edition": {
-      "designation": "ASTM D1140-25",
-      "status": "active",
-      "src": "store.astm.org/d1140-25.html"
-    },
-    "fileEdition": "D1140-17",
-    "infographic": "images/img_16_0c285781.webp",
-    "quiz": {
-      "slug": "d1140",
-      "count": "٣٥"
-    }
+  "related": [
+   "AASHTO M 145",
+   "ASTM D4318",
+   "ASTM D6913"
+  ]
+ },
+ {
+  "code": "ASTM C597",
+  "title": "مواصفة اختبار سرعة الموجات فوق الصوتية خلال الخرسانة (Pulse Velocity Through Concrete)",
+  "desc": "مواصفة ASTM C597 هي المرجع القياسي لقياس سرعة الموجات فوق الصوتية (Pulse Velocity) خلال الخرسانة، وهو اختبار غير إتلافي بنعرف بيه مدى تجانس الخرسانة وجودتها من غير ما نكسر أو نسحب منها عينة. المواصفة بتشرح إزاي نقيس زمن انتقال النبضة بين المرسل والمستقبل ونحسب السرعة من طول المسار على الزمن، وبتوضح طرق وضع المجسات المباشرة وشبه المباشرة والسطحية، وأهمية استخدام مادة ربط بين المجس وسطح الخرسانة وتأثير حديد التسليح والرطوبة على القراءة، وكمان معايرة الجهاز بقضيب مرجعي قبل الاستخدام. وبتساعد في اكتشاف الفراغات والشروخ الداخلية ومتابعة تغير خواص الخرسانة مع الزمن، عشان تطلع قراءات مظبوطة وموثوقة في المعمل والموقع.",
+  "group": "ASTM",
+  "topic": "خرسانة",
+  "fileName": "specs/ASTM/ASTM C597 - Mo.elkasaby.pdf",
+  "pages": 28,
+  "dateAdded": "2026-11",
+  "pinned": true,
+  "summary": {
+   "id": "astm-c597",
+   "verified": true
   },
-  {
-    "code": "ASTM D3282",
-    "title": "التصنيف الهندسي للتربة — إنشاء مرحلة النقل",
-    "desc": "هذه المواصفة هي 'دليل الهوية' لأي نوع تربة تقابله في مكانه، وهي اللي بتحدد صلاحية الأرض دي تعتبر 'قاعدة' قوية للطريق أو ردم إنشائي يعتمد عليه. الاختبار بيعرفك تصنيف التربة ومجموعتها حسب نظام الآشتو، وهل هي تربة 'مستقرة' تقدر تشيل أحمال طبقات الرصف بأمان، ولا تربة ضعيفة ممكن انهيار في الطريق مع الزمن وتؤدي لظهور التشرخات. هذه النتيجة هي الأساس اللي بتبني عليه قرار الهندسي في قبول أو رفض التربة قبل أن تبدأ في أي أعمال إنشائية.",
-    "group": "ASTM",
-    "topic": "تربة",
-    "fileName": "specs/ASTM/ASTM D3282.Mo.elkasaby.pdf",
-    "pages": 33,
-    "dateAdded": "2026-04",
-    "summary": {
-      "id": "astm-d3282"
-    },
-    "edition": {
-      "designation": "ASTM D3282-24",
-      "status": "active",
-      "src": "store.astm.org/d3282-24.html"
-    },
-    "fileEdition": "D3282-15",
-    "infographic": "images/img_15_b2897253.webp",
-    "quiz": {
-      "slug": "d3282",
-      "count": "٣٠"
-    }
+  "edition": {
+   "designation": "ASTM C597-22",
+   "status": "active",
+   "src": "store.astm.org/c0597-22.html"
   },
-  {
-    "code": "ASTM C29",
-    "title": "الكثافة الظاهرية ونسبة الفراغات للركام",
-    "desc": "الاختبار ده بيجاوب على سؤالين: المتر المكعب من السن أو الرمل يوزن كام؟ وقد إيه فراغات فاضية بين الحبات؟ النتيجتين دول أساس تصميم أي خلطة خرسانة صح، عشان نعرف الكميات ونضمن إن الخرسانة متبقاش ضعيفة.",
-    "group": "ASTM",
-    "topic": "ركام",
-    "fileName": "specs/ASTM/ASTM C29.Mo.elkasaby.pdf",
-    "pages": 28,
-    "dateAdded": "2026-04",
-    "summary": {
-      "id": "astm-c29",
-      "verified": true
-    },
-    "edition": {
-      "designation": "ASTM C29/C29M-23",
-      "status": "active",
-      "src": "store.astm.org/c0029_c0029m-23.html"
-    },
-    "fileEdition": "C29/C29M-17a",
-    "infographic": "images/img_14_e065d2de.webp",
-    "quiz": {
-      "slug": "c29",
-      "count": "٣٢"
-    }
+  "fileEdition": "C597-22",
+  "infographic": "images/elkasaby_astm_c597_infographic.png",
+  "quiz": {
+   "slug": "c597",
+   "count": "٣٠"
+  }
+ },
+ {
+  "code": "ASTM D3080",
+  "title": "مواصفة اختبار القص المباشر للتربة تحت ظروف التصريف والتماسك (Direct Shear Test)",
+  "desc": "مواصفة ASTM D3080 هي المرجع القياسي لاختبار القص المباشر (Direct Shear Test) للتربة تحت ظروف التصريف بعد التماسك (Consolidated Drained)، واللي بنستخدمه عشان نحدد مقاومة القص للتربة وإزاي بتتصرف تحت أحمال عمودية مختلفة. المواصفة بتشرح تجهيز العينة وتشبيعها وتماسكها داخل صندوق القص (Shear Box)، وإزاي نحدد معدل القص المناسب عشان نضمن تصريف المياه أثناء الاختبار، وبتطلب اختبار ثلاث عينات على الأقل تحت إجهادات عمودية مختلفة. وكمان بتوضح رسم منحنيات إجهاد القص مقابل الإزاحة، ورسم مغلف الانهيار (Failure Envelope) لحساب زاوية الاحتكاك الداخلي وقوة التماسك، وبتأكد على نسبة سُمك العينة لأكبر حجم حبيبات، وأهمية ضبط الأحجار المسامية وأجهزة قياس الإزاحة والحمل عشان تطلع قرايات مظبوطة وموثوقة في المعمل.",
+  "group": "ASTM",
+  "topic": "تربة",
+  "fileName": "specs/ASTM/ASTM D3080 - Mo.elkasaby.pdf",
+  "pages": 81,
+  "dateAdded": "2026-11",
+  "pinned": true,
+  "summary": {
+   "id": "astm-d3080",
+   "verified": true
   },
-  {
-    "code": "BS EN 12390-8",
-    "title": "اختبار عمق نفاذية الماء في الخرسانة المتصلدة",
-    "desc": "اختبار بسيط بيقولك الخرسانة بتاعتك بتشرب مية قد إيه لما تضغط عليها 72 ساعة تحت ضغط ثابت. عشان تتأكد إن الخرسانة كثيفة ومش هتسرب مية في المنشآت اللي معرضة لرطوبة أو مياه جوفية، وتتجنب مشاكل الصدأ والعزل اللي بتخربلك المنشأ بعدين.",
-    "group": "BS",
-    "topic": "خرسانة",
-    "fileName": "specs/BS/BS EN 12390-8-2009.Mo.elkasaby.pdf",
-    "pages": 14,
-    "dateAdded": "2026-04",
-    "summary": {
-      "id": "bs-en-12390-8"
-    },
-    "edition": {
-      "designation": "BS EN 12390-8:2019",
-      "status": "active",
-      "src": "knowledge.bsigroup.com (Current, 31 Jul 2019)"
-    },
-    "fileEdition": "BS EN 12390-8:2009",
-    "infographic": "images/img_12_a9fd0ceb.webp",
-    "quiz": {
-      "slug": "bsen123908",
-      "count": "٢٢"
-    }
+  "edition": {
+   "designation": "ASTM D3080/D3080M-23e1",
+   "status": "active",
+   "src": "store.astm.org/d3080_d3080m-23e01.html"
   },
-  {
-    "code": "ASTM C511",
-    "title": "غرف المعالجة الرطبة وخزانات المياه لاختبارات الأسمنت والخرسانة",
-    "desc": "اشتراطات ضبط درجة الحرارة والرطوبة في غرف الحفظ لضمان دقة نتائج الكسر ومنع سحب الكالسيوم من العينات وتجنب النتائج الوهمية التي تظلم جودة خرسانتك في الموقع والمحطة.",
-    "group": "ASTM",
-    "topic": "أسمنت",
-    "fileName": "specs/ASTM/ASTM.C511.Mo.elkasaby.pdf",
-    "pages": 14,
-    "dateAdded": "2026-04",
-    "summary": {
-      "id": "astm-c511"
-    },
-    "edition": {
-      "designation": "ASTM C511-21",
-      "status": "active",
-      "src": "store.astm.org/c0511-21.html"
-    },
-    "fileEdition": "C511-19",
-    "infographic": "images/img_11_684f382d.webp",
-    "quiz": {
-      "slug": "c511",
-      "count": "٢٤"
-    },
-    "related": [
-      "ASTM C150",
-      "ASTM C109",
-      "ASTM C31"
-    ]
+  "fileEdition": "D3080/D3080M-23",
+  "infographic": "images/elkasaby_astm_d3080_infographic.png",
+  "quiz": {
+   "slug": "d3080",
+   "count": "٢٨"
+  }
+ },
+ {
+  "code": "ASTM D7012",
+  "title": "مواصفة اختبار مقاومة الانضغاط ومعاملات المرونة لعينات الكور الصخري (Rock Core Specimens)",
+  "desc": "مواصفة ASTM D7012 هي المرجع القياسي لاختبار عينات الكور الصخري السليمة اللي بنستخدمها عشان نحدد مقاومة الانضغاط ومعاملات المرونة تحت حالات إجهاد ودرجات حرارة مختلفة. المواصفة بتضم أربع طرق اختبار أساسية بتشمل الضغط البسيط الحر والضغط ثلاثي المحاور المحصور بضغط هيدروليكي عشان نحاكي ظروف باطن الأرض بدقة، وكمان بتشرح إزاي نرسم منحنيات الإجهاد والانفعال ودوائر مور (Mohr Stress Circles) لحساب معامل ينج (Young's Modulus) ونسبة بواسون وزاوية الاحتكاك الداخلي وقوة التماسك. وبتأكد على شروط تجهيز وتسوية أسطوانة الكور ونسبة الطول للقطر، وأهمية استخدام الغشاء المرن (Flexible Membrane) وأجهزة قياس التشوه بدقة عشان تطلع قرايات مظبوطة وموثوقة في المعمل.",
+  "group": "ASTM",
+  "topic": "تربة",
+  "fileName": "specs/ASTM/ASTM D7012 - Mo.elkasaby.pdf",
+  "pages": 87,
+  "dateAdded": "2026-11",
+  "pinned": true,
+  "summary": {
+   "id": "astm-d7012",
+   "verified": true
   },
-  {
-    "code": "ASTM C117",
-    "title": "المواد الأدق من منخل 75 ميكرون (الغسيل)",
-    "desc": "الشرح العربي الشامل لمواصفة ASTM C117: تحديد نسبة المواد الدقيقة العابرة من منخل رقم 200 (75 ميكرون) في الركام الخشن والناعم عن طريق الغسيل، أسلوب الاختبار خطوة بخطوة، تفسير النتائج وحدود القبول للخرسانة والأسفلت وفق ASTM C33 وASTM D3515.",
-    "group": "ASTM",
-    "topic": "ركام",
-    "fileName": "specs/ASTM/ASTM C117.Mo.elkasaby.pdf",
-    "pages": 18,
-    "dateAdded": "2026-04",
-    "summary": {
-      "id": "astm-c117",
-      "verified": true
-    },
-    "edition": {
-      "designation": "ASTM C117-23",
-      "status": "active",
-      "src": "store.astm.org/c0117-23.html"
-    },
-    "fileEdition": "C117-13",
-    "infographic": "images/img_10_10c5290a.webp",
-    "quiz": {
-      "slug": "c117",
-      "count": "٢٤"
-    },
-    "related": [
-      "ASTM C136",
-      "ASTM C142",
-      "ASTM D2419"
-    ]
+  "edition": {
+   "designation": "ASTM D7012-23",
+   "status": "active",
+   "src": "store.astm.org/d7012-23.html"
   },
-  {
-    "code": "ASTM D2419",
-    "title": "اختبار المكافى الرملي (Sand Equivalent)",
-    "desc": "الشرح العربي الشامل لمواصفة ASTM D2419: قياس نسبة المواد الطينية والضارة في الرمل والركام الناعم، أسلوب الاختبار خطوة بخطوة، تفسير النتائج وحدود القبول والرفض للخرسانة والأسفلت.",
-    "group": "ASTM",
-    "topic": "ركام",
-    "fileName": "specs/ASTM/ASTM D2419.Mo.elkkasaby.pdf",
-    "pages": 66,
-    "dateAdded": "2026-03",
-    "summary": {
-      "id": "astm-d2419",
-      "verified": true
-    },
-    "edition": {
-      "designation": "ASTM D2419-22",
-      "status": "active",
-      "src": "store.astm.org/d2419-22.html"
-    },
-    "fileEdition": "D2419-14",
-    "infographic": "images/img_09_f4235517.webp",
-    "quiz": {
-      "slug": "d2419",
-      "count": "٣٦"
-    },
-    "related": [
-      "ASTM C117",
-      "ASTM C136",
-      "ASTM C127"
-    ]
+  "fileEdition": "D7012-23",
+  "infographic": "images/elkasaby_astm_d7012_infographic_final.png",
+  "quiz": {
+   "slug": "d7012",
+   "count": "٣٠"
+  }
+ },
+ {
+  "code": "ASTM C230",
+  "title": "مواصفة ترابيزة الانسياب (Flow Table) لاختبار قوام المونة والأسمنت الهيدروليكي",
+  "desc": "مواصفة ASTM C230 هي المرجع القياسي لترابيزة الانسياب (Flow Table) اللي بنستخدمها عشان نختبر قوام المونة والأسمنت الهيدروليكي. المواصفة بتشرح بالتفصيل مقاسات الترابيزة وآلية رفعها ونزولها مسافة محددة عشان نقيس الانسياب صح، وكمان بتحدد مواصفات القالب النحاس (Flow Mold) والفرجار اللي بنقيس بيه قطر المونة بعد ما تفرش على الترابيزة. وبتأكد على ضرورة تثبيت الترابيزة على قاعدة خرسانة متينة، وأهمية تزييت العمود بتاعها عشان تبقى الحركة ناعمة وتدينا قرايات مظبوطة وموثوقة في المعمل.",
+  "group": "ASTM",
+  "topic": "أسمنت",
+  "fileName": "specs/ASTM/ASTM C230 - Mo.elkasaby.pdf",
+  "pages": 21,
+  "dateAdded": "2026-08",
+  "pinned": true,
+  "summary": {
+   "id": "astm-c230"
   },
-  {
-    "code": "ASTM C494",
-    "title": "الإضافات الكيميائية للخرسانة",
-    "desc": "الشرح العربي الشامل لمواصفة ASTM C494/C494M-17: الأنواع الثمانية A-S، آلية عمل كل إضافة، جدول المتطلبات الفيزيائية، بروتوكول البصمة والكشف، وأمثلة عملية من الموقع .",
-    "group": "ASTM",
-    "topic": "إضافات",
-    "fileName": "specs/ASTM/ASTM C494.Mo.elkasaby.pdf",
-    "pages": 78,
-    "dateAdded": "2026-03",
-    "isHot": true,
-    "summary": {
-      "id": "astm-c494",
-      "verified": true
-    },
-    "edition": {
-      "designation": "ASTM C494/C494M-24",
-      "status": "active",
-      "src": "store.astm.org/c0494_c0494m-24.html"
-    },
-    "fileEdition": "C494/C494M-17",
-    "infographic": "images/img_08_0b6cda60.webp",
-    "quiz": {
-      "slug": "c494",
-      "count": "٣٧"
-    },
-    "related": [
-      "ASTM C94",
-      "ASTM C150",
-      "ACI 211.1-22"
-    ]
+  "edition": {
+   "designation": "ASTM C230/C230M-23",
+   "status": "active",
+   "src": "store.astm.org/c0230_c0230m-23.html"
   },
-  {
-    "code": "ASTM C150",
-    "title": "مواصفة الأسمنت البورتلاندي",
-    "desc": "الشرح العربي الشامل لمواصفة ASTM C150: أنواع الأسمنت العشرة، المتطلبات الكيميائية والفيزيائية، حسابات Bogue، جداول التركيب، وشهادة Mill Test Report - مع شرح مبسط .",
-    "group": "ASTM",
-    "topic": "أسمنت",
-    "fileName": "specs/ASTM/ASTM C150.Mo.elkasaby.pdf",
-    "pages": 48,
-    "dateAdded": "2026-02",
-    "isHot": true,
-    "summary": {
-      "id": "astm-c150",
-      "verified": true
-    },
-    "edition": {
-      "designation": "ASTM C150/C150M-24",
-      "status": "active",
-      "src": "store.astm.org/c0150_c0150m-24.html"
-    },
-    "fileEdition": "C150/C150M-17",
-    "infographic": "images/img_07_3b255d55.webp",
-    "quiz": {
-      "slug": "c150",
-      "count": "٣٢"
-    },
-    "related": [
-      "ASTM C494",
-      "ASTM C94",
-      "ACI 211.1-22"
-    ]
+  "fileEdition": "C230/C230M-14",
+  "infographic": "images/elkasaby_astm_c230_infographic.png",
+  "quiz": {
+   "slug": "c230",
+   "count": "٢٢"
+  }
+ },
+ {
+  "code": "ASTM D4718",
+  "title": "تصحيح الكثافة الجافة والمحتوى المائي للتربة المحتوية على حصى خشن",
+  "desc": "مواصفة ASTM D4718 هي الدليل القياسي المحوري لتصحيح نتائج الكثافة الجافة والمحتوى المائي للتربة اللي بتحتوي على حصى خشن بيتجاوز مناخل الفصل القياسية زي منخل رقم 4 أو منخل 3/4 بوصة وبتقدم المواصفة دي حلول ومعادلات حسابية دقيقة لمعالجة مشكلة تأثير الحصى سواء في المعمل لتحويل أقصى كثافة جافة ورطوبة أمثل للجزء الناعم إلى قيم مصححة للتربة الكلية أو في الموقع لعكس قراءات الكثافة الحقلية المأخوذة من الحفرة واستخراج الكثافة الفعلية للجزء الناعم فقط لمقارنتها المباشرة ببروكتور المعمل مع توضيح الحدود القصوى المسموحة لنسب الحصى واشتراطات التقرير الرسمي لضمان أقصى درجات الدقة والعدالة الفنية في ضبط جودة أعمال الدمك",
+  "group": "ASTM",
+  "topic": "تربة",
+  "fileName": "specs/ASTM/ASTM D4718 -Mo.elkasaby.pdf",
+  "pages": 27,
+  "dateAdded": "2026-07",
+  "summary": {
+   "id": "astm-d4718"
   },
-  {
-    "code": "ASTM D1883",
-    "title": "اختبار نسبة تحمل كاليفورنيا (CBR)",
-    "desc": "الشرح التفصيلي الكامل لاختبار CBR في المختبر، يشمل تجهيز العينات والغمر بالمياه وعملية الغرز لحساب قوة تحمل التربة والركام.",
-    "group": "ASTM",
-    "topic": "تربة",
-    "fileName": "specs/ASTM/ASTM D1883-Mo.elkasaby.pdf",
-    "pages": 52,
-    "dateAdded": "2026-02",
-    "summary": {
-      "id": "astm-d1883",
-      "verified": true
-    },
-    "edition": {
-      "designation": "ASTM D1883-21",
-      "status": "active",
-      "src": "store.astm.org/d1883-21.html"
-    },
-    "fileEdition": "D1883-16",
-    "infographic": "images/img_06_5b50cd22.webp",
-    "quiz": {
-      "slug": "d1883",
-      "count": "٣٤"
-    },
-    "related": [
-      "ASTM D1557",
-      "ASTM D4318",
-      "ASTM D854"
-    ]
+  "edition": {
+   "designation": "ASTM D4718/D4718M-15(2023)",
+   "status": "active",
+   "src": "store.astm.org/d4718_d4718m-15r23.html"
   },
-  {
-    "code": "ASTM C913",
-    "title": "المنشآت الخرسانية مسبقة الصب",
-    "desc": "الشرح الكامل لمواصفة ASTM C913 الخاصة بغرف التفتيش والمطابق، مع شرح كلاس التحمل وحسابات ضغط التربة والمياه الجوفية.",
-    "group": "ASTM",
-    "topic": "مواسير",
-    "fileName": "specs/ASTM/ASTM C913.Mo.elkasaby.pdf",
-    "pages": 36,
-    "dateAdded": "2026-02",
-    "summary": {
-      "id": "astm-c913"
-    },
-    "edition": {
-      "designation": "ASTM C913-16",
-      "status": "superseded",
-      "note": "الملخص بيشرح C913-16 — فيه أحدث: C913-23",
-      "src": "store.astm.org/c0913-23.html"
-    },
-    "fileEdition": "C913-16",
-    "infographic": "images/imagesimg_19_9eec78e9.webp.png",
-    "quiz": {
-      "slug": "c913",
-      "count": "٣٠"
-    }
+  "fileEdition": "D4718/D4718M-15",
+  "infographic": "images/elkasaby_astm_d4718_infographic.png",
+  "quiz": {
+   "slug": "d4718",
+   "count": "٢٤"
+  }
+ },
+ {
+  "code": "ASTM C989",
+  "title": "مواصفة خبث الأفران المحبب المطحون GGBFS كمادة أسمنتية في الخرسانة",
+  "desc": "مواصفة ASTM C989 هي المرجع الأساسي لتقييم واعتماد خبث الأفران المحبب المطحون (Ground Granulated Blast-Furnace Slag - GGBFS) المستخدم كمادة أسمنتية في الخرسانة. في الدليل ده هتتعرف على درجات الخبث Grade 80 وGrade 100 وGrade 120، والمتطلبات الفيزيائية، ومؤشر نشاط الخبث Slag Activity Index، وطريقة قراءة شهادات المصنع Mill Test Report، مع شرح مبسط وأمثلة عملية تساعدك تطبق المواصفة بسهولة داخل المعمل أو في مراجعة واعتماد المواد.",
+  "group": "ASTM",
+  "topic": "أسمنت",
+  "fileName": "specs/ASTM/ASTEM C989 - Mo.elkasaby.pdf",
+  "pages": 47,
+  "dateAdded": "2026-07",
+  "pinned": true,
+  "summary": {
+   "id": "astm-c989"
   },
-  {
-    "code": "ASTM C142",
-    "title": "الكتل الطينية والحبيبات القابلة للتفتت",
-    "desc": "شرح مفصل لاختبار فحص الكتل الطينية داخل الركام لضمان قوة تماسك الخرسانة وطول عمرها الافتراضي.",
-    "group": "ASTM",
-    "topic": "ركام",
-    "fileName": "specs/ASTM/ASTM C142-Mo.elkasaby.pdf",
-    "pages": 11,
-    "dateAdded": "2026-02",
-    "summary": {
-      "id": "astm-c142"
-    },
-    "edition": {
-      "designation": "ASTM C142/C142M-17(2023)",
-      "status": "active",
-      "src": "store.astm.org/c0142_c0142m-17r23.html"
-    },
-    "fileEdition": "C142/C142M-10",
-    "infographic": "images/img_18_9eec78e8.webp",
-    "quiz": {
-      "slug": "c142",
-      "count": "٢٢"
-    }
+  "edition": {
+   "designation": "ASTM C989/C989M-26",
+   "status": "active",
+   "src": "store.astm.org/c0989_c0989m-26.html"
   },
-  {
-    "code": "ACI 211.1-22",
-    "title": "تصميم الخلطات الخرسانية (الإصدار الحديث)",
-    "desc": "الشرح التفصيلي لأحدث إصدار من مواصفة ACI لتصميم الخلطات الخرسانية العادية والثقيلة والكتلية مع أمثلة تطبيقية.",
-    "group": "ACI",
-    "topic": "خرسانة",
-    "fileName": "specs/ACI/31-ACI 211.1-22-Mo.elkasaby.pdf",
-    "pages": 176,
-    "dateAdded": "2025-11",
-    "isHot": true,
-    "alsoFiles": [
-      {
-        "code": "ACI 211",
-        "title": "تصميم خلطات الخرسانة (Mix Design)",
-        "fileName": "specs/ACI/تصميم خلطة خرسانة ACI211.pdf",
-        "pages": 26
-      }
-    ],
-    "summary": {
-      "id": "aci-211-1",
-      "verified": true
-    },
-    "edition": {
-      "designation": "ACI PRC-211.1-22",
-      "status": "unstated",
-      "label": "ضمن مجموعة ACI 2026",
-      "src": "concrete.org 2026 collection COLUSB26 (lists 211.1-22); store item 211122"
-    },
-    "fileEdition": "ACI PRC-211.1-22",
-    "infographic": "images/img_20_9eec78e9.webp",
-    "quiz": {
-      "slug": "aci211122",
-      "count": "٣٩"
-    },
-    "related": [
-      "ASTM C150",
-      "ASTM C94",
-      "ASTM C494"
-    ]
+  "fileEdition": "C989/C989M-16ˢ¹",
+  "infographic": "images/astm_c989_infographic.png",
+  "quiz": {
+   "slug": "c989",
+   "count": "٣٠"
+  }
+ },
+ {
+  "code": "ASTM C1202",
+  "title": "اختبار نفاذية الخرسانة السريعة لأيونات الكلوريد (Rapid Chloride Permeability)",
+  "desc": "المواصفة ASTM C1202 هي المعيار القياسي لتقييم نفاذية الخرسانة لأيونات الكلوريد بطريقة سريعة عن طريق قياس قدرتها على التوصيل الكهربائي. يعتمد الاختبار على تعريض شريحة خرسانية بسمك خمسين مليمتر لفرق جهد كهربائي مستمر قدره ستون فولت لمدة ست ساعات متواصلة بين خليتين تحتويان على محلولي صوديوم كلوريد وصوديوم هيدروكسيد. يتم قياس الشحنة الكهربائية الكلية المارة بالكولوم لتعكس مدى مسامية الخرسانة وحجم الفراغات الداخلية بها، حيث تدل القراءات المنخفضة للكولومات على خرسانة عالية الكثافة والديمومة وقادرة على حماية حديد التسليح من الصدأ والتآكل في البيئات القاسية.",
+  "group": "ASTM",
+  "topic": "خرسانة",
+  "fileName": "specs/ASTM/ASTEM C1202- Mo.elkasaby.pdf",
+  "pages": 62,
+  "dateAdded": "2026-07",
+  "pinned": true,
+  "summary": {
+   "id": "astm-c1202"
   },
-  {
-    "code": "ASTM D1195",
-    "title": "اختبار التحميل اللوحي المتكرر",
-    "desc": "شرح كامل لمواصفة تعيين مرونة التربة ومكونات الرصف عبر دورات التحميل المتكرر.",
-    "group": "ASTM",
-    "topic": "تربة",
-    "fileName": "specs/ASTM/ASTM D1195.Mo.elkasaby.pdf",
-    "pages": 15,
-    "dateAdded": "2026-02",
-    "summary": {
-      "id": "astm-d1195"
-    },
-    "edition": {
-      "designation": "ASTM D1195M-09",
-      "status": "superseded",
-      "note": "الملخص بيشرح D1195M-09 — فيه أحدث: D1195/D1195M-21(2026)",
-      "src": "store.astm.org/d1195_d1195m-21r26.html"
-    },
-    "fileEdition": "D1195/D1195M-09 (2015)",
-    "infographic": "images/astm_d1195_infographic.png",
-    "quiz": {
-      "slug": "d1195",
-      "count": "٢٣"
-    }
+  "edition": {
+   "designation": "ASTM C1202-25",
+   "status": "active",
+   "src": "store.astm.org/c1202-25.html"
   },
-  {
-    "code": "ASTM D1196",
-    "title": "اختبار التحميل اللوحي غير المتكرر",
-    "desc": "الدليل العملي لحساب معامل رد فعل تربة التأسيس k-value وقدرة التحمل.",
-    "group": "ASTM",
-    "topic": "تربة",
-    "fileName": "specs/ASTM/ASTM D1196.Mo.elkasaby.pdf",
-    "pages": 13,
-    "dateAdded": "2026-02",
-    "summary": {
-      "id": "astm-d1196"
-    },
-    "edition": {
-      "designation": "ASTM D1196M-12",
-      "status": "superseded",
-      "note": "الملخص بيشرح D1196M-12 — فيه أحدث: D1196/D1196M-24",
-      "src": "store.astm.org/d1196_d1196m-24.html"
-    },
-    "fileEdition": "D1196/D1196M-12 (2016)",
-    "quiz": {
-      "slug": "d1196",
-      "count": "١٨"
-    }
+  "fileEdition": "C1202-12",
+  "infographic": "images/astm_c1202_infographic.png",
+  "quiz": {
+   "slug": "c1202",
+   "count": "٣٠"
+  }
+ },
+ {
+  "code": "ASTM C1240",
+  "title": "مواصفة غبار السيليكا (Silica Fume) للاستخدام في الخرسانة والمونة",
+  "desc": "المواصفة القياسية ASTM C1240 هي الدستور والمرجع الأول في العالم اللي بيحكم لنا غبار السيليكا (السيلكا فيوم) إضافة إلى رقيقة جداً اللي بنحطها في الخرساني لذلك تطلع بأعلى كفاءة وقوة هندسية للعامة والمواصفة دي بتشرح لنا التفصيل الممل والأرقام الدقيقة كل الاختبارات الفيزيائية والكيميائية اللي بنعملها جوة المعمل من أول قياس الوزن النوعي باستخدام أجهزة البيكنوميتر الفعلية باستخدام أجهزة البيكنوميتر الشفافة في درجة حرارة الحمام بدقة متناهية تصل لـ ±0.5 درجة حرارة فحص الرطوبة والفقد بالاشتعال في الأفران المخصّصة والتباين الجيد لمدة 5 ميكرون، ونضمن إن المادة دي تقفل مسام الخرساني وتمنع نفاذية الكلوريدات وتزيد من عمر المنشأ. وعشان كده إحنا في البناء بنبسط لك كل بند في الكود ده وبنقوله للمحترف وللمبتدئ عشان يفهموا أسرارها ونقفل شغلنا صح وعالم مظبوط أي استشاري في الموقع إن شغلنا مطابق للمواصفة الدولية بالحرف.",
+  "group": "ASTM",
+  "topic": "إضافات",
+  "fileName": "specs/ASTM/ASTM C1240 - Mo.elkasaby.pdf",
+  "pages": 45,
+  "dateAdded": "2026-07",
+  "summary": {
+   "id": "astm-c1240",
+   "verified": true
   },
-  {
-    "code": "ASTM D854",
-    "title": "الوزن النوعي للتربة (Specific Gravity)",
-    "desc": "الشرح التفصيلي لاختبار الوزن النوعي باستخدام القنينة Pycnometer ومعادلات تصحيح الحرارة.",
-    "group": "ASTM",
-    "topic": "تربة",
-    "fileName": "specs/ASTM/ASTM D854.Mo.elkasaby.pdf",
-    "pages": 48,
-    "dateAdded": "2026-02",
-    "summary": {
-      "id": "astm-d854"
-    },
-    "edition": {
-      "designation": "ASTM D854-23",
-      "status": "active",
-      "src": "store.astm.org/d0854-23.html"
-    },
-    "fileEdition": "D854-14",
-    "infographic": "images/astm_d854_infographic.png",
-    "quiz": {
-      "slug": "d854",
-      "count": "٣٠"
-    },
-    "related": [
-      "ASTM D4318",
-      "ASTM D2216",
-      "ASTM D1883"
-    ]
+  "edition": {
+   "designation": "ASTM C1240-20",
+   "status": "active",
+   "src": "store.astm.org/c1240-20.html"
   },
-  {
-    "code": "ASTM D4318",
-    "title": "حدود أتربرج (Liquid & Plastic)",
-    "desc": "الشرح العملي الكامل لاختبارات حد السيولة واللدونة وطريقة حساب دليل اللدونة PI وتصنيف التربة.",
-    "group": "ASTM",
-    "topic": "تربة",
-    "fileName": "specs/ASTM/ASTM D4318-mo.elkasaby.pdf",
-    "pages": 99,
-    "dateAdded": "2025-10",
-    "summary": {
-      "id": "astm-d4318"
-    },
-    "edition": {
-      "designation": "ASTM D4318-26",
-      "status": "active",
-      "src": "store.astm.org/d4318-26.html"
-    },
-    "fileEdition": "D4318-10ε1",
-    "infographic": "images/astm_d4318_infographic.webp",
-    "quiz": {
-      "slug": "d4318",
-      "count": "٦٨"
-    },
-    "related": [
-      "ASTM D1883",
-      "ASTM D1557",
-      "ASTM D854"
-    ]
+  "fileEdition": "C1240-15",
+  "infographic": "images/astm_c1240_infographic.png",
+  "quiz": {
+   "slug": "c1240",
+   "count": "٣٠"
+  }
+ },
+ {
+  "code": "ASTM C618",
+  "title": "مواصفة الرماد الطائر والبوزولانا الطبيعية (Fly Ash & Natural Pozzolan)",
+  "desc": "مواصفة ASTM C618 هي الدستور والكتالوج المؤهل اللي بيمشي عليه أي حد عاوز يشتغل صح في الفلاي أش والبوزولانا الطبيعي ويتميز. الكود ده من الآخر جاي يقفل باب الاجتهادات ويديك المفاتيح رسمي تفرق بيها بين الطبقات الثلاثة المطلوبة N وF وC، وتعرف ميكانيكية وظيفة كل فئة. وجوه المواصفة دي هتنديك الفرق بين مادة محققة كيمياء صح ولا مغشوشة عن طريق قياس مجموع الأكاسيد الثلاثة ونسب الكبريت والرطوبة والفقدان بالاشتعال. ومش بس كده — دي بتنزلك المعمل اختبارات برج تنقيط السيولة والنعومة ومؤشر النشاط وثبات الحجم، وتأكدلك إن البودرة دي هتتفاعل وتديك المقاومة الأساسية مش مجرد حشو يملا الخلطة وخلاص. الكود كمان بيديك القوة القانونية إنك كمهندس جودة أو موقع ترفض أي شحنة ناقصة في الوزن أو مخزنة أكتر من 6 شهور، وتطالب المورد بشهادة تحليل معتمدة فيها كل تفاصيل الأكاسيد. من الآخر — ASTM C618 هتخليك فاهم أصول اللعبة ومسيطر على جودة الخرسانة وبتحميها من الكبريتات وتفاعل السيليكا على المدى البعيد بأعلى احترافية هندسية.",
+  "group": "ASTM",
+  "topic": "أسمنت",
+  "fileName": "specs/ASTM/ASTM C618.Mo.elkasaby.pdf",
+  "pages": 27,
+  "dateAdded": "2026-06",
+  "summary": {
+   "id": "astm-c618",
+   "verified": true
   },
-  {
-    "code": "ASTM C94",
-    "title": "مواصفة الخرسانة الجاهزة",
-    "desc": "الدليل الشامل للخرسانة الجاهزة: حدود القبول والرفض، ضبط وقت الصب، وقواعد إضافة المياه في الموقع.",
-    "group": "ASTM",
-    "topic": "خرسانة",
-    "fileName": "specs/ASTM/ASTM C94.Mo.elkasaby.pdf",
-    "pages": 96,
-    "dateAdded": "2025-12",
-    "isHot": true,
-    "summary": {
-      "id": "astm-c94",
-      "verified": true
-    },
-    "edition": {
-      "designation": "ASTM C94/C94M-26d",
-      "status": "active",
-      "src": "store.astm.org/c0094_c0094m-26d.html"
-    },
-    "fileEdition": "C94/C94M-24",
-    "infographic": "images/astm_c94_infographic.webp",
-    "quiz": {
-      "slug": "c94",
-      "count": "٣٥"
-    },
-    "related": [
-      "ASTM C494",
-      "ASTM C150",
-      "ASTM C39"
-    ]
+  "edition": {
+   "designation": "ASTM C618-26",
+   "status": "active",
+   "src": "store.astm.org/c0618-26.html"
   },
-  {
-    "code": "DIN 18134",
-    "title": "اختبار التحميل اللوحي",
-    "desc": "المواصفة الألمانية للاختبار التحميل Plate Load Test.",
-    "group": "أخرى",
-    "topic": "تربة",
-    "fileName": "specs/OTHER/DIN-18134-Mo.elkasaby.pdf",
-    "pages": 90,
-    "dateAdded": "2025-12",
-    "summary": {
-      "id": "din-18134"
-    },
-    "edition": {
-      "designation": "DIN 18134:2012-04",
-      "status": "active",
-      "src": "dinmedia.de (NORM AKTUELL)"
-    },
-    "fileEdition": "DIN 18134:2012-04",
-    "infographic": "images/DIN 18134_infographic.webp",
-    "quiz": {
-      "slug": "din18134",
-      "count": "٢٠"
-    }
+  "fileEdition": "C618-15",
+  "infographic": "images/astm_c618_infographic.png",
+  "quiz": {
+   "slug": "c618",
+   "count": "٢١"
   },
-  {
+  "related": [
+   "ASTM C150",
+   "ASTM C94",
+   "ACI 211.1-22"
+  ]
+ },
+ {
+  "code": "ASTM C143",
+  "title": "اختبار هبوط الخرسانة الطازجة (السلمب)",
+  "desc": "اختبار الهبوط (السلمب) هو أكثر من مجرد خطوات مكررة؛ هو المقياس الحقيقي لمدى النجاح الخرافي في تنفيذ دورها داخل الموقع. المواصفة ASTM C143 ليست مجرد إلكترونيات، بل هي دليل يحتوي على الوصول الخرساني من المحطة إلى مكان الصب بالقوام الصحيح، مما يمنع أي فجوات أو تعشيش مما يسمح بسلامة الهيكل. في هذا الملف، قمت بإنشاء النصوص المواصفة الدولية إلى لغة محددة ومباشرة، بعيدة عن التعقيد، للتركيز على جوهر الاختبار. ستكتشف هنا التعليمات التي تفرق بين النتيجة العشوائية والنتيجة الصغيرة الموثوقة، وتعلم كيف يحدث الكثير من الأسباب وغالباً ما يكون أفضل للخلطة. من الآن، ستكون القراءة التي ستحصل عليها من الموقع هي الأساس الموثوق الذي يعتمد على التكنولوجيا بكل ثقة واحترافية.",
+  "group": "ASTM",
+  "topic": "خرسانة",
+  "fileName": "specs/ASTM/ASTEM C143-Mo.elkasaby.pdf",
+  "pages": 24,
+  "dateAdded": "2026-06",
+  "summary": {
+   "id": "astm-c143",
+   "verified": true
+  },
+  "edition": {
+   "designation": "ASTM C143/C143M-26b",
+   "status": "active",
+   "src": "store.astm.org/c0143_c0143m-26b.html"
+  },
+  "fileEdition": "C143/C143M-15a",
+  "infographic": "images/astm_c143_infographic.png",
+  "quiz": {
+   "slug": "c143",
+   "count": "٢٢"
+  }
+ },
+ {
+  "code": "ASTM D4944",
+  "title": "اختبار رطوبة التربة الميداني السريع بالكربيد",
+  "desc": "اختبار الـ Speedy بالمواصفة ASTM D4944 ليس مجرد إجراء روتيني يتم تنفيذه في الموقع — بل هو خط الدفاع الأول الذي يحدد جودة طبقات التربة ومدى جاهزيتها للدمك. الهدف الأساسي من الاختبار هو التقدير السريع والمباشر للمحتوى المائي في التربة من خلال التفاعل الكيميائي لغاز كربيد الكالسيوم، مما يضمن مطابقة التربة لنسبة الرطوبة المثالية قبل بدء عمليات الدمك أو الإنشاءات. في هذا الكارت، قمت بتفكيك المواصفة العالمية لأجزاء صغيرة وشرحها بأسلوب عملي ومبسط بعيداً عن صياغة الكتب المعقدة. هنا ستجد أسرار المهنة التي تفرق بين الفني المحترف وغيره، وكيفية تأمين نتائجك لتجنب أي أخطاء قد تضيع وقتك أو تتسبب في إعادة الاختبار. من الآن، عندما تقدم تقريرك للاستشاري، ستكون واثقاً تماماً في أرقامك وقرارك الفني.",
+  "group": "ASTM",
+  "topic": "تربة",
+  "fileName": "specs/ASTM/ASTEM D4944-Mo.elkasaby.pdf",
+  "pages": 35,
+  "dateAdded": "2026-06",
+  "summary": {
+   "id": "astm-d4944"
+  },
+  "edition": {
+   "designation": "ASTM D4944-25a",
+   "status": "active",
+   "src": "store.astm.org/d4944-25a.html"
+  },
+  "fileEdition": "D4944-18",
+  "infographic": "images/astm_d4944_infographic.png",
+  "quiz": {
+   "slug": "d4944",
+   "count": "٢٦"
+  }
+ },
+ {
+  "code": "ASTM D4959",
+  "title": "اختبار الرطوبة بالحرارة المباشرة (التجفيف المباشر)",
+  "desc": "اختبار الرطوبة بالحرارة المباشرة ASTM D4959 هو أكثر من مجرد تجفيف عينة على سخان؛ إنه ترمومتر الجودة الفعلي في مواقع الإنشاءات. يعتمد هذا الاختبار على منهجية دقيقة لتقدير المحتوى المائي، مما يوفر بيانات حاسمة تضمن الوصول إلى الكثافة الجافة المطلوبة للتربة وتجنب مخاطر الفشل الإنشائي. في هذه السلسلة، قمت بإعادة صياغة المواصفة الدولية لتصبح دليلاً عملياً مباشراً، بعيداً عن صياغات الكتب الجامدة. هنا، سنكشف أسرار التعامل مع العينات، وكيفية التحكم في الحرارة والتقليب للوصول إلى الكتلة الثابتة بمعايير دقيقة. بفضل هذه المنهجية، ستتحول نتائجك من مجرد أرقام يومية إلى مستندات فنية قوية تحمي سمعتك المهنية، وتمنحك الثقة الكاملة في كل قرار تتخذه داخل المعمل أو في الموقع أمام الاستشاري.",
+  "group": "ASTM",
+  "topic": "تربة",
+  "fileName": "specs/ASTM/ASTM D4959-Mo.elkasaby.pdf",
+  "pages": 33,
+  "dateAdded": "2026-06",
+  "summary": {
+   "id": "astm-d4959"
+  },
+  "edition": {
+   "designation": "ASTM D4959-24",
+   "status": "active",
+   "src": "store.astm.org/d4959-24.html"
+  },
+  "fileEdition": "D4959-16",
+  "infographic": "images/astm_d4959_infographic.png",
+  "quiz": {
+   "slug": "d4959",
+   "count": "٣١"
+  }
+ },
+ {
+  "code": "ASTM D1556",
+  "title": "اختبار المخروط الرملي لكثافة التربة في الموقع",
+  "desc": "اختبار المخروط الرملي D1556 مش خطوات بنعملها في الموقع — ده هو الميزان الحقيقي اللي بيقيم جودة طبقات الأرض عندك. وفي المواصفة دي فكتلك المواصفة العالمية الجديدة لأجزاء صغيرة وشرحها الصغير اللي بنستخدمها في مواقعنا، وذلك لصياغة الكتب المعقدة. وتجد هنا تريكات القضاء الخفيف اللي بتفرق بين الفنيين الشاطر والهاوي، وازاي تأمين نتايجك وتتجنب سبب اللي بتضيع وقتك — لذلك لما تقدم تقريرك تكون واثقاً في أرقامك وقرارك الفني أمام أي استشاري.",
+  "group": "ASTM",
+  "topic": "تربة",
+  "fileName": "specs/ASTM/ASTEM D1556-Mo.elkasaby.pdf",
+  "pages": 54,
+  "dateAdded": "2026-06",
+  "summary": {
+   "id": "astm-d1556",
+   "verified": true
+  },
+  "edition": {
+   "designation": "ASTM D1556/D1556M-24",
+   "status": "active",
+   "src": "store.astm.org/d1556_d1556m-24.html"
+  },
+  "fileEdition": "D1556/D1556M-15",
+  "infographic": "images/astm_d1556_infographic.png",
+  "quiz": {
+   "slug": "d1556",
+   "count": "٣٦"
+  }
+ },
+ {
+  "code": "ASTM C1064",
+  "title": "قياس درجة حرارة الخرسانة الطازجة",
+  "desc": "قياس درجة حرارة الخرسانة (ASTM C1064) مش مجرد خطوة روتينية في الموقع، دي هي الترمومتر الحقيقي اللي بيطمنك على حالة الخرسانة قبل ما تبدأ صب. الهدف من المواصفة دي إننا نضمن تنفيذ الاختبار باحترافية، ونطلع نتيجة دقيقة بعيدة عن أي تأثيرات خارجية أو أخطاء بشرية ممكن تأثر على قراءة الجهاز. الفكرة إن كل درجة حرارة بتقيسها صح، هي خطوة أساسية بنبني بيها منشأ قوي ومطابق للمعايير العالمية، لأن دقة القراءة دي هي اللي بتحدد استقرار تفاعلات الخرسانة وتضمن جودتها في النهاية.",
+  "group": "ASTM",
+  "topic": "خرسانة",
+  "fileName": "specs/ASTM/ASTM C1064.Mo.elkasaby.pdf",
+  "pages": 13,
+  "dateAdded": "2026-06",
+  "summary": {
+   "id": "astm-c1064",
+   "verified": true
+  },
+  "edition": {
+   "designation": "ASTM C1064/C1064M-23",
+   "status": "active",
+   "src": "store.astm.org/c1064_c1064m-23.html"
+  },
+  "fileEdition": "C1064/C1064M-12",
+  "infographic": "images/astm_c1064_infographic.png",
+  "quiz": {
+   "slug": "c1064",
+   "count": "٢٢"
+  }
+ },
+ {
+  "code": "ASTM C138",
+  "title": "قياس الكثافة الظاهرية والإنتاجية ونسبة الهواء للخرسانة الطازجة",
+  "desc": "مواصفة ASTM C138 هي ميزان المحطة والترمومتر اللي بيكشف حقيقة الخرسانة الطازجة في الموقع. لو عمرك استلمت خرسانة وحسيت إن الكمية اللي في الخلاطة أقل من المطلوبة، أو شاكك إن الخلطة مليانة هوا هيوقع المقاومة، فالمواصفة دي هي الحل! لأنها بتشرحلك إزاي تقيس الكثافة الفعلية (الوزن الحجمي) وتحسب الإنتاجية عشان تضمن إن المتر المكعب اللي طلبته واصلك كامل بالملي. وكمان بتكشفلك نسبة الهواء جوه الخلطة بالطريقة الوزنية. باختصار دي الأداة اللي بتخليك تراجع ورا محطة الخلط وتتأكد إن تصميم الخلطة اللي على الورق هو نفسه اللي بيتصب قدامك في الموقع، بدون أي تلاعب.",
+  "group": "ASTM",
+  "topic": "خرسانة",
+  "fileName": "specs/ASTM/ASTM C138.Mo.elkasaby.pdf",
+  "pages": 38,
+  "dateAdded": "2026-05",
+  "summary": {
+   "id": "astm-c138",
+   "verified": true
+  },
+  "edition": {
+   "designation": "ASTM C138/C138M-24a",
+   "status": "active",
+   "src": "store.astm.org/c0138_c0138m-24a.html"
+  },
+  "fileEdition": "C138/C138M-17a",
+  "infographic": "images/astm_c138_infographic.png",
+  "quiz": {
+   "slug": "c138",
+   "count": "٣٤"
+  },
+  "related": [
+   "ASTM C94",
+   "ASTM C39",
+   "ACI 211.1-22"
+  ]
+ },
+ {
+  "code": "BS EN 12390-3",
+  "title": "اختبار مقاومة الضغط على مكعبات وأسطوانات الخرسانة المتصلدة",
+  "desc": "مواصفة BS EN 12390-3 هي ميزان العدل والكلمة الأخيرة في الخرسانة! تخيل إنك صبيت سقف وتعبت جداً، وبعدين المكعب سقط في المعمل والمقاومة طلعت ضعيفة. هنا المواصفة دي بتنقذك، لأنها بتشرحلك بكل بساطة إزاي اختبار الكسر بيتعمل على أصوله — من أول ما تحط المكعب في المكنة وتظبط معدل التحميل، لحد ما يتكسر. والأهم إنها بتعلمك سر الصنعة وتخليك، أول ما تبص بعينك على شكل المكعب وهو مكسور، تعرف فوراً: هل العيب في الخرسانة بتاعتك؟ ولا المكنة هي اللي كسرت غلط؟ أو المكعب كان محطوط مايل؟ باختصار دي المواصفة اللي هتحميك كمهندس لسه بيبدأ، وتخليك تستلم نتيجة الكسر صح، وتضمن إن محدش يضحك عليك بتقرير معمل مضلل، وتطمن إن مجهودك في الموقع متسجل بالأرقام الحقيقية.",
+  "group": "BS",
+  "topic": "خرسانة",
+  "fileName": "specs/BS/BS EN 12390-3.Mo.elkasaby.pdf",
+  "pages": 54,
+  "dateAdded": "2026-05",
+  "summary": {
+   "id": "bs-en-12390-3"
+  },
+  "edition": {
+   "designation": "BS EN 12390-3:2019",
+   "status": "active",
+   "src": "knowledge.bsigroup.com (Current, 31 Jul 2019)"
+  },
+  "fileEdition": "BS EN 12390-3:2002",
+  "infographic": "images/bs_en_12390_3_infographic.png",
+  "quiz": {
+   "slug": "bsen123903",
+   "count": "٢٧"
+  },
+  "related": [
+   "ASTM C39",
+   "ASTM C42",
+   "ACI 214R-11"
+  ]
+ },
+ {
+  "code": "ASTM C128",
+  "title": "الوزن النوعي والامتصاص للركام الناعم (الرمال)",
+  "desc": "عمرك سألت نفسك ليه الخلطة بتفصل مية أو بتطلع ناشفة رغم إن أوزانك مظبوطة؟ السر كله مستخبي في الرمال! مواصفة ASTM C128 هي دليلك العملي لفك الشفرة والتغلب على الصدمة الشاملة من الركام الناعم أدق من 4.75 مم. في الملف ده هنبسطك لغز الوصول لحالة SSD باختبار المخروط والمدك خطوة بخطوة، وهنديك الخلاصة اللي تكتشف بيها أي أرقام مضروبة في تقارير المعمل في ثواني. المواصفة بتشرحلك ازاي تحسب 3 أنواع وزن نوعي: جاف في الفرن OD، ومشبع سطح جاف SSD، وظاهري — وكمان نسبة الامتصاص اللي بتفرق معاك في تصميم الخلطة. وبتديك حدود الدقة اللي تقبل بيها الفرق بين نتيجتين في معملك أو بينك وبين معمل تاني، وتأكد عليك تغسل العينة على منخل 75 ميكرون عشان البودرة ميضربوش الأرقام. حمل المواصفة دلوقتي واعرف ازاي تظبط نسبة المية للأسمنت W/C على الشعرة — متخليش حبة رمل تخدعك وتخرب مشروعك!",
+  "group": "ASTM",
+  "topic": "ركام",
+  "fileName": "specs/ASTM/ASTM C128.Mo.elkasaby.pdf",
+  "pages": 40,
+  "dateAdded": "2026-05",
+  "badgeText": "مهمة جداً 🌟",
+  "summary": {
+   "id": "astm-c128",
+   "verified": true
+  },
+  "edition": {
+   "designation": "ASTM C128-25",
+   "status": "active",
+   "src": "store.astm.org/c0128-25.html"
+  },
+  "fileEdition": "C128-22",
+  "infographic": "images/astm_c128_infographic.png",
+  "quiz": {
+   "slug": "c128",
+   "count": "٣٤"
+  },
+  "related": [
+   "ASTM C127",
+   "ASTM C136",
+   "ASTM C117"
+  ]
+ },
+ {
+  "code": "ASTM C270",
+  "title": "مواصفة المونة للبناء بالأحجار والطوب والبلوك",
+  "desc": "مواصفة ASTM C270 هي دستور المونة في المباني — بتقولك تختار Type M أو S أو N أو O إزاي حسب الحيطة شايلة ولا لأ، وفوق الأرض ولا تحتها. وتظبط القوة واحتباس المياه والهواء عشان تتجنب الشروخ والتزهير والتفكك. فيها جدول 2 للنسب الجاهزة تشتغل بيه في الموقع على طول، وجدول 1 لو هتعمل اختبار معمل. ودليل X1.1 يقولك تستخدم أنهي نوع في الأساسات والدروة والبلاط والأرصفة، وتخلص من مشاكل الرطوبة والتزهير من أولها.",
+  "group": "ASTM",
+  "topic": "خرسانة",
+  "fileName": "specs/ASTM/ASTM C270.Mo.elkasaby.pdf",
+  "pages": 107,
+  "dateAdded": "2026-05",
+  "badgeText": "بناءً على طلب الزملاء 🤝",
+  "summary": {
+   "id": "astm-c270"
+  },
+  "edition": {
+   "designation": "ASTM C270-26",
+   "status": "active",
+   "src": "store.astm.org/c0270-26.html"
+  },
+  "fileEdition": "C270-14a",
+  "infographic": "images/astm_c270_infographic_v3.png",
+  "quiz": {
+   "slug": "c270",
+   "count": "٣٥"
+  },
+  "related": [
+   "ASTM C150",
+   "ASTM C94",
+   "ASTM C39"
+  ]
+ },
+ {
+  "code": "ASTM D6927",
+  "title": "اختبار مارشال للخلطات الأسفلتية (Marshall Stability)",
+  "desc": "مواصفة ASTM D6927 هي العمود الفقري لجودة الطرق؛ لأنها بتكشف لنا أسرار خلطة الأسفلت عن طريق اختبار مارشال. من خلال قيم (الثبات والانسياب)، بنقدر نضمن إن الطريق مش بس هيتحمل أوزان النقل التقيل من غير ما يحصل له 'تخدد أو تشوه لدن لكن كمان هيكون فيه النفس أو المرونة الكافية اللي تحميه من التشرخ. هي ببساطة 'تأمين شامل' إن الأسفلت هيعيش ويواجه أصعب ظروف التشغيل بكفاءة عالية.",
+  "group": "ASTM",
+  "topic": "أسفلت",
+  "fileName": "specs/ASTM/ASTM D6927.Mo.elkasaby.pdf",
+  "pages": 29,
+  "dateAdded": "2026-05",
+  "summary": {
+   "id": "astm-d6927"
+  },
+  "edition": {
+   "designation": "ASTM D6927-22",
+   "status": "active",
+   "src": "store.astm.org/d6927-22.html"
+  },
+  "fileEdition": "D6927-15",
+  "infographic": "images/astm_D6927_infographic.png",
+  "quiz": {
+   "slug": "d6927",
+   "count": "٢٩"
+  }
+ },
+ {
+  "code": "ASTM C31",
+  "title": "صنع وحفظ عينات الخرسانة في الموقع",
+  "desc": "مواصفة ASTM C31 هي دستور صناعة العينات لأنها بتعلمنا إزاي نصب ونعالج أسطوانات وكمرات الخرسانة في الموقع صح. المواصفة دي هي الضمان إن العينة اللي هتتكسر في المعمل بتمثل فعلاً قوة الخرسانة اللي في المنشأ، وبتحمينا من نتايج المقاومة 'الوهمية' اللي ممكن تطلع بسبب سوء التخزين أو النقل. هي ببساطة الأمانة في تجهيز العينة عشان ناخد قرار هندسي سليم بخصوص فك الشدات أو قبول الخلطة.",
+  "group": "ASTM",
+  "topic": "خرسانة",
+  "fileName": "specs/ASTM/ASTM C31.Mo.elkasaby.pdf",
+  "pages": 44,
+  "dateAdded": "2026-05",
+  "summary": {
+   "id": "astm-c31"
+  },
+  "edition": {
+   "designation": "ASTM C31/C31M-26b",
+   "status": "active",
+   "src": "store.astm.org/c0031_c0031m-26b.html"
+  },
+  "fileEdition": "C31/C31M-17",
+  "infographic": "images/img_18_9eec77e8.webp",
+  "quiz": {
+   "slug": "c31",
+   "count": "٣٢"
+  }
+ },
+ {
+  "code": "ASTM C172",
+  "title": "أخذ عينات الخرسانة الطازجة",
+  "desc": "مواصفة ASTM C172 هي 'حارس البوابة' لأي اختبار خرسانة؛ لأنها بتعلمنا إزاي ناخد عينة ممثلة وشاملة من قلب الخلاطة أو العربية. الاختبارات اللي بنعملها زي الهبوط أو المقاومة مش هيكون ليها أي قيمة لو العينة نفسها اتأخدت غلط. المواصفة دي بتضمن إن العينة اللي هتروح المعمل بتعبر فعلاً عن جودة الخرسانة اللي اتصبت في الموقع، مع الالتزام التام بتوقيتات الاختبار عشان نحافظ على خواص الخرسانة الطازة.",
+  "group": "ASTM",
+  "topic": "خرسانة",
+  "fileName": "specs/ASTM/ASTM C172.Mo.elkasaby.pdf",
+  "pages": 18,
+  "dateAdded": "2026-05",
+  "summary": {
+   "id": "astm-c172"
+  },
+  "edition": {
+   "designation": "ASTM C172/C172M-25",
+   "status": "active",
+   "src": "store.astm.org/c0172_c0172m-25.html"
+  },
+  "fileEdition": "C172/C172M-14a",
+  "infographic": "images/img_17_5340e537.webp",
+  "quiz": {
+   "slug": "c172",
+   "count": "٢٤"
+  }
+ },
+ {
+  "code": "ASTM D1140",
+  "title": "المواد الأدق من منخل 75 ميكرون في التربة (بالغسيل)",
+  "desc": "مواصفة ASTM D1140 هي الفلتر الدقيق اللي بيكشف كمية المواد الناعمة (الطمي والطين) المستخبية جوه عينة التربة. وعشان النخل الجاف لوحده مش كفاية عشان يبين الحبيبات اللي بتعدي من منخل رقم 200 (75 ميكرون)، بنستخدم طريقة الغسيل عشان نضمن دقة الحسابات 100%. النتيجة دي هي حجر الزاوية في تصنيف التربة، وعليها بيتبني قرار قبول التربة للردم الإنشائي عشان نتفادى مخاطر الانتفاش وضعف ثبات الأرض مع الرطوبة.",
+  "group": "ASTM",
+  "topic": "تربة",
+  "fileName": "specs/ASTM/ASTM D1140.Mo.elkasaby.pdf",
+  "pages": 28,
+  "dateAdded": "2026-05",
+  "summary": {
+   "id": "astm-d1140"
+  },
+  "edition": {
+   "designation": "ASTM D1140-25",
+   "status": "active",
+   "src": "store.astm.org/d1140-25.html"
+  },
+  "fileEdition": "D1140-17",
+  "infographic": "images/img_16_0c285781.webp",
+  "quiz": {
+   "slug": "d1140",
+   "count": "٣٥"
+  }
+ },
+ {
+  "code": "ASTM D3282",
+  "title": "التصنيف الهندسي للتربة — إنشاء مرحلة النقل",
+  "desc": "هذه المواصفة هي 'دليل الهوية' لأي نوع تربة تقابله في مكانه، وهي اللي بتحدد صلاحية الأرض دي تعتبر 'قاعدة' قوية للطريق أو ردم إنشائي يعتمد عليه. الاختبار بيعرفك تصنيف التربة ومجموعتها حسب نظام الآشتو، وهل هي تربة 'مستقرة' تقدر تشيل أحمال طبقات الرصف بأمان، ولا تربة ضعيفة ممكن انهيار في الطريق مع الزمن وتؤدي لظهور التشرخات. هذه النتيجة هي الأساس اللي بتبني عليه قرار الهندسي في قبول أو رفض التربة قبل أن تبدأ في أي أعمال إنشائية.",
+  "group": "ASTM",
+  "topic": "تربة",
+  "fileName": "specs/ASTM/ASTM D3282.Mo.elkasaby.pdf",
+  "pages": 33,
+  "dateAdded": "2026-04",
+  "summary": {
+   "id": "astm-d3282"
+  },
+  "edition": {
+   "designation": "ASTM D3282-24",
+   "status": "active",
+   "src": "store.astm.org/d3282-24.html"
+  },
+  "fileEdition": "D3282-15",
+  "infographic": "images/img_15_b2897253.webp",
+  "quiz": {
+   "slug": "d3282",
+   "count": "٣٠"
+  }
+ },
+ {
+  "code": "ASTM C29",
+  "title": "الكثافة الظاهرية ونسبة الفراغات للركام",
+  "desc": "الاختبار ده بيجاوب على سؤالين: المتر المكعب من السن أو الرمل يوزن كام؟ وقد إيه فراغات فاضية بين الحبات؟ النتيجتين دول أساس تصميم أي خلطة خرسانة صح، عشان نعرف الكميات ونضمن إن الخرسانة متبقاش ضعيفة.",
+  "group": "ASTM",
+  "topic": "ركام",
+  "fileName": "specs/ASTM/ASTM C29.Mo.elkasaby.pdf",
+  "pages": 28,
+  "dateAdded": "2026-04",
+  "summary": {
+   "id": "astm-c29",
+   "verified": true
+  },
+  "edition": {
+   "designation": "ASTM C29/C29M-23",
+   "status": "active",
+   "src": "store.astm.org/c0029_c0029m-23.html"
+  },
+  "fileEdition": "C29/C29M-17a",
+  "infographic": "images/img_14_e065d2de.webp",
+  "quiz": {
+   "slug": "c29",
+   "count": "٣٢"
+  }
+ },
+ {
+  "code": "BS EN 12390-8",
+  "title": "اختبار عمق نفاذية الماء في الخرسانة المتصلدة",
+  "desc": "اختبار بسيط بيقولك الخرسانة بتاعتك بتشرب مية قد إيه لما تضغط عليها 72 ساعة تحت ضغط ثابت. عشان تتأكد إن الخرسانة كثيفة ومش هتسرب مية في المنشآت اللي معرضة لرطوبة أو مياه جوفية، وتتجنب مشاكل الصدأ والعزل اللي بتخربلك المنشأ بعدين.",
+  "group": "BS",
+  "topic": "خرسانة",
+  "fileName": "specs/BS/BS EN 12390-8-2009.Mo.elkasaby.pdf",
+  "pages": 14,
+  "dateAdded": "2026-04",
+  "summary": {
+   "id": "bs-en-12390-8"
+  },
+  "edition": {
+   "designation": "BS EN 12390-8:2019",
+   "status": "active",
+   "src": "knowledge.bsigroup.com (Current, 31 Jul 2019)"
+  },
+  "fileEdition": "BS EN 12390-8:2009",
+  "infographic": "images/img_12_a9fd0ceb.webp",
+  "quiz": {
+   "slug": "bsen123908",
+   "count": "٢٢"
+  }
+ },
+ {
+  "code": "ASTM C511",
+  "title": "غرف المعالجة الرطبة وخزانات المياه لاختبارات الأسمنت والخرسانة",
+  "desc": "اشتراطات ضبط درجة الحرارة والرطوبة في غرف الحفظ لضمان دقة نتائج الكسر ومنع سحب الكالسيوم من العينات وتجنب النتائج الوهمية التي تظلم جودة خرسانتك في الموقع والمحطة.",
+  "group": "ASTM",
+  "topic": "أسمنت",
+  "fileName": "specs/ASTM/ASTM.C511.Mo.elkasaby.pdf",
+  "pages": 14,
+  "dateAdded": "2026-04",
+  "summary": {
+   "id": "astm-c511"
+  },
+  "edition": {
+   "designation": "ASTM C511-21",
+   "status": "active",
+   "src": "store.astm.org/c0511-21.html"
+  },
+  "fileEdition": "C511-19",
+  "infographic": "images/img_11_684f382d.webp",
+  "quiz": {
+   "slug": "c511",
+   "count": "٢٤"
+  },
+  "related": [
+   "ASTM C150",
+   "ASTM C109",
+   "ASTM C31"
+  ]
+ },
+ {
+  "code": "ASTM C117",
+  "title": "المواد الأدق من منخل 75 ميكرون (الغسيل)",
+  "desc": "الشرح العربي الشامل لمواصفة ASTM C117: تحديد نسبة المواد الدقيقة العابرة من منخل رقم 200 (75 ميكرون) في الركام الخشن والناعم عن طريق الغسيل، أسلوب الاختبار خطوة بخطوة، تفسير النتائج وحدود القبول للخرسانة والأسفلت وفق ASTM C33 وASTM D3515.",
+  "group": "ASTM",
+  "topic": "ركام",
+  "fileName": "specs/ASTM/ASTM C117.Mo.elkasaby.pdf",
+  "pages": 18,
+  "dateAdded": "2026-04",
+  "summary": {
+   "id": "astm-c117",
+   "verified": true
+  },
+  "edition": {
+   "designation": "ASTM C117-23",
+   "status": "active",
+   "src": "store.astm.org/c0117-23.html"
+  },
+  "fileEdition": "C117-13",
+  "infographic": "images/img_10_10c5290a.webp",
+  "quiz": {
+   "slug": "c117",
+   "count": "٢٤"
+  },
+  "related": [
+   "ASTM C136",
+   "ASTM C142",
+   "ASTM D2419"
+  ]
+ },
+ {
+  "code": "ASTM D2419",
+  "title": "اختبار المكافى الرملي (Sand Equivalent)",
+  "desc": "الشرح العربي الشامل لمواصفة ASTM D2419: قياس نسبة المواد الطينية والضارة في الرمل والركام الناعم، أسلوب الاختبار خطوة بخطوة، تفسير النتائج وحدود القبول والرفض للخرسانة والأسفلت.",
+  "group": "ASTM",
+  "topic": "ركام",
+  "fileName": "specs/ASTM/ASTM D2419.Mo.elkkasaby.pdf",
+  "pages": 66,
+  "dateAdded": "2026-03",
+  "summary": {
+   "id": "astm-d2419",
+   "verified": true
+  },
+  "edition": {
+   "designation": "ASTM D2419-22",
+   "status": "active",
+   "src": "store.astm.org/d2419-22.html"
+  },
+  "fileEdition": "D2419-14",
+  "infographic": "images/img_09_f4235517.webp",
+  "quiz": {
+   "slug": "d2419",
+   "count": "٣٦"
+  },
+  "related": [
+   "ASTM C117",
+   "ASTM C136",
+   "ASTM C127"
+  ]
+ },
+ {
+  "code": "ASTM C494",
+  "title": "الإضافات الكيميائية للخرسانة",
+  "desc": "الشرح العربي الشامل لمواصفة ASTM C494/C494M-17: الأنواع الثمانية A-S، آلية عمل كل إضافة، جدول المتطلبات الفيزيائية، بروتوكول البصمة والكشف، وأمثلة عملية من الموقع .",
+  "group": "ASTM",
+  "topic": "إضافات",
+  "fileName": "specs/ASTM/ASTM C494.Mo.elkasaby.pdf",
+  "pages": 78,
+  "dateAdded": "2026-03",
+  "isHot": true,
+  "summary": {
+   "id": "astm-c494",
+   "verified": true
+  },
+  "edition": {
+   "designation": "ASTM C494/C494M-24",
+   "status": "active",
+   "src": "store.astm.org/c0494_c0494m-24.html"
+  },
+  "fileEdition": "C494/C494M-17",
+  "infographic": "images/img_08_0b6cda60.webp",
+  "quiz": {
+   "slug": "c494",
+   "count": "٣٧"
+  },
+  "related": [
+   "ASTM C94",
+   "ASTM C150",
+   "ACI 211.1-22"
+  ]
+ },
+ {
+  "code": "ASTM C150",
+  "title": "مواصفة الأسمنت البورتلاندي",
+  "desc": "الشرح العربي الشامل لمواصفة ASTM C150: أنواع الأسمنت العشرة، المتطلبات الكيميائية والفيزيائية، حسابات Bogue، جداول التركيب، وشهادة Mill Test Report - مع شرح مبسط .",
+  "group": "ASTM",
+  "topic": "أسمنت",
+  "fileName": "specs/ASTM/ASTM C150.Mo.elkasaby.pdf",
+  "pages": 48,
+  "dateAdded": "2026-02",
+  "isHot": true,
+  "summary": {
+   "id": "astm-c150",
+   "verified": true
+  },
+  "edition": {
+   "designation": "ASTM C150/C150M-24",
+   "status": "active",
+   "src": "store.astm.org/c0150_c0150m-24.html"
+  },
+  "fileEdition": "C150/C150M-17",
+  "infographic": "images/img_07_3b255d55.webp",
+  "quiz": {
+   "slug": "c150",
+   "count": "٣٢"
+  },
+  "related": [
+   "ASTM C494",
+   "ASTM C94",
+   "ACI 211.1-22"
+  ]
+ },
+ {
+  "code": "ASTM D1883",
+  "title": "اختبار نسبة تحمل كاليفورنيا (CBR)",
+  "desc": "الشرح التفصيلي الكامل لاختبار CBR في المختبر، يشمل تجهيز العينات والغمر بالمياه وعملية الغرز لحساب قوة تحمل التربة والركام.",
+  "group": "ASTM",
+  "topic": "تربة",
+  "fileName": "specs/ASTM/ASTM D1883-Mo.elkasaby.pdf",
+  "pages": 52,
+  "dateAdded": "2026-02",
+  "summary": {
+   "id": "astm-d1883",
+   "verified": true
+  },
+  "edition": {
+   "designation": "ASTM D1883-21",
+   "status": "active",
+   "src": "store.astm.org/d1883-21.html"
+  },
+  "fileEdition": "D1883-16",
+  "infographic": "images/img_06_5b50cd22.webp",
+  "quiz": {
+   "slug": "d1883",
+   "count": "٣٤"
+  },
+  "related": [
+   "ASTM D1557",
+   "ASTM D4318",
+   "ASTM D854"
+  ]
+ },
+ {
+  "code": "ASTM C913",
+  "title": "المنشآت الخرسانية مسبقة الصب",
+  "desc": "الشرح الكامل لمواصفة ASTM C913 الخاصة بغرف التفتيش والمطابق، مع شرح كلاس التحمل وحسابات ضغط التربة والمياه الجوفية.",
+  "group": "ASTM",
+  "topic": "مواسير",
+  "fileName": "specs/ASTM/ASTM C913.Mo.elkasaby.pdf",
+  "pages": 36,
+  "dateAdded": "2026-02",
+  "summary": {
+   "id": "astm-c913"
+  },
+  "edition": {
+   "designation": "ASTM C913-16",
+   "status": "superseded",
+   "note": "الملخص بيشرح C913-16 — فيه أحدث: C913-23",
+   "src": "store.astm.org/c0913-23.html"
+  },
+  "fileEdition": "C913-16",
+  "infographic": "images/imagesimg_19_9eec78e9.webp.png",
+  "quiz": {
+   "slug": "c913",
+   "count": "٣٠"
+  }
+ },
+ {
+  "code": "ASTM C142",
+  "title": "الكتل الطينية والحبيبات القابلة للتفتت",
+  "desc": "شرح مفصل لاختبار فحص الكتل الطينية داخل الركام لضمان قوة تماسك الخرسانة وطول عمرها الافتراضي.",
+  "group": "ASTM",
+  "topic": "ركام",
+  "fileName": "specs/ASTM/ASTM C142-Mo.elkasaby.pdf",
+  "pages": 11,
+  "dateAdded": "2026-02",
+  "summary": {
+   "id": "astm-c142"
+  },
+  "edition": {
+   "designation": "ASTM C142/C142M-17(2023)",
+   "status": "active",
+   "src": "store.astm.org/c0142_c0142m-17r23.html"
+  },
+  "fileEdition": "C142/C142M-10",
+  "infographic": "images/img_18_9eec78e8.webp",
+  "quiz": {
+   "slug": "c142",
+   "count": "٢٢"
+  }
+ },
+ {
+  "code": "ACI 211.1-22",
+  "title": "تصميم الخلطات الخرسانية (الإصدار الحديث)",
+  "desc": "الشرح التفصيلي لأحدث إصدار من مواصفة ACI لتصميم الخلطات الخرسانية العادية والثقيلة والكتلية مع أمثلة تطبيقية.",
+  "group": "ACI",
+  "topic": "خرسانة",
+  "fileName": "specs/ACI/31-ACI 211.1-22-Mo.elkasaby.pdf",
+  "pages": 176,
+  "dateAdded": "2025-11",
+  "isHot": true,
+  "alsoFiles": [
+   {
     "code": "ACI 211",
     "title": "تصميم خلطات الخرسانة (Mix Design)",
-    "desc": "شرح مبسط لخطوات تصميم الخلطة الخرسانية مع مثال عددي كامل.",
-    "group": "ACI",
-    "topic": "خرسانة",
     "fileName": "specs/ACI/تصميم خلطة خرسانة ACI211.pdf",
-    "pages": 26,
-    "mergedInto": "ACI 211.1-22",
-    "edition": {
-      "designation": "ACI PRC-211.1-22",
-      "status": "unstated",
-      "label": "ضمن مجموعة ACI 2026",
-      "src": "concrete.org 2026 collection COLUSB26; store item 211122 (no status field printed)"
-    },
-    "fileEdition": null,
-    "quiz": {
-      "slug": "aci211",
-      "count": "٥٠"
-    }
+    "pages": 26
+   }
+  ],
+  "summary": {
+   "id": "aci-211-1",
+   "verified": true
   },
-  {
-    "code": "ASTM D6913",
-    "title": "تحليل التدرج الحبيبي للتربة",
-    "desc": "طريقة الاختبار القياسية لتوزيع حجم حبيبات التربة باستخدام المناخل.",
-    "group": "ASTM",
-    "topic": "تربة",
-    "fileName": "specs/ASTM/ASTM D6913-MO.elkasaby.pdf",
-    "pages": 159,
-    "dateAdded": "2025-12",
-    "summary": {
-      "id": "astm-d6913"
-    },
-    "edition": {
-      "designation": "ASTM D6913/D6913M-17(2025)",
-      "status": "active",
-      "src": "store.astm.org/d6913_d6913m-17r25.html"
-    },
-    "fileEdition": "D6913/D6913M-17",
-    "infographic": "images/ASTM D6913_infographic.webp",
-    "quiz": {
-      "slug": "d6913",
-      "count": "٣٠"
-    }
+  "edition": {
+   "designation": "ACI PRC-211.1-22",
+   "status": "unstated",
+   "label": "ضمن مجموعة ACI 2026",
+   "src": "concrete.org 2026 collection COLUSB26 (lists 211.1-22); store item 211122"
   },
-  {
-    "code": "ASTM C42",
-    "title": "اختبار الكور والكمرات المنشورة (Drilled Cores)",
-    "desc": "الدليل الكامل لاستخراج واختبار عينات الكور من الخرسانة المتصلدة وتجهيز الأطراف ومقاومة الضغط.",
-    "group": "ASTM",
-    "topic": "خرسانة",
-    "fileName": "specs/ASTM/ASTEM.C42-20.Mo.elkasaby.pdf",
-    "pages": 42,
-    "dateAdded": "2026-02",
-    "summary": {
-      "id": "astm-c42",
-      "verified": true
-    },
-    "edition": {
-      "designation": "ASTM C42/C42M-20",
-      "status": "active",
-      "src": "store.astm.org/c0042_c0042m-20.html"
-    },
-    "fileEdition": "C42/C42M-20",
-    "infographic": "images/ASTM C42_infographic.webp",
-    "quiz": {
-      "slug": "c42",
-      "count": "٣٢"
-    },
-    "related": [
-      "ASTM C39",
-      "ASTM C94",
-      "ACI 214R-11"
-    ]
+  "fileEdition": "ACI PRC-211.1-22",
+  "infographic": "images/img_20_9eec78e9.webp",
+  "quiz": {
+   "slug": "aci211122",
+   "count": "٣٩"
   },
-  {
-    "code": "ACI 214R-11",
-    "title": "دليل تقييم نتائج الخرسانة",
-    "desc": "الطريقة الإحصائية لتقييم نتائج كسر المكعبات والأسطوانات.",
-    "group": "ACI",
-    "topic": "خرسانة",
-    "fileName": "specs/ACI/ACI 214R-11-Mo.elkasaby...pdf",
-    "pages": 122,
-    "dateAdded": "2025-12",
-    "summary": {
-      "id": "aci-214r",
-      "file": "aci-214r-11"
-    },
-    "edition": {
-      "designation": "ACI 214-11 (Reapproved 2019)",
-      "status": "reapproved",
-      "src": "concrete.org store item 21411"
-    },
-    "fileEdition": "ACI 214R-11",
-    "infographic": "images/ACI 214R-11_infographic.webp",
-    "quiz": {
-      "slug": "aci214r11",
-      "count": "٢٠"
-    }
+  "related": [
+   "ASTM C150",
+   "ASTM C94",
+   "ASTM C494"
+  ]
+ },
+ {
+  "code": "ASTM D1195",
+  "title": "اختبار التحميل اللوحي المتكرر",
+  "desc": "شرح كامل لمواصفة تعيين مرونة التربة ومكونات الرصف عبر دورات التحميل المتكرر.",
+  "group": "ASTM",
+  "topic": "تربة",
+  "fileName": "specs/ASTM/ASTM D1195.Mo.elkasaby.pdf",
+  "pages": 15,
+  "dateAdded": "2026-02",
+  "summary": {
+   "id": "astm-d1195"
   },
-  {
-    "code": "ASTM C39",
-    "title": "مقاومة الضغط (اسطوانات)",
-    "desc": "الطريقة القياسية لكسر اسطوانات الخرسانة وحساب مقاومة الضغط.",
-    "group": "ASTM",
-    "topic": "خرسانة",
-    "fileName": "specs/ASTM/C39 -23-Mo.elkasaby.pdf",
-    "pages": 39,
-    "dateAdded": "2025-10",
-    "summary": {
-      "id": "astm-c39"
-    },
-    "edition": {
-      "designation": "ASTM C39/C39M-26",
-      "status": "active",
-      "src": "store.astm.org/c0039_c0039m-26.html"
-    },
-    "fileEdition": "C39/C39M-23",
-    "infographic": "images/ASTM C39_infographic.webp",
-    "quiz": {
-      "slug": "c39",
-      "count": "٦٨"
-    },
-    "related": [
-      "ASTM C94",
-      "ASTM C42",
-      "ACI 214R-11"
-    ]
+  "edition": {
+   "designation": "ASTM D1195M-09",
+   "status": "superseded",
+   "note": "الملخص بيشرح D1195M-09 — فيه أحدث: D1195/D1195M-21(2026)",
+   "src": "store.astm.org/d1195_d1195m-21r26.html"
   },
-  {
-    "code": "ASTM C131",
-    "title": "مقاومة التآكل (لوس أنجلوس)",
-    "desc": "اختبار الركام بجهاز لوس أنجلوس لقياس مقاومة التفتت.",
-    "group": "ASTM",
-    "topic": "ركام",
-    "fileName": "specs/ASTM/ASTEM C131- Mo.elkasaby.pdf",
-    "pages": 33,
-    "dateAdded": "2025-12",
-    "summary": {
-      "id": "astm-c131"
-    },
-    "edition": {
-      "designation": "ASTM C131/C131M-20",
-      "status": "active",
-      "src": "store.astm.org/c0131_c0131m-20.html"
-    },
-    "fileEdition": "C131/C131M-20",
-    "infographic": "images/ASTM C131_infographic.webp",
-    "quiz": {
-      "slug": "c131",
-      "count": "٥١"
-    }
-  },
-  {
-    "code": "ASTM C136",
-    "title": "التحليل المنخلي للركام",
-    "desc": "تدرج حبيبات الركام الناعم والخشن ومنحنيات التدرج.",
-    "group": "ASTM",
-    "topic": "ركام",
-    "fileName": "specs/ASTM/ASTM C136-Mo.elkasaby.pdf",
-    "pages": 32,
-    "dateAdded": "2025-12",
-    "summary": {
-      "id": "astm-c136"
-    },
-    "edition": {
-      "designation": "ASTM C136/C136M-25",
-      "status": "active",
-      "src": "store.astm.org/c0136_c0136m-25.html"
-    },
-    "fileEdition": "C136/C136M-19",
-    "infographic": "images/img_13_3a0121ad.webp",
-    "quiz": {
-      "slug": "c136",
-      "count": "٤٧"
-    },
-    "related": [
-      "ASTM C117",
-      "ASTM D2419",
-      "ASTM C127"
-    ]
-  },
-  {
-    "code": "ASTM C127",
-    "title": "الكثافة والامتصاص (ركام خشن)",
-    "desc": "الوزن النوعي والامتصاص للركام الخشن.",
-    "group": "ASTM",
-    "topic": "ركام",
-    "fileName": "specs/ASTM/ASTM -C 127-Mo.elkasaby.pdf",
-    "pages": 41,
-    "dateAdded": "2025-12",
-    "summary": {
-      "id": "astm-c127",
-      "verified": true
-    },
-    "edition": {
-      "designation": "ASTM C127-25",
-      "status": "active",
-      "src": "store.astm.org/c0127-25.html"
-    },
-    "fileEdition": "C127-15",
-    "infographic": "images/ASTM C127_infographic.png",
-    "quiz": {
-      "slug": "c127",
-      "count": "٥٠"
-    },
-    "related": [
-      "ASTM C128",
-      "ASTM C136",
-      "ASTM C702"
-    ]
-  },
-  {
-    "code": "ASTM C702",
-    "title": "تقليل عينات الركام",
-    "desc": "تقسيم العينات الكبيرة لعينات اختبار ممثلة.",
-    "group": "ASTM",
-    "topic": "ركام",
-    "fileName": "specs/ASTM/C 702 - C 702M - Mo.elkasaby.pdf",
-    "pages": 12,
-    "dateAdded": "2025-12",
-    "summary": {
-      "id": "astm-c702"
-    },
-    "edition": {
-      "designation": "ASTM C702/C702M-24",
-      "status": "active",
-      "src": "store.astm.org/c0702_c0702m-24.html"
-    },
-    "fileEdition": "C702/C702M-11",
-    "infographic": "images/ASTM C702_infographic.webp",
-    "quiz": {
-      "slug": "c702",
-      "count": "٣٥"
-    }
-  },
-  {
-    "code": "ASTM D75",
-    "title": "طرق أخذ عينات الركام",
-    "desc": "سحب عينات الركام من الموقع بطريقة صحيحة وممثلة.",
-    "group": "ASTM",
-    "topic": "ركام",
-    "fileName": "specs/ASTM/D75_D75M-19 -Mo.elkasaby.pdf",
-    "pages": 51,
-    "dateAdded": "2025-12",
-    "summary": {
-      "id": "astm-d75"
-    },
-    "edition": {
-      "designation": "ASTM D75/D75M-19(2026)",
-      "status": "active",
-      "src": "store.astm.org/d0075_d0075m-19r26.html"
-    },
-    "fileEdition": "D75/D75M-19",
-    "infographic": "images/ASTM D75_infographic.webp",
-    "quiz": {
-      "slug": "d75",
-      "count": "٤٨"
-    }
-  },
-  {
-    "code": "ASTM C1231",
-    "title": "الأغطية اللاصقة (Capping)",
-    "desc": "استخدام الـ Rubber Caps لكسر الاسطوانات بدلاً من الكبريت.",
-    "group": "ASTM",
-    "topic": "خرسانة",
-    "fileName": "specs/ASTM/C1231-Mo.elkasaby -مترجم.pdf",
-    "pages": 40,
-    "dateAdded": "2025-12",
-    "summary": {
-      "id": "astm-c1231"
-    },
-    "edition": {
-      "designation": "ASTM C1231/C1231M-23",
-      "status": "active",
-      "src": "store.astm.org/c1231_c1231m-23.html"
-    },
-    "fileEdition": "C1231/C1231M-23",
-    "infographic": "images/astm_c1231_infographic.png",
-    "quiz": {
-      "slug": "c1231",
-      "count": "٥٨"
-    }
-  },
-  {
-    "code": "ASTM D1557",
-    "title": "اختبار الدمك (المعدل)",
-    "desc": "الكثافة الجافة القصوى وعلاقة الرطوبة والكثافة للتربة.",
-    "group": "ASTM",
-    "topic": "تربة",
-    "fileName": "specs/ASTM/ASTM D1557 -12-Mo.elkasaby.pdf",
-    "pages": 95,
-    "dateAdded": "2025-09",
-    "summary": {
-      "id": "astm-d1557"
-    },
-    "edition": {
-      "designation": "ASTM D1557-12(2021)",
-      "status": "active",
-      "src": "store.astm.org/d1557-12r21.html"
-    },
-    "fileEdition": "D1557-12 (2021)",
-    "infographic": "images/astm_d1557_infographic.png",
-    "quiz": {
-      "slug": "d1557",
-      "count": "٧٠"
-    },
-    "related": [
-      "ASTM D1883",
-      "ASTM D4318",
-      "ASTM D2216"
-    ]
-  },
-  {
-    "code": "ASTM D2216",
-    "title": "محتوى الرطوبة",
-    "desc": "نسبة المياه في التربة والصخور بالطريقة المعملية.",
-    "group": "ASTM",
-    "topic": "تربة",
-    "fileName": "specs/ASTM/ASTM D2216 -Mo.elkasaby.pdf",
-    "pages": 44,
-    "dateAdded": "2025-12",
-    "summary": {
-      "id": "astm-d2216",
-      "verified": true
-    },
-    "edition": {
-      "designation": "ASTM D2216-19",
-      "status": "active",
-      "src": "store.astm.org/d2216-19.html"
-    },
-    "fileEdition": "D2216-10",
-    "infographic": "images/astm_d2216_infographic.png",
-    "quiz": {
-      "slug": "d2216",
-      "count": "٥٥"
-    }
-  },
-  {
-    "code": "ASTM D2041",
-    "title": "الكثافة القصوى (Rice Test)",
-    "desc": "الكثافة النظرية القصوى للخلطات الأسفلتية.",
-    "group": "ASTM",
-    "topic": "أسفلت",
-    "fileName": "specs/ASTM/D 2041-19-Mo.elkasaby.pdf",
-    "pages": 34,
-    "dateAdded": "2025-12",
-    "summary": {
-      "id": "astm-d2041"
-    },
-    "edition": {
-      "designation": "ASTM D2041M-19",
-      "status": "superseded",
-      "note": "الملخص بيشرح D2041M-19 — فيه أحدث: D2041/D2041M-26e1",
-      "src": "store.astm.org/d2041_d2041m-26e01.html"
-    },
-    "fileEdition": "D2041/D2041M-19",
-    "infographic": "images/ASTM D2041_infographic.webp",
-    "quiz": {
-      "slug": "d2041",
-      "count": "٥٤"
-    },
-    "related": [
-      "ASTM D6926",
-      "ASTM D2726",
-      "ASTM D2172"
-    ]
-  },
-  {
-    "code": "ASTM D6926",
-    "title": "تحضير عينات مارشال",
-    "desc": "دمك عينات الأسفلت بجهاز مارشال للتصميم والمراقبة.",
-    "group": "ASTM",
-    "topic": "أسفلت",
-    "fileName": "specs/ASTM/D 6926 - 16-Mo.elkasaby.pdf",
-    "pages": 32,
-    "dateAdded": "2025-12",
-    "summary": {
-      "id": "astm-d6926"
-    },
-    "edition": {
-      "designation": "ASTM D6926-20",
-      "status": "active",
-      "src": "store.astm.org/d6926-20.html"
-    },
-    "fileEdition": "D6926-16",
-    "infographic": "images/astm_d6926_infographic.png",
-    "quiz": {
-      "slug": "d6926",
-      "count": "٤٥"
-    },
-    "related": [
-      "ASTM D2041",
-      "ASTM D2726",
-      "ASTM D2172"
-    ]
-  },
-  {
-    "code": "ASTM D2172",
-    "title": "استخلاص الأسفلت",
-    "desc": "فصل البيتومين عن الخلطة وتحديد نسبة الأسفلت.",
-    "group": "ASTM",
-    "topic": "أسفلت",
-    "fileName": "specs/ASTM/ASTEM D 2172-24-Mo.elkasaby.pdf",
-    "pages": 86,
-    "dateAdded": "2025-12",
-    "summary": {
-      "id": "astm-d2172"
-    },
-    "edition": {
-      "designation": "ASTM D2172/D2172M-26",
-      "status": "active",
-      "src": "store.astm.org/d2172_d2172m-26.html"
-    },
-    "fileEdition": "D2172/D2172M-24",
-    "infographic": "images/ASTM D2172_infographic.webp",
-    "quiz": {
-      "slug": "d2172",
-      "count": "٥٢"
-    }
-  },
-  {
-    "code": "ASTM D2726",
-    "title": "الكثافة النسبية للأسفلت",
-    "desc": "Bulk Specific Gravity للعينات المدموكة من الخلطة الأسفلتية.",
-    "group": "ASTM",
-    "topic": "أسفلت",
-    "fileName": "specs/ASTM/ASTM D2726 - Mo.elkasaby..pdf",
-    "pages": 28,
-    "dateAdded": "2025-12",
-    "summary": {
-      "id": "astm-d2726"
-    },
-    "edition": {
-      "designation": "ASTM D2726/D2726M-26",
-      "status": "active",
-      "src": "store.astm.org/d2726_d2726m-26.html"
-    },
-    "fileEdition": "D2726/D2726M-17",
-    "infographic": "images/astm_d2726_infographic.png",
-    "quiz": {
-      "slug": "d2726",
-      "count": "٤٠"
-    }
-  },
-  {
-    "code": "ASTM D5444",
-    "title": "تحليل البودرة المستخلصة",
-    "desc": "تحليل المواد الناعمة بعد الاستخلاص من الخلطة.",
-    "group": "ASTM",
-    "topic": "أسفلت",
-    "fileName": "specs/ASTM/ASTM D-5444-24-Mo.elkasaby.pdf",
-    "pages": 37,
-    "dateAdded": "2025-12",
-    "summary": {
-      "id": "astm-d5444"
-    },
-    "edition": {
-      "designation": "ASTM D5444-24",
-      "status": "active",
-      "src": "store.astm.org/d5444-24.html"
-    },
-    "fileEdition": "D5444-24",
-    "infographic": "images/astm_d5444_infographic.png",
-    "quiz": {
-      "slug": "d5444",
-      "count": "٣٨"
-    }
-  },
-  {
-    "code": "ASTM C76",
-    "title": "مواسير الخرسانة المسلحة",
-    "desc": "مواصفات أنابيب الصرف الخرسانية المسلحة.",
-    "group": "ASTM",
-    "topic": "مواسير",
-    "fileName": "specs/ASTM/C76-Mo.elkasaby.pdf",
-    "pages": 54,
-    "dateAdded": "2025-12",
-    "summary": {
-      "id": "astm-c76"
-    },
-    "edition": {
-      "designation": "ASTM C76M-16",
-      "status": "superseded",
-      "note": "الملخص بيشرح C76M-16 — فيه أحدث: C76-25",
-      "src": "store.astm.org/c0076-25.html"
-    },
-    "fileEdition": "C76M-16",
-    "infographic": "images/astm_c76_infographic.png",
-    "quiz": {
-      "slug": "c76",
-      "count": "٧٣"
-    }
-  },
-  {
-    "code": "ASTM C478",
-    "title": "غرف التفتيش (Manholes)",
-    "desc": "غرف المنهولات الخرسانية والقطع الانتقالية.",
-    "group": "ASTM",
-    "topic": "مواسير",
-    "fileName": "specs/ASTM/C478M -Mo.elkasaby.pdf",
-    "pages": 78,
-    "dateAdded": "2025-12",
-    "summary": {
-      "id": "astm-c478"
-    },
-    "edition": {
-      "designation": "ASTM C478M-15a",
-      "status": "superseded",
-      "note": "الملخص بيشرح C478M-15a — فيه أحدث: C478/C478M-26",
-      "src": "store.astm.org/c0478_c0478m-26.html"
-    },
-    "fileEdition": "C478M-15a",
-    "infographic": "images/astm_c478_infographic.png",
-    "quiz": {
-      "slug": "c478",
-      "count": "٦٧"
-    }
-  },
-  {
-    "code": "ASTM C1433",
-    "title": "العبارات الصندوقية",
-    "desc": "العبارات الخرسانية Box Culverts وأحجامها ومواصفاتها.",
-    "group": "ASTM",
-    "topic": "مواسير",
-    "fileName": "specs/ASTM/ASTM C1433.Mo.elkasaby.pdf",
-    "pages": 188,
-    "dateAdded": "2026-03",
-    "summary": {
-      "id": "astm-c1433"
-    },
-    "edition": {
-      "designation": "ASTM C1433M-16b",
-      "status": "superseded",
-      "note": "الملخص بيشرح C1433M-16b — فيه أحدث: C1433-25",
-      "src": "store.astm.org/c1433-25.html"
-    },
-    "fileEdition": "C1433M-16b",
-    "infographic": "images/astm_c1433_infographic.png",
-    "quiz": {
-      "slug": "c1433",
-      "count": "٣١"
-    }
+  "fileEdition": "D1195/D1195M-09 (2015)",
+  "infographic": "images/astm_d1195_infographic.png",
+  "quiz": {
+   "slug": "d1195",
+   "count": "٢٣"
   }
+ },
+ {
+  "code": "ASTM D1196",
+  "title": "اختبار التحميل اللوحي غير المتكرر",
+  "desc": "الدليل العملي لحساب معامل رد فعل تربة التأسيس k-value وقدرة التحمل.",
+  "group": "ASTM",
+  "topic": "تربة",
+  "fileName": "specs/ASTM/ASTM D1196.Mo.elkasaby.pdf",
+  "pages": 13,
+  "dateAdded": "2026-02",
+  "summary": {
+   "id": "astm-d1196"
+  },
+  "edition": {
+   "designation": "ASTM D1196M-12",
+   "status": "superseded",
+   "note": "الملخص بيشرح D1196M-12 — فيه أحدث: D1196/D1196M-24",
+   "src": "store.astm.org/d1196_d1196m-24.html"
+  },
+  "fileEdition": "D1196/D1196M-12 (2016)",
+  "quiz": {
+   "slug": "d1196",
+   "count": "١٨"
+  }
+ },
+ {
+  "code": "ASTM D854",
+  "title": "الوزن النوعي للتربة (Specific Gravity)",
+  "desc": "الشرح التفصيلي لاختبار الوزن النوعي باستخدام القنينة Pycnometer ومعادلات تصحيح الحرارة.",
+  "group": "ASTM",
+  "topic": "تربة",
+  "fileName": "specs/ASTM/ASTM D854.Mo.elkasaby.pdf",
+  "pages": 48,
+  "dateAdded": "2026-02",
+  "summary": {
+   "id": "astm-d854"
+  },
+  "edition": {
+   "designation": "ASTM D854-23",
+   "status": "active",
+   "src": "store.astm.org/d0854-23.html"
+  },
+  "fileEdition": "D854-14",
+  "infographic": "images/astm_d854_infographic.png",
+  "quiz": {
+   "slug": "d854",
+   "count": "٣٠"
+  },
+  "related": [
+   "ASTM D4318",
+   "ASTM D2216",
+   "ASTM D1883"
+  ]
+ },
+ {
+  "code": "ASTM D4318",
+  "title": "حدود أتربرج (Liquid & Plastic)",
+  "desc": "الشرح العملي الكامل لاختبارات حد السيولة واللدونة وطريقة حساب دليل اللدونة PI وتصنيف التربة.",
+  "group": "ASTM",
+  "topic": "تربة",
+  "fileName": "specs/ASTM/ASTM D4318-mo.elkasaby.pdf",
+  "pages": 99,
+  "dateAdded": "2025-10",
+  "summary": {
+   "id": "astm-d4318"
+  },
+  "edition": {
+   "designation": "ASTM D4318-26",
+   "status": "active",
+   "src": "store.astm.org/d4318-26.html"
+  },
+  "fileEdition": "D4318-10ε1",
+  "infographic": "images/astm_d4318_infographic.webp",
+  "quiz": {
+   "slug": "d4318",
+   "count": "٦٨"
+  },
+  "related": [
+   "ASTM D1883",
+   "ASTM D1557",
+   "ASTM D854"
+  ]
+ },
+ {
+  "code": "ASTM C94",
+  "title": "مواصفة الخرسانة الجاهزة",
+  "desc": "الدليل الشامل للخرسانة الجاهزة: حدود القبول والرفض، ضبط وقت الصب، وقواعد إضافة المياه في الموقع.",
+  "group": "ASTM",
+  "topic": "خرسانة",
+  "fileName": "specs/ASTM/ASTM C94.Mo.elkasaby.pdf",
+  "pages": 96,
+  "dateAdded": "2025-12",
+  "isHot": true,
+  "summary": {
+   "id": "astm-c94",
+   "verified": true
+  },
+  "edition": {
+   "designation": "ASTM C94/C94M-26d",
+   "status": "active",
+   "src": "store.astm.org/c0094_c0094m-26d.html"
+  },
+  "fileEdition": "C94/C94M-24",
+  "infographic": "images/astm_c94_infographic.webp",
+  "quiz": {
+   "slug": "c94",
+   "count": "٣٥"
+  },
+  "related": [
+   "ASTM C494",
+   "ASTM C150",
+   "ASTM C39"
+  ]
+ },
+ {
+  "code": "DIN 18134",
+  "title": "اختبار التحميل اللوحي",
+  "desc": "المواصفة الألمانية للاختبار التحميل Plate Load Test.",
+  "group": "أخرى",
+  "topic": "تربة",
+  "fileName": "specs/OTHER/DIN-18134-Mo.elkasaby.pdf",
+  "pages": 90,
+  "dateAdded": "2025-12",
+  "summary": {
+   "id": "din-18134"
+  },
+  "edition": {
+   "designation": "DIN 18134:2012-04",
+   "status": "active",
+   "src": "dinmedia.de (NORM AKTUELL)"
+  },
+  "fileEdition": "DIN 18134:2012-04",
+  "infographic": "images/DIN 18134_infographic.webp",
+  "quiz": {
+   "slug": "din18134",
+   "count": "٢٠"
+  }
+ },
+ {
+  "code": "ACI 211",
+  "title": "تصميم خلطات الخرسانة (Mix Design)",
+  "desc": "شرح مبسط لخطوات تصميم الخلطة الخرسانية مع مثال عددي كامل.",
+  "group": "ACI",
+  "topic": "خرسانة",
+  "fileName": "specs/ACI/تصميم خلطة خرسانة ACI211.pdf",
+  "pages": 26,
+  "mergedInto": "ACI 211.1-22",
+  "edition": {
+   "designation": "ACI PRC-211.1-22",
+   "status": "unstated",
+   "label": "ضمن مجموعة ACI 2026",
+   "src": "concrete.org 2026 collection COLUSB26; store item 211122 (no status field printed)"
+  },
+  "fileEdition": null,
+  "quiz": {
+   "slug": "aci211",
+   "count": "٥٠"
+  }
+ },
+ {
+  "code": "ASTM D6913",
+  "title": "تحليل التدرج الحبيبي للتربة",
+  "desc": "طريقة الاختبار القياسية لتوزيع حجم حبيبات التربة باستخدام المناخل.",
+  "group": "ASTM",
+  "topic": "تربة",
+  "fileName": "specs/ASTM/ASTM D6913-MO.elkasaby.pdf",
+  "pages": 159,
+  "dateAdded": "2025-12",
+  "summary": {
+   "id": "astm-d6913"
+  },
+  "edition": {
+   "designation": "ASTM D6913/D6913M-17(2025)",
+   "status": "active",
+   "src": "store.astm.org/d6913_d6913m-17r25.html"
+  },
+  "fileEdition": "D6913/D6913M-17",
+  "infographic": "images/ASTM D6913_infographic.webp",
+  "quiz": {
+   "slug": "d6913",
+   "count": "٣٠"
+  }
+ },
+ {
+  "code": "ASTM C42",
+  "title": "اختبار الكور والكمرات المنشورة (Drilled Cores)",
+  "desc": "الدليل الكامل لاستخراج واختبار عينات الكور من الخرسانة المتصلدة وتجهيز الأطراف ومقاومة الضغط.",
+  "group": "ASTM",
+  "topic": "خرسانة",
+  "fileName": "specs/ASTM/ASTEM.C42-20.Mo.elkasaby.pdf",
+  "pages": 42,
+  "dateAdded": "2026-02",
+  "summary": {
+   "id": "astm-c42",
+   "verified": true
+  },
+  "edition": {
+   "designation": "ASTM C42/C42M-20",
+   "status": "active",
+   "src": "store.astm.org/c0042_c0042m-20.html"
+  },
+  "fileEdition": "C42/C42M-20",
+  "infographic": "images/ASTM C42_infographic.webp",
+  "quiz": {
+   "slug": "c42",
+   "count": "٣٢"
+  },
+  "related": [
+   "ASTM C39",
+   "ASTM C94",
+   "ACI 214R-11"
+  ]
+ },
+ {
+  "code": "ACI 214R-11",
+  "title": "دليل تقييم نتائج الخرسانة",
+  "desc": "الطريقة الإحصائية لتقييم نتائج كسر المكعبات والأسطوانات.",
+  "group": "ACI",
+  "topic": "خرسانة",
+  "fileName": "specs/ACI/ACI 214R-11-Mo.elkasaby...pdf",
+  "pages": 122,
+  "dateAdded": "2025-12",
+  "summary": {
+   "id": "aci-214r",
+   "file": "aci-214r-11"
+  },
+  "edition": {
+   "designation": "ACI 214-11 (Reapproved 2019)",
+   "status": "reapproved",
+   "src": "concrete.org store item 21411"
+  },
+  "fileEdition": "ACI 214R-11",
+  "infographic": "images/ACI 214R-11_infographic.webp",
+  "quiz": {
+   "slug": "aci214r11",
+   "count": "٢٠"
+  }
+ },
+ {
+  "code": "ASTM C39",
+  "title": "مقاومة الضغط (اسطوانات)",
+  "desc": "الطريقة القياسية لكسر اسطوانات الخرسانة وحساب مقاومة الضغط.",
+  "group": "ASTM",
+  "topic": "خرسانة",
+  "fileName": "specs/ASTM/C39 -23-Mo.elkasaby.pdf",
+  "pages": 39,
+  "dateAdded": "2025-10",
+  "summary": {
+   "id": "astm-c39"
+  },
+  "edition": {
+   "designation": "ASTM C39/C39M-26",
+   "status": "active",
+   "src": "store.astm.org/c0039_c0039m-26.html"
+  },
+  "fileEdition": "C39/C39M-23",
+  "infographic": "images/ASTM C39_infographic.webp",
+  "quiz": {
+   "slug": "c39",
+   "count": "٦٨"
+  },
+  "related": [
+   "ASTM C94",
+   "ASTM C42",
+   "ACI 214R-11"
+  ]
+ },
+ {
+  "code": "ASTM C131",
+  "title": "مقاومة التآكل (لوس أنجلوس)",
+  "desc": "اختبار الركام بجهاز لوس أنجلوس لقياس مقاومة التفتت.",
+  "group": "ASTM",
+  "topic": "ركام",
+  "fileName": "specs/ASTM/ASTEM C131- Mo.elkasaby.pdf",
+  "pages": 33,
+  "dateAdded": "2025-12",
+  "summary": {
+   "id": "astm-c131"
+  },
+  "edition": {
+   "designation": "ASTM C131/C131M-20",
+   "status": "active",
+   "src": "store.astm.org/c0131_c0131m-20.html"
+  },
+  "fileEdition": "C131/C131M-20",
+  "infographic": "images/ASTM C131_infographic.webp",
+  "quiz": {
+   "slug": "c131",
+   "count": "٥١"
+  }
+ },
+ {
+  "code": "ASTM C136",
+  "title": "التحليل المنخلي للركام",
+  "desc": "تدرج حبيبات الركام الناعم والخشن ومنحنيات التدرج.",
+  "group": "ASTM",
+  "topic": "ركام",
+  "fileName": "specs/ASTM/ASTM C136-Mo.elkasaby.pdf",
+  "pages": 32,
+  "dateAdded": "2025-12",
+  "summary": {
+   "id": "astm-c136"
+  },
+  "edition": {
+   "designation": "ASTM C136/C136M-25",
+   "status": "active",
+   "src": "store.astm.org/c0136_c0136m-25.html"
+  },
+  "fileEdition": "C136/C136M-19",
+  "infographic": "images/img_13_3a0121ad.webp",
+  "quiz": {
+   "slug": "c136",
+   "count": "٤٧"
+  },
+  "related": [
+   "ASTM C117",
+   "ASTM D2419",
+   "ASTM C127"
+  ]
+ },
+ {
+  "code": "ASTM C127",
+  "title": "الكثافة والامتصاص (ركام خشن)",
+  "desc": "الوزن النوعي والامتصاص للركام الخشن.",
+  "group": "ASTM",
+  "topic": "ركام",
+  "fileName": "specs/ASTM/ASTM -C 127-Mo.elkasaby.pdf",
+  "pages": 41,
+  "dateAdded": "2025-12",
+  "summary": {
+   "id": "astm-c127",
+   "verified": true
+  },
+  "edition": {
+   "designation": "ASTM C127-25",
+   "status": "active",
+   "src": "store.astm.org/c0127-25.html"
+  },
+  "fileEdition": "C127-15",
+  "infographic": "images/ASTM C127_infographic.png",
+  "quiz": {
+   "slug": "c127",
+   "count": "٥٠"
+  },
+  "related": [
+   "ASTM C128",
+   "ASTM C136",
+   "ASTM C702"
+  ]
+ },
+ {
+  "code": "ASTM C702",
+  "title": "تقليل عينات الركام",
+  "desc": "تقسيم العينات الكبيرة لعينات اختبار ممثلة.",
+  "group": "ASTM",
+  "topic": "ركام",
+  "fileName": "specs/ASTM/C 702 - C 702M - Mo.elkasaby.pdf",
+  "pages": 12,
+  "dateAdded": "2025-12",
+  "summary": {
+   "id": "astm-c702"
+  },
+  "edition": {
+   "designation": "ASTM C702/C702M-24",
+   "status": "active",
+   "src": "store.astm.org/c0702_c0702m-24.html"
+  },
+  "fileEdition": "C702/C702M-11",
+  "infographic": "images/ASTM C702_infographic.webp",
+  "quiz": {
+   "slug": "c702",
+   "count": "٣٥"
+  }
+ },
+ {
+  "code": "ASTM D75",
+  "title": "طرق أخذ عينات الركام",
+  "desc": "سحب عينات الركام من الموقع بطريقة صحيحة وممثلة.",
+  "group": "ASTM",
+  "topic": "ركام",
+  "fileName": "specs/ASTM/D75_D75M-19 -Mo.elkasaby.pdf",
+  "pages": 51,
+  "dateAdded": "2025-12",
+  "summary": {
+   "id": "astm-d75"
+  },
+  "edition": {
+   "designation": "ASTM D75/D75M-19(2026)",
+   "status": "active",
+   "src": "store.astm.org/d0075_d0075m-19r26.html"
+  },
+  "fileEdition": "D75/D75M-19",
+  "infographic": "images/ASTM D75_infographic.webp",
+  "quiz": {
+   "slug": "d75",
+   "count": "٤٨"
+  }
+ },
+ {
+  "code": "ASTM C1231",
+  "title": "الأغطية اللاصقة (Capping)",
+  "desc": "استخدام الـ Rubber Caps لكسر الاسطوانات بدلاً من الكبريت.",
+  "group": "ASTM",
+  "topic": "خرسانة",
+  "fileName": "specs/ASTM/C1231-Mo.elkasaby -مترجم.pdf",
+  "pages": 40,
+  "dateAdded": "2025-12",
+  "summary": {
+   "id": "astm-c1231"
+  },
+  "edition": {
+   "designation": "ASTM C1231/C1231M-23",
+   "status": "active",
+   "src": "store.astm.org/c1231_c1231m-23.html"
+  },
+  "fileEdition": "C1231/C1231M-23",
+  "infographic": "images/astm_c1231_infographic.png",
+  "quiz": {
+   "slug": "c1231",
+   "count": "٥٨"
+  }
+ },
+ {
+  "code": "ASTM D1557",
+  "title": "اختبار الدمك (المعدل)",
+  "desc": "الكثافة الجافة القصوى وعلاقة الرطوبة والكثافة للتربة.",
+  "group": "ASTM",
+  "topic": "تربة",
+  "fileName": "specs/ASTM/ASTM D1557 -12-Mo.elkasaby.pdf",
+  "pages": 95,
+  "dateAdded": "2025-09",
+  "summary": {
+   "id": "astm-d1557"
+  },
+  "edition": {
+   "designation": "ASTM D1557-12(2021)",
+   "status": "active",
+   "src": "store.astm.org/d1557-12r21.html"
+  },
+  "fileEdition": "D1557-12 (2021)",
+  "infographic": "images/astm_d1557_infographic.png",
+  "quiz": {
+   "slug": "d1557",
+   "count": "٧٠"
+  },
+  "related": [
+   "ASTM D1883",
+   "ASTM D4318",
+   "ASTM D2216"
+  ]
+ },
+ {
+  "code": "ASTM D2216",
+  "title": "محتوى الرطوبة",
+  "desc": "نسبة المياه في التربة والصخور بالطريقة المعملية.",
+  "group": "ASTM",
+  "topic": "تربة",
+  "fileName": "specs/ASTM/ASTM D2216 -Mo.elkasaby.pdf",
+  "pages": 44,
+  "dateAdded": "2025-12",
+  "summary": {
+   "id": "astm-d2216",
+   "verified": true
+  },
+  "edition": {
+   "designation": "ASTM D2216-19",
+   "status": "active",
+   "src": "store.astm.org/d2216-19.html"
+  },
+  "fileEdition": "D2216-10",
+  "infographic": "images/astm_d2216_infographic.png",
+  "quiz": {
+   "slug": "d2216",
+   "count": "٥٥"
+  }
+ },
+ {
+  "code": "ASTM D2041",
+  "title": "الكثافة القصوى (Rice Test)",
+  "desc": "الكثافة النظرية القصوى للخلطات الأسفلتية.",
+  "group": "ASTM",
+  "topic": "أسفلت",
+  "fileName": "specs/ASTM/D 2041-19-Mo.elkasaby.pdf",
+  "pages": 34,
+  "dateAdded": "2025-12",
+  "summary": {
+   "id": "astm-d2041"
+  },
+  "edition": {
+   "designation": "ASTM D2041M-19",
+   "status": "superseded",
+   "note": "الملخص بيشرح D2041M-19 — فيه أحدث: D2041/D2041M-26e1",
+   "src": "store.astm.org/d2041_d2041m-26e01.html"
+  },
+  "fileEdition": "D2041/D2041M-19",
+  "infographic": "images/ASTM D2041_infographic.webp",
+  "quiz": {
+   "slug": "d2041",
+   "count": "٥٤"
+  },
+  "related": [
+   "ASTM D6926",
+   "ASTM D2726",
+   "ASTM D2172"
+  ]
+ },
+ {
+  "code": "ASTM D6926",
+  "title": "تحضير عينات مارشال",
+  "desc": "دمك عينات الأسفلت بجهاز مارشال للتصميم والمراقبة.",
+  "group": "ASTM",
+  "topic": "أسفلت",
+  "fileName": "specs/ASTM/D 6926 - 16-Mo.elkasaby.pdf",
+  "pages": 32,
+  "dateAdded": "2025-12",
+  "summary": {
+   "id": "astm-d6926"
+  },
+  "edition": {
+   "designation": "ASTM D6926-20",
+   "status": "active",
+   "src": "store.astm.org/d6926-20.html"
+  },
+  "fileEdition": "D6926-16",
+  "infographic": "images/astm_d6926_infographic.png",
+  "quiz": {
+   "slug": "d6926",
+   "count": "٤٥"
+  },
+  "related": [
+   "ASTM D2041",
+   "ASTM D2726",
+   "ASTM D2172"
+  ]
+ },
+ {
+  "code": "ASTM D2172",
+  "title": "استخلاص الأسفلت",
+  "desc": "فصل البيتومين عن الخلطة وتحديد نسبة الأسفلت.",
+  "group": "ASTM",
+  "topic": "أسفلت",
+  "fileName": "specs/ASTM/ASTEM D 2172-24-Mo.elkasaby.pdf",
+  "pages": 86,
+  "dateAdded": "2025-12",
+  "summary": {
+   "id": "astm-d2172"
+  },
+  "edition": {
+   "designation": "ASTM D2172/D2172M-26",
+   "status": "active",
+   "src": "store.astm.org/d2172_d2172m-26.html"
+  },
+  "fileEdition": "D2172/D2172M-24",
+  "infographic": "images/ASTM D2172_infographic.webp",
+  "quiz": {
+   "slug": "d2172",
+   "count": "٥٢"
+  }
+ },
+ {
+  "code": "ASTM D2726",
+  "title": "الكثافة النسبية للأسفلت",
+  "desc": "Bulk Specific Gravity للعينات المدموكة من الخلطة الأسفلتية.",
+  "group": "ASTM",
+  "topic": "أسفلت",
+  "fileName": "specs/ASTM/ASTM D2726 - Mo.elkasaby..pdf",
+  "pages": 28,
+  "dateAdded": "2025-12",
+  "summary": {
+   "id": "astm-d2726"
+  },
+  "edition": {
+   "designation": "ASTM D2726/D2726M-26",
+   "status": "active",
+   "src": "store.astm.org/d2726_d2726m-26.html"
+  },
+  "fileEdition": "D2726/D2726M-17",
+  "infographic": "images/astm_d2726_infographic.png",
+  "quiz": {
+   "slug": "d2726",
+   "count": "٤٠"
+  }
+ },
+ {
+  "code": "ASTM D5444",
+  "title": "تحليل البودرة المستخلصة",
+  "desc": "تحليل المواد الناعمة بعد الاستخلاص من الخلطة.",
+  "group": "ASTM",
+  "topic": "أسفلت",
+  "fileName": "specs/ASTM/ASTM D-5444-24-Mo.elkasaby.pdf",
+  "pages": 37,
+  "dateAdded": "2025-12",
+  "summary": {
+   "id": "astm-d5444"
+  },
+  "edition": {
+   "designation": "ASTM D5444-24",
+   "status": "active",
+   "src": "store.astm.org/d5444-24.html"
+  },
+  "fileEdition": "D5444-24",
+  "infographic": "images/astm_d5444_infographic.png",
+  "quiz": {
+   "slug": "d5444",
+   "count": "٣٨"
+  }
+ },
+ {
+  "code": "ASTM C76",
+  "title": "مواسير الخرسانة المسلحة",
+  "desc": "مواصفات أنابيب الصرف الخرسانية المسلحة.",
+  "group": "ASTM",
+  "topic": "مواسير",
+  "fileName": "specs/ASTM/C76-Mo.elkasaby.pdf",
+  "pages": 54,
+  "dateAdded": "2025-12",
+  "summary": {
+   "id": "astm-c76"
+  },
+  "edition": {
+   "designation": "ASTM C76M-16",
+   "status": "superseded",
+   "note": "الملخص بيشرح C76M-16 — فيه أحدث: C76-25",
+   "src": "store.astm.org/c0076-25.html"
+  },
+  "fileEdition": "C76M-16",
+  "infographic": "images/astm_c76_infographic.png",
+  "quiz": {
+   "slug": "c76",
+   "count": "٧٣"
+  }
+ },
+ {
+  "code": "ASTM C478",
+  "title": "غرف التفتيش (Manholes)",
+  "desc": "غرف المنهولات الخرسانية والقطع الانتقالية.",
+  "group": "ASTM",
+  "topic": "مواسير",
+  "fileName": "specs/ASTM/C478M -Mo.elkasaby.pdf",
+  "pages": 78,
+  "dateAdded": "2025-12",
+  "summary": {
+   "id": "astm-c478"
+  },
+  "edition": {
+   "designation": "ASTM C478M-15a",
+   "status": "superseded",
+   "note": "الملخص بيشرح C478M-15a — فيه أحدث: C478/C478M-26",
+   "src": "store.astm.org/c0478_c0478m-26.html"
+  },
+  "fileEdition": "C478M-15a",
+  "infographic": "images/astm_c478_infographic.png",
+  "quiz": {
+   "slug": "c478",
+   "count": "٦٧"
+  }
+ },
+ {
+  "code": "ASTM C1433",
+  "title": "العبارات الصندوقية",
+  "desc": "العبارات الخرسانية Box Culverts وأحجامها ومواصفاتها.",
+  "group": "ASTM",
+  "topic": "مواسير",
+  "fileName": "specs/ASTM/ASTM C1433.Mo.elkasaby.pdf",
+  "pages": 188,
+  "dateAdded": "2026-03",
+  "summary": {
+   "id": "astm-c1433"
+  },
+  "edition": {
+   "designation": "ASTM C1433M-16b",
+   "status": "superseded",
+   "note": "الملخص بيشرح C1433M-16b — فيه أحدث: C1433-25",
+   "src": "store.astm.org/c1433-25.html"
+  },
+  "fileEdition": "C1433M-16b",
+  "infographic": "images/astm_c1433_infographic.png",
+  "quiz": {
+   "slug": "c1433",
+   "count": "٣١"
+  }
+ }
 ]
