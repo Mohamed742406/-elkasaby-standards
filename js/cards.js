@@ -92,7 +92,7 @@ function displayFiles(list, q) {
             + editionPair(file.code)
             + '<div class="card-meta">' + '<span style="display:flex;align-items:center;gap:.35rem;">' + (file.dateAdded ? '<div class="date-badge">📅 ' + file.dateAdded.replace('-','/')  + '</div>' : '<span></span>') + '<span class="st-pill ' + editionOf(file.code).cls + '">' + editionOf(file.code).label + '</span>' + '</span>' + (file.pages ? '<span class="pages-chip">📄 ' + file.pages + ' صفحة</span>' : '') + '</div>'
             + (isSoon ? '' : '<div class="rating-slot" style="justify-content:space-between;">' + favHtml + '<span class="rating-stars-holder"></span></div>')
-            + '<div class="card-actions" style="padding-top:.875rem;border-top:1px solid #f3f4f6;display:flex;gap:.4rem;">' + actions + '</div>' + summarySlot(file.code) + alsoBlock;
+            + '<div class="card-actions" style="padding-top:.875rem;border-top:1px solid #f3f4f6;display:flex;gap:.4rem;">' + actions + '</div>' + summarySlot(file.code) + quizSlot(file.code) + alsoBlock;
  
         if (!isSoon) {
             card.addEventListener('click', (function(f){ return function(e){

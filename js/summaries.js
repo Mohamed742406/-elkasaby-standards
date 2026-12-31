@@ -51,3 +51,14 @@ function summarySlot(code) {
   if (!id || !SUMMARY_IDS[id]) return '';
   return '<div class="sum-slot">' + summaryAnchor(id) + '</div>';
 }
+
+/* بنك الأسئلة على الكارت — نفس شكل زرار الملخص العربي */
+function quizSlot(code) {
+  if (typeof QUIZ_MAP === 'undefined' || !QUIZ_MAP[code]) return '';
+  var q = QUIZ_MAP[code];
+  if (!q || !q[0]) return '';
+  return '<div class="sum-slot">'
+    + '<a class="sum-btn" href="quiz/' + q[0] + '.html" '
+    + 'onclick="event.stopPropagation()">'
+    + '\ud83d\udcdd بنك الأسئلة (اختبر نفسك)</a></div>';
+}
