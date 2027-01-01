@@ -30,7 +30,7 @@ function openSpecHelp() {
     if (publisher && publisher !== code) {
         src += '<div class="help-src"><span><bdi dir="ltr">' + publisher + '</bdi></span><em>الأحدث عند الناشر</em></div>';
     }
-    src += '<div class="help-src"><span>دليل القصبي</span><em>' + (pages || 'الملف المرفوع') + '</em></div>';
+    src += '<div class="help-src"><span>دليل القصبى</span><em>' + (pages || 'الملف المرفوع') + '</em></div>';
     if (typeof QUIZ_MAP !== 'undefined' && QUIZ_MAP[code]) {
         var qm = QUIZ_MAP[code];
         src += '<a class="help-src" href="quiz/' + qm[0] + '.html" style="text-decoration:none"><span>📝 اختبر نفسك</span><em>' + qm[1] + ' سؤال مربوطين بالبنود</em></a>';
