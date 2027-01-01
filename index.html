@@ -101,6 +101,27 @@
     <!-- ── Extra CSS: Search Highlight + Favorites ── -->
     <link rel="stylesheet" href="css/components.css">
 
+<style>
+/* تهنئة السنة الجديدة 2027 — تظهر مرة واحدة */
+.ny27-wrap{width:100%;flex:0 0 100%;}
+.ny27-wrap[hidden]{display:none !important;}
+main:has(#nyWrap){flex-wrap:wrap;}
+.ny27{position:relative;max-width:980px;border-radius:1.25rem;padding:1.95rem 2.1rem 2.05rem;margin:0 auto 1.6rem;overflow:hidden;
+  background:radial-gradient(85% 135% at 0% 100%,rgba(34,197,94,.5) 0%,rgba(34,197,94,0) 62%),
+             linear-gradient(115deg,#1E3A8A 0%,#172554 52%,#15803d 100%);
+  box-shadow:0 4px 16px rgba(23,37,84,.18);text-align:center;
+  transition:opacity .24s ease,transform .24s ease;}
+.ny27-wrap.ny27-out{opacity:0;transform:translateY(-6px);}
+.ny27-t{font-size:1.78rem;font-weight:900;color:#fff;line-height:1.4;margin:0 0 .75rem;letter-spacing:-.01em;}
+.ny27-r{display:block;width:46px;height:2px;background:rgba(255,255,255,.5);border-radius:2px;margin:0 auto 1rem;}
+.ny27-s{font-size:1.05rem;color:#dbeafe;line-height:1.9;margin:0 auto;max-width:58ch;}
+.ny27-s bdi{color:#fff;font-weight:700;}
+.ny27-x{position:absolute;top:.8rem;inset-inline-end:.8rem;width:30px;height:30px;border:0;background:transparent;
+  color:rgba(255,255,255,.65);font-size:1.05rem;line-height:1;cursor:pointer;border-radius:.45rem;}
+.ny27-x:hover{background:rgba(255,255,255,.14);color:#fff;}
+@media(max-width:640px){.ny27{padding:1.45rem 1.2rem 1.55rem;margin:0 auto 1rem;border-radius:1rem;}
+  .ny27-t{font-size:1.22rem;}.ny27-s{font-size:.95rem;line-height:1.85;}}
+</style>
 </head>
  
 <body>
@@ -189,6 +210,33 @@
 
 <!-- ══ MAIN ══ -->
 <main style="max-width:1280px;margin:0 auto;padding:1rem;">
+    <!-- ══ تهنئة السنة الجديدة 2027 (تظهر مرة واحدة) ══ -->
+    <div class="ny27-wrap" id="nyWrap" hidden>
+      <div class="ny27" id="nyCard" role="note" aria-label="تهنئة السنة الجديدة 2027">
+        <button class="ny27-x" id="nyCardClose" type="button" aria-label="إغلاق التهنئة">✕</button>
+        <p class="ny27-t">كل عام وأنتم بخير</p>
+        <span class="ny27-r" aria-hidden="true"></span>
+        <p class="ny27-s"><bdi dir="ltr">2027</bdi> عام جديد… نسأل الله أن يوفقكم في عملكم ويرزقكم من فضله.</p>
+      </div>
+    </div>
+    <script>
+    (function(){
+      var KEY='elkasaby-ny2027-v1';
+      var wrap=document.getElementById('nyWrap');
+      if(!wrap) return;
+      var seen=false;
+      try{ seen = localStorage.getItem(KEY)==='1'; }catch(e){}
+      if(seen){ wrap.remove(); return; }
+      wrap.hidden=false;
+      var btn=document.getElementById('nyCardClose');
+      if(btn) btn.addEventListener('click', function(){
+        try{ localStorage.setItem(KEY,'1'); }catch(e){}
+        wrap.classList.add('ny27-out');
+        setTimeout(function(){ wrap.remove(); }, 260);
+      });
+    })();
+    </script>
+
 
     <!-- ══ DASHBOARD VIEW ══ -->
     <div id="dashboardView">
