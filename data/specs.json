@@ -618,14 +618,14 @@
     "group": "ASTM",
     "topic": "خرسانة",
     "fileName": "specs/ASTM/ASTM C143-Mo.elkasaby.pdf",
-    "pages": 24,
+    "pages": 22,
     "dateAdded": "2026-06",
     "summary": {
       "id": "astm-c143",
       "verified": true
     },
     "edition": {
-      "designation": "ASTM C143/C143M-26b",
+      "designation": "ASTM C143/C143M-15a",
       "status": "active",
       "src": "store.astm.org/c0143_c0143m-26b.html"
     },
