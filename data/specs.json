@@ -1031,7 +1031,7 @@
     "group": "ASTM",
     "topic": "ركام",
     "fileName": "specs/ASTM/ASTM C29.Mo.elkasaby.pdf",
-    "pages": 28,
+    "pages": 37,
     "dateAdded": "2026-04",
     "summary": {
       "id": "astm-c29",
@@ -1042,7 +1042,7 @@
       "status": "active",
       "src": "store.astm.org/c0029_c0029m-23.html"
     },
-    "fileEdition": "C29/C29M-17a",
+    "fileEdition": "C29/C29M-23",
     "infographic": "images/img_14_e065d2de.webp",
     "quiz": {
       "slug": "c29",
