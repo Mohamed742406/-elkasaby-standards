@@ -825,7 +825,7 @@
     "group": "ASTM",
     "topic": "ركام",
     "fileName": "specs/ASTM/ASTM C128.Mo.elkasaby.pdf",
-    "pages": 40,
+    "pages": 52,
     "dateAdded": "2026-05",
     "badgeText": "مهمة جداً 🌟",
     "summary": {
@@ -837,7 +837,7 @@
       "status": "active",
       "src": "store.astm.org/c0128-25.html"
     },
-    "fileEdition": "C128-22",
+    "fileEdition": "C128-25",
     "infographic": "images/astm_c128_infographic.png",
     "quiz": {
       "slug": "c128",
